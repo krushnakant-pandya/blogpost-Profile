@@ -38,14 +38,31 @@ html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #
 .widget-item-control { position: relative; z-index: 5; }
 .section:last-child .widget:last-child { margin-bottom: 0; }
 
-/* About Me hero: keep the height chain through Blogger wrappers */
+/* About Me hero: photo + intro side by side, filling the screen (keep the height chain through Blogger wrappers) */
 .start-page-full-width .inner-content > .section,
 .start-page-full-width .inner-content > .section > .widget,
 .start-page-full-width .inner-content > .section > .widget > .fill-block { height: 100%; min-height: 300px; }
-.start-page-full-width .fill-block { background-size: cover; background-position: center; }
+.start-page-full-width .fill-block { background-size: cover; background-position: center top; }
+.section-inner.start-page-full-width .hp-text-block { display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 992px) {
+  .section-inner.start-page-full-width > .start-page-full-width > .row { min-height: 100vh; }
+}
+@media (max-width: 991px) {
+  /* Stacked: square photo on top (never taller than most of the screen), intro below */
+  .start-page-full-width .inner-content > .section,
+  .start-page-full-width .inner-content > .section > .widget { height: auto; min-height: 0; }
+  .start-page-full-width .inner-content > .section > .widget > .fill-block { height: auto; min-height: 0; aspect-ratio: 1 / 1; max-height: 70vh; }
+}
+/* About Me: the blocks area under the photo/intro is hidden while none of its gadgets has content */
+.section-inner.kk-empty { display: none; }
 
 /* Header photo / title rendered by widgets */
-.site-title a, .mobile-site-title a { color: inherit; }
+.site-title a { color: inherit; }
+/* Mobile top bar title: white on the dark bar (light mode sets its own colour), one line, "..." if too long */
+.mobile-site-title a, .mobile-site-title a:hover, .mobile-site-title a:focus { color: #f5f5f5; }
+@media (max-width: 991px) {
+  .mobile-site-title { max-width: calc(100vw - 150px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .site-main-menu { margin: 0; }
 
 /* Portfolio feed states */
@@ -106,3 +123,117 @@ html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #
 .comments .comment-form, .comments #comment-editor { width: 100%; max-width: 100%; }
 .comments .thread-toggle { display: none; }
 .comments .blog-admin { display: none; }
+
+/* ===== Resume: sections shown one at a time, chosen from the menu on the right ===== */
+.resume-sections .widget { margin-bottom: 40px; }
+.kk-tabs-ready .resume-sections .widget { margin-bottom: 0; }
+.kk-tabs-ready .kk-tab-hidden { display: none; }
+.kk-tab-in { animation: kkTabIn .35s ease both; }
+@keyframes kkTabIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Before theme.js runs (and in Layout) the CV gadget shows as a plain button */
+.resume-cv { margin-top: 20px; }
+.resume-cv.kk-cv-moved { display: none; }
+
+.resume-side { position: sticky; top: 20px; }
+.resume-nav { display: flex; flex-direction: column; border-left: 1px solid #444; padding: 4px 0; }
+.resume-nav-item,
+.resume-nav-item:hover,
+.resume-nav-item:focus { position: relative; display: flex; align-items: center; width: 100%; margin: 0; padding: 8px 14px; border: 0; border-radius: 0; background: transparent; color: #bbb; font-size: 13px; line-height: 1.4; text-align: left; text-decoration: none; box-shadow: none; cursor: pointer; transition: color .2s, background-color .2s; }
+.resume-nav-item:before { content: ''; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; background-color: transparent; transition: background-color .2s; }
+.resume-nav-item .rn-num { min-width: 26px; font-size: 11px; font-weight: 600; color: #777; transition: color .2s; }
+.resume-nav-item .rn-label { flex: 1; }
+.resume-nav-item:hover { color: #fff; background-color: rgba(255,255,255,.03); }
+.resume-nav-item:focus-visible { outline: 1px dotted var(--kk-accent); outline-offset: -2px; }
+.resume-nav-item.active { color: var(--kk-accent); font-weight: 600; }
+.resume-nav-item.active:before { background-color: var(--kk-accent); }
+.resume-nav-item.active .rn-num, .resume-nav-item:hover .rn-num { color: var(--kk-accent); }
+
+/* 05 Download CV: an action, not a section */
+.resume-nav-divider { display: block; height: 1px; margin: 8px 14px; background-color: #444; }
+.resume-nav-cv,
+.resume-nav-cv:hover,
+.resume-nav-cv:focus { width: auto; margin: 2px 10px 2px 12px; border: 1px dashed var(--kk-accent); color: #ddd; }
+.resume-nav-cv .rn-icon { margin-left: 8px; font-size: 12px; color: var(--kk-accent); transition: color .2s; }
+.resume-nav-cv:hover { background-color: var(--kk-accent); color: #fff; }
+.resume-nav-cv:hover .rn-num, .resume-nav-cv:hover .rn-icon { color: #fff; }
+.resume-nav-cv.is-unset { opacity: .55; cursor: not-allowed; }
+.resume-nav-cv.is-unset:hover { background-color: transparent; color: #ddd; }
+.resume-nav-cv.is-unset:hover .rn-num { color: #777; }
+.resume-nav-cv.is-unset:hover .rn-icon { color: var(--kk-accent); }
+
+/* Phones and tablets: the menu becomes a row of small pills above the content */
+@media (max-width: 991px) {
+  .resume-side { position: static; margin-bottom: 25px; }
+  .resume-nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; border-left: 0; padding: 0 0 6px; -webkit-overflow-scrolling: touch; }
+  .resume-nav-item,
+  .resume-nav-item:hover,
+  .resume-nav-item:focus { flex: 0 0 auto; width: auto; margin: 0 6px 0 0; padding: 6px 12px; border: 1px solid #444; border-radius: 20px; white-space: nowrap; }
+  .resume-nav-item:before { display: none; }
+  .resume-nav-item.active { border-color: var(--kk-accent); }
+  .resume-nav-divider { display: none; }
+  .resume-nav-cv,
+  .resume-nav-cv:hover,
+  .resume-nav-cv:focus { margin: 0; border: 1px dashed var(--kk-accent); }
+}
+
+/* Certification carousel */
+.certificates { width: 100%; padding-bottom: 38px; }
+.certi-item { background-color: #282828; border: 1px solid #444; border-radius: 6px; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+.certi-item:hover { transform: translateY(-3px); border-color: var(--kk-accent); }
+.certi-thumb { position: relative; display: block; overflow: hidden; padding-top: 62.5%; /* 16:10 */ }
+.certi-thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.certi-thumb:after { content: "\f00e"; font-family: "Font Awesome 5 Free"; font-weight: 900; position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; line-height: 42px; text-align: center; border-radius: 50%; color: #fff; background-color: var(--kk-accent); opacity: 0; transform: scale(.6); transition: all .25s ease; }
+.certi-thumb:hover img { transform: scale(1.06); }
+.certi-thumb:hover:after { opacity: 1; transform: scale(1); }
+.certi-content { padding: 12px 15px 14px; }
+.certi-title { font-size: 15px; margin: 0 0 4px; line-height: 1.35; }
+.certi-provider { font-size: 13px; color: #bbb; }
+.certi-date { font-size: 12px; color: #888; margin-top: 2px; }
+.certi-filters { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.certi-filters li { margin: 0; padding: 0; }
+.certi-filters li a,
+.certi-filters li a:hover { display: inline-block; padding: 4px 12px; border: 1px solid #444; border-radius: 20px; background-color: transparent; color: #999; font-size: 12px; line-height: 1.5; text-decoration: none; transition: color .2s, border-color .2s, background-color .2s; }
+.certi-filters li a:hover { color: #fff; border-color: #888; }
+.certi-filters li.active a,
+.certi-filters li.active a:hover { color: #fff; border-color: var(--kk-accent); background-color: var(--kk-accent); }
+.certi-tags { margin-top: 8px; }
+.certi-tag { display: inline-block; margin: 0 4px 0 0; padding: 1px 8px; border: 1px solid var(--kk-accent); border-radius: 10px; color: var(--kk-accent); font-size: 11px; line-height: 1.5; }
+.certi-empty { color: #888; font-size: 13px; }
+
+/* Certification + Testimonials: arrows (same look as the theme's carousels) and dots */
+.certificates.owl-carousel .owl-nav { position: absolute; text-align: right; right: 0; bottom: 0; }
+.certificates.owl-carousel .owl-nav .owl-prev { margin-right: 3px; }
+.certificates.owl-carousel .owl-nav .owl-prev,
+.certificates.owl-carousel .owl-nav .owl-next { position: relative; display: inline-block; background-color: #555; border: 1px solid #333; transition-duration: .2s; font-family: "Font Awesome 5 Free"; font-size: 11px; font-weight: 900; font-style: normal; -webkit-font-smoothing: antialiased; color: #d5d5d5; }
+.certificates.owl-carousel .owl-nav .owl-prev:hover,
+.certificates.owl-carousel .owl-nav .owl-next:hover { background-color: var(--kk-accent); border-color: var(--kk-accent); color: #fff; }
+.certificates.owl-carousel .owl-nav .owl-prev:before,
+.certificates.owl-carousel .owl-nav .owl-next:before { position: relative; margin: 2px; width: 22px; height: 22px; line-height: 22px; text-align: center; display: block; cursor: pointer; color: inherit; }
+.certificates.owl-carousel .owl-nav .owl-prev:before { content: "\f053"; }
+.certificates.owl-carousel .owl-nav .owl-next:before { content: "\f054"; }
+.certificates.owl-carousel .owl-nav .disabled { opacity: .4; cursor: default; }
+
+.certificates.owl-carousel .owl-dots,
+/* Testimonial: LinkedIn icon next to the client name */
+.testimonial-linkedin { display: inline-block; margin-left: 6px; font-size: 15px; line-height: 1; color: #3d8fe0; vertical-align: -1px; transition: color .2s, transform .2s; }
+.testimonial-linkedin:hover, .testimonial-linkedin:focus { color: var(--kk-accent); transform: translateY(-1px); }
+.testimonial-content .testimonial-text p + p { margin-top: 10px; }
+.testimonials.owl-carousel { padding-bottom: 42px; } /* room for the dots and arrows under the quote */
+.testimonials.owl-carousel .owl-stage-outer { transition: height .4s ease; } /* height set per quote in theme.js */
+.testimonials.owl-carousel .owl-dots { position: absolute; left: 0; bottom: 8px; line-height: 0; }
+.testimonials.owl-carousel .owl-dots { left: 50px; }
+.certificates.owl-carousel .owl-dot,
+.testimonials.owl-carousel .owl-dot { display: inline-block; padding: 3px; }
+.certificates.owl-carousel .owl-dot span,
+.testimonials.owl-carousel .owl-dot span { display: block; width: 8px; height: 8px; border-radius: 50%; background-color: #555; transition: background-color .2s; }
+.certificates.owl-carousel .owl-dot.active span, .certificates.owl-carousel .owl-dot:hover span,
+.testimonials.owl-carousel .owl-dot.active span, .testimonials.owl-carousel .owl-dot:hover span { background-color: var(--kk-accent); }
+
+/* Certificate pop-up caption */
+.mfp-title .certi-caption { line-height: 1.5; padding-right: 60px; }
+.mfp-title .certi-caption-title { font-size: 16px; font-weight: 600; color: #fff; }
+.mfp-title .certi-caption-provider { font-size: 13px; color: #ddd; }
+.mfp-title .certi-caption-date { font-size: 12px; color: #aaa; }
+.mfp-title .certi-caption-link { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--kk-accent); }
+.mfp-title .certi-caption-link:hover { text-decoration: underline; }

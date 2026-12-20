@@ -2,7 +2,7 @@
 
 A Blogger (Blogspot) theme built from the purchased **Resume / CV / vCard Template v2.5** (lmpixels), found in `../Original-Template`.
 
-- **Homepage:** the original one-page profile with About Me, What I Do, Testimonials, Resume, Portfolio, Blog and Contact sections, animated page transitions and hash URLs (`/#resume`).
+- **Homepage:** the original one-page profile with About Me, What I Do, Resume, Portfolio, Blog and Contact sections, animated page transitions and hash URLs (`/#resume`).
 - **Posts, pages, search, labels, archive:** the Krushnakant Profile single-post / blog layout, driven by Blogger.
 - **Content:** edited from **Dashboard → Layout**. Normal content changes don't need any template code.
 
@@ -42,19 +42,16 @@ Run it after any change in `src/`. It prints `OK … well-formed XML` or the lin
 |---|---|---|
 | Sidebar | Profile Photo (Image) | Upload your square photo (≈160×160) |
 | | Site Title (Header) | Your name (it is the blog title) |
-| | Main Menu (Link List) | Keep links as `#about-me`, `#what-i-do`, `#testimonials`, `#resume`, `#portfolio`, `#blog`, `#contact`. Order = menu order. |
+| | Main Menu (Link List) | Keep links as `#about-me`, `#what-i-do`, `#resume`, `#portfolio`, `#blog`, `#contact`. Order = menu order. |
 | | Social Links (Link List) | **Name = Font Awesome brand icon** (`linkedin`, `github`, `facebook-f`, `instagram`, `youtube`, `dribbble`, `behance`…). URL = your profile. |
 | About Me: Photo | About Me Photo (Image) | Large portrait for the left half of the hero |
 | About Me: Intro | HTML | Rotating subtitles, name, intro, CV link |
 | About Me: Blocks | HTML (Clients) | Extra About Me blocks, e.g. client logos (Clients example is inside the gadget as a comment) |
 | What I Do: Title | HTML | Title = "What I Do", content = subtitle |
 | What I Do: Blocks | HTML | Services (icon, heading, short text). Add more HTML gadgets for more blocks |
-| Testimonials: Title | HTML | Title = "Testimonials", content = subtitle |
-| Testimonials: Blocks | HTML | Copy a `testimonial-item` block to add a quote |
 | Resume: Title | HTML | Title = "Resume", content = subtitle |
-| Resume: Timeline | Education, Experience | Copy a `timeline-item` block to add an entry |
-| Resume: Skills | Design Skills, Coding Skills | Keep `skill-value` and `style="width: NN%"` the same |
-| Resume: Bottom | HTML | Download CV button |
+| Resume: Sections | Experience, Certification, Testimonial, Education | One section is shown at a time, picked from the small menu on the right. **Menu label = gadget title, menu order = gadget order** (drag to reorder; add an HTML gadget with a title to add a menu item). Experience/Education: copy a `timeline-item`. Testimonial: copy a `testimonial-item` (slides every 5 s, pauses on hover). Certification: see below |
+| Resume: Download CV | HTML | Becomes the last menu item. Replace `#` in `href="#"` with your CV link (e.g. a Google Drive share link); while it is `#` the item is greyed out |
 | Portfolio / Blog / Contact: Title | HTML | Section title + subtitle |
 | Contact: Info | HTML | Map address in `data-address="…"` (empty = no map), phone, city, email |
 | Contact: Form | Contact Form | Messages go to the blog owner's email |
@@ -62,6 +59,28 @@ Run it after any change in `src/`. It prints `OK … well-formed XML` or the lin
 Gadget title = the block heading. Leave the title empty to hide the heading.
 
 **Images:** upload them in a draft post or via the Image gadget, then copy the image URL into HTML gadgets.
+
+## Certification
+
+The **Certification** gadget (Resume: Sections) shows certificate thumbnails in a carousel. Clicking one opens a pop-up slideshow with the certificate's details. Each certificate is one `certi-item` block. Copy it to add more:
+
+```html
+<div class="certi-item" data-tags="Technical">
+  <a class="certi-thumb" href="FULL-SIZE-IMAGE-URL" title="Certificate Name|Issuing Organization|Earned: Mar 2025|https://credential-url">
+    <img src="THUMBNAIL-URL" alt="Certificate Name"/>
+  </a>
+  <div class="certi-content">
+    <h4 class="certi-title">Certificate Name</h4>
+    <div class="certi-provider">Issuing Organization</div>
+    <div class="certi-date">Mar 2025</div>
+  </div>
+</div>
+```
+
+- `title` = what the pop-up shows: **Name | Provider | Date line | Credential URL**. The URL is optional; when present, the pop-up shows a "View credential" link.
+- `data-tags` = the certificate's tag(s), comma separated (`"Technical"`, `"Managerial"` or `"Technical, Managerial"`). Each tag shows as a small label on the card.
+- Filter buttons sit above the carousel in the same gadget (`ul.certi-filters`). Each button's `data-filter` must match a tag (case doesn't matter); `all` shows every certificate. The button text is only the label, so `data-filter="Managerial"` can read **Management**. Add a button to add a filter. The pop-up slideshow only steps through the certificates the current filter shows.
+- The sample items use placeholder images from placehold.co. Replace them with your own certificate images (a 16:10 thumbnail looks best).
 
 ## Portfolio items
 

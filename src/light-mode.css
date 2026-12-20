@@ -74,13 +74,44 @@ html.kk-light .section-title-block.second-style .section-description { color: #8
 html.kk-light .testimonial-content .testimonial-text { background-color: #fcfcfc; border-color: #e5e5e5; }
 html.kk-light .testimonial-picture img { border-color: #e5e5e5; }
 html.kk-light .testimonial-author { color: #333; }
+html.kk-light .testimonial-linkedin { color: #0a66c2; }
+html.kk-light .testimonial-linkedin:hover { color: var(--kk-accent); }
 html.kk-light .testimonials.owl-carousel .owl-nav .owl-prev,
 html.kk-light .testimonials.owl-carousel .owl-nav .owl-next,
 html.kk-light .clients.owl-carousel .owl-nav .owl-prev,
 html.kk-light .clients.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
 html.kk-light .info-block-w-icon i { color: #999; }
+html.kk-light .certi-item { background-color: #fcfcfc; border-color: #e5e5e5; }
+html.kk-light .certi-item:hover { border-color: var(--kk-accent); }
+html.kk-light .certi-provider { color: #666; }
+html.kk-light .certi-date { color: #999; }
+html.kk-light .certi-filters li a { border-color: #ddd; color: #777; }
+html.kk-light .certi-filters li a:hover { border-color: #aaa; color: #222; }
+html.kk-light .certi-filters li.active a,
+html.kk-light .certi-filters li.active a:hover { border-color: var(--kk-accent); background-color: var(--kk-accent); color: #fff; }
+html.kk-light .certificates.owl-carousel .owl-nav .owl-prev,
+html.kk-light .certificates.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
+html.kk-light .certificates.owl-carousel .owl-nav .owl-prev:hover,
+html.kk-light .certificates.owl-carousel .owl-nav .owl-next:hover { background-color: var(--kk-accent); border-color: var(--kk-accent); color: #fff; }
+html.kk-light .certificates.owl-carousel .owl-dot span,
+html.kk-light .testimonials.owl-carousel .owl-dot span { background-color: #ccc; }
+html.kk-light .certificates.owl-carousel .owl-dot.active span,
+html.kk-light .testimonials.owl-carousel .owl-dot.active span { background-color: var(--kk-accent); }
 
 /* Resume */
+html.kk-light .resume-nav { border-left-color: #e5e5e5; }
+html.kk-light .resume-nav-item { color: #666; }
+html.kk-light .resume-nav-item:hover { color: #222; background-color: rgba(0,0,0,.03); }
+html.kk-light .resume-nav-item.active { color: var(--kk-accent); }
+html.kk-light .resume-nav-item .rn-num { color: #aaa; }
+html.kk-light .resume-nav-divider { background-color: #e5e5e5; }
+html.kk-light .resume-nav-cv { color: #444; }
+html.kk-light .resume-nav-cv:hover { color: #fff; background-color: var(--kk-accent); }
+html.kk-light .resume-nav-cv.is-unset:hover { color: #444; background-color: transparent; }
+@media (max-width: 991px) {
+  html.kk-light .resume-nav-item { border-color: #ddd; }
+  html.kk-light .resume-nav-item.active { border-color: var(--kk-accent); }
+}
 html.kk-light .timeline-second-style .divider { background-color: #e5e5e5; }
 html.kk-light .timeline-second-style .divider:after { background-color: #fff; }
 html.kk-light .skills-second-style .skill-percentage { border-color: #fff; }

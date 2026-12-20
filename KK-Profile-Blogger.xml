@@ -5437,14 +5437,31 @@ html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #
 .widget-item-control { position: relative; z-index: 5; }
 .section:last-child .widget:last-child { margin-bottom: 0; }
 
-/* About Me hero: keep the height chain through Blogger wrappers */
+/* About Me hero: photo + intro side by side, filling the screen (keep the height chain through Blogger wrappers) */
 .start-page-full-width .inner-content > .section,
 .start-page-full-width .inner-content > .section > .widget,
 .start-page-full-width .inner-content > .section > .widget > .fill-block { height: 100%; min-height: 300px; }
-.start-page-full-width .fill-block { background-size: cover; background-position: center; }
+.start-page-full-width .fill-block { background-size: cover; background-position: center top; }
+.section-inner.start-page-full-width .hp-text-block { display: flex; flex-direction: column; justify-content: center; }
+@media (min-width: 992px) {
+  .section-inner.start-page-full-width > .start-page-full-width > .row { min-height: 100vh; }
+}
+@media (max-width: 991px) {
+  /* Stacked: square photo on top (never taller than most of the screen), intro below */
+  .start-page-full-width .inner-content > .section,
+  .start-page-full-width .inner-content > .section > .widget { height: auto; min-height: 0; }
+  .start-page-full-width .inner-content > .section > .widget > .fill-block { height: auto; min-height: 0; aspect-ratio: 1 / 1; max-height: 70vh; }
+}
+/* About Me: the blocks area under the photo/intro is hidden while none of its gadgets has content */
+.section-inner.kk-empty { display: none; }
 
 /* Header photo / title rendered by widgets */
-.site-title a, .mobile-site-title a { color: inherit; }
+.site-title a { color: inherit; }
+/* Mobile top bar title: white on the dark bar (light mode sets its own colour), one line, "..." if too long */
+.mobile-site-title a, .mobile-site-title a:hover, .mobile-site-title a:focus { color: #f5f5f5; }
+@media (max-width: 991px) {
+  .mobile-site-title { max-width: calc(100vw - 150px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .site-main-menu { margin: 0; }
 
 /* Portfolio feed states */
@@ -5505,6 +5522,120 @@ html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #
 .comments .comment-form, .comments #comment-editor { width: 100%; max-width: 100%; }
 .comments .thread-toggle { display: none; }
 .comments .blog-admin { display: none; }
+
+/* ===== Resume: sections shown one at a time, chosen from the menu on the right ===== */
+.resume-sections .widget { margin-bottom: 40px; }
+.kk-tabs-ready .resume-sections .widget { margin-bottom: 0; }
+.kk-tabs-ready .kk-tab-hidden { display: none; }
+.kk-tab-in { animation: kkTabIn .35s ease both; }
+@keyframes kkTabIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Before theme.js runs (and in Layout) the CV gadget shows as a plain button */
+.resume-cv { margin-top: 20px; }
+.resume-cv.kk-cv-moved { display: none; }
+
+.resume-side { position: sticky; top: 20px; }
+.resume-nav { display: flex; flex-direction: column; border-left: 1px solid #444; padding: 4px 0; }
+.resume-nav-item,
+.resume-nav-item:hover,
+.resume-nav-item:focus { position: relative; display: flex; align-items: center; width: 100%; margin: 0; padding: 8px 14px; border: 0; border-radius: 0; background: transparent; color: #bbb; font-size: 13px; line-height: 1.4; text-align: left; text-decoration: none; box-shadow: none; cursor: pointer; transition: color .2s, background-color .2s; }
+.resume-nav-item:before { content: ''; position: absolute; left: -1px; top: 6px; bottom: 6px; width: 2px; background-color: transparent; transition: background-color .2s; }
+.resume-nav-item .rn-num { min-width: 26px; font-size: 11px; font-weight: 600; color: #777; transition: color .2s; }
+.resume-nav-item .rn-label { flex: 1; }
+.resume-nav-item:hover { color: #fff; background-color: rgba(255,255,255,.03); }
+.resume-nav-item:focus-visible { outline: 1px dotted var(--kk-accent); outline-offset: -2px; }
+.resume-nav-item.active { color: var(--kk-accent); font-weight: 600; }
+.resume-nav-item.active:before { background-color: var(--kk-accent); }
+.resume-nav-item.active .rn-num, .resume-nav-item:hover .rn-num { color: var(--kk-accent); }
+
+/* 05 Download CV: an action, not a section */
+.resume-nav-divider { display: block; height: 1px; margin: 8px 14px; background-color: #444; }
+.resume-nav-cv,
+.resume-nav-cv:hover,
+.resume-nav-cv:focus { width: auto; margin: 2px 10px 2px 12px; border: 1px dashed var(--kk-accent); color: #ddd; }
+.resume-nav-cv .rn-icon { margin-left: 8px; font-size: 12px; color: var(--kk-accent); transition: color .2s; }
+.resume-nav-cv:hover { background-color: var(--kk-accent); color: #fff; }
+.resume-nav-cv:hover .rn-num, .resume-nav-cv:hover .rn-icon { color: #fff; }
+.resume-nav-cv.is-unset { opacity: .55; cursor: not-allowed; }
+.resume-nav-cv.is-unset:hover { background-color: transparent; color: #ddd; }
+.resume-nav-cv.is-unset:hover .rn-num { color: #777; }
+.resume-nav-cv.is-unset:hover .rn-icon { color: var(--kk-accent); }
+
+/* Phones and tablets: the menu becomes a row of small pills above the content */
+@media (max-width: 991px) {
+  .resume-side { position: static; margin-bottom: 25px; }
+  .resume-nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; border-left: 0; padding: 0 0 6px; -webkit-overflow-scrolling: touch; }
+  .resume-nav-item,
+  .resume-nav-item:hover,
+  .resume-nav-item:focus { flex: 0 0 auto; width: auto; margin: 0 6px 0 0; padding: 6px 12px; border: 1px solid #444; border-radius: 20px; white-space: nowrap; }
+  .resume-nav-item:before { display: none; }
+  .resume-nav-item.active { border-color: var(--kk-accent); }
+  .resume-nav-divider { display: none; }
+  .resume-nav-cv,
+  .resume-nav-cv:hover,
+  .resume-nav-cv:focus { margin: 0; border: 1px dashed var(--kk-accent); }
+}
+
+/* Certification carousel */
+.certificates { width: 100%; padding-bottom: 38px; }
+.certi-item { background-color: #282828; border: 1px solid #444; border-radius: 6px; overflow: hidden; transition: transform .25s ease, border-color .25s ease; }
+.certi-item:hover { transform: translateY(-3px); border-color: var(--kk-accent); }
+.certi-thumb { position: relative; display: block; overflow: hidden; padding-top: 62.5%; /* 16:10 */ }
+.certi-thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.certi-thumb:after { content: "\f00e"; font-family: "Font Awesome 5 Free"; font-weight: 900; position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; line-height: 42px; text-align: center; border-radius: 50%; color: #fff; background-color: var(--kk-accent); opacity: 0; transform: scale(.6); transition: all .25s ease; }
+.certi-thumb:hover img { transform: scale(1.06); }
+.certi-thumb:hover:after { opacity: 1; transform: scale(1); }
+.certi-content { padding: 12px 15px 14px; }
+.certi-title { font-size: 15px; margin: 0 0 4px; line-height: 1.35; }
+.certi-provider { font-size: 13px; color: #bbb; }
+.certi-date { font-size: 12px; color: #888; margin-top: 2px; }
+.certi-filters { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.certi-filters li { margin: 0; padding: 0; }
+.certi-filters li a,
+.certi-filters li a:hover { display: inline-block; padding: 4px 12px; border: 1px solid #444; border-radius: 20px; background-color: transparent; color: #999; font-size: 12px; line-height: 1.5; text-decoration: none; transition: color .2s, border-color .2s, background-color .2s; }
+.certi-filters li a:hover { color: #fff; border-color: #888; }
+.certi-filters li.active a,
+.certi-filters li.active a:hover { color: #fff; border-color: var(--kk-accent); background-color: var(--kk-accent); }
+.certi-tags { margin-top: 8px; }
+.certi-tag { display: inline-block; margin: 0 4px 0 0; padding: 1px 8px; border: 1px solid var(--kk-accent); border-radius: 10px; color: var(--kk-accent); font-size: 11px; line-height: 1.5; }
+.certi-empty { color: #888; font-size: 13px; }
+
+/* Certification + Testimonials: arrows (same look as the theme's carousels) and dots */
+.certificates.owl-carousel .owl-nav { position: absolute; text-align: right; right: 0; bottom: 0; }
+.certificates.owl-carousel .owl-nav .owl-prev { margin-right: 3px; }
+.certificates.owl-carousel .owl-nav .owl-prev,
+.certificates.owl-carousel .owl-nav .owl-next { position: relative; display: inline-block; background-color: #555; border: 1px solid #333; transition-duration: .2s; font-family: "Font Awesome 5 Free"; font-size: 11px; font-weight: 900; font-style: normal; -webkit-font-smoothing: antialiased; color: #d5d5d5; }
+.certificates.owl-carousel .owl-nav .owl-prev:hover,
+.certificates.owl-carousel .owl-nav .owl-next:hover { background-color: var(--kk-accent); border-color: var(--kk-accent); color: #fff; }
+.certificates.owl-carousel .owl-nav .owl-prev:before,
+.certificates.owl-carousel .owl-nav .owl-next:before { position: relative; margin: 2px; width: 22px; height: 22px; line-height: 22px; text-align: center; display: block; cursor: pointer; color: inherit; }
+.certificates.owl-carousel .owl-nav .owl-prev:before { content: "\f053"; }
+.certificates.owl-carousel .owl-nav .owl-next:before { content: "\f054"; }
+.certificates.owl-carousel .owl-nav .disabled { opacity: .4; cursor: default; }
+
+.certificates.owl-carousel .owl-dots,
+/* Testimonial: LinkedIn icon next to the client name */
+.testimonial-linkedin { display: inline-block; margin-left: 6px; font-size: 15px; line-height: 1; color: #3d8fe0; vertical-align: -1px; transition: color .2s, transform .2s; }
+.testimonial-linkedin:hover, .testimonial-linkedin:focus { color: var(--kk-accent); transform: translateY(-1px); }
+.testimonial-content .testimonial-text p + p { margin-top: 10px; }
+.testimonials.owl-carousel { padding-bottom: 42px; } /* room for the dots and arrows under the quote */
+.testimonials.owl-carousel .owl-stage-outer { transition: height .4s ease; } /* height set per quote in theme.js */
+.testimonials.owl-carousel .owl-dots { position: absolute; left: 0; bottom: 8px; line-height: 0; }
+.testimonials.owl-carousel .owl-dots { left: 50px; }
+.certificates.owl-carousel .owl-dot,
+.testimonials.owl-carousel .owl-dot { display: inline-block; padding: 3px; }
+.certificates.owl-carousel .owl-dot span,
+.testimonials.owl-carousel .owl-dot span { display: block; width: 8px; height: 8px; border-radius: 50%; background-color: #555; transition: background-color .2s; }
+.certificates.owl-carousel .owl-dot.active span, .certificates.owl-carousel .owl-dot:hover span,
+.testimonials.owl-carousel .owl-dot.active span, .testimonials.owl-carousel .owl-dot:hover span { background-color: var(--kk-accent); }
+
+/* Certificate pop-up caption */
+.mfp-title .certi-caption { line-height: 1.5; padding-right: 60px; }
+.mfp-title .certi-caption-title { font-size: 16px; font-weight: 600; color: #fff; }
+.mfp-title .certi-caption-provider { font-size: 13px; color: #ddd; }
+.mfp-title .certi-caption-date { font-size: 12px; color: #aaa; }
+.mfp-title .certi-caption-link { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--kk-accent); }
+.mfp-title .certi-caption-link:hover { text-decoration: underline; }
 
 /* =============================================================================
    Krushnakant Profile - Light mode
@@ -5582,13 +5713,44 @@ html.kk-light .section-title-block.second-style .section-description { color: #8
 html.kk-light .testimonial-content .testimonial-text { background-color: #fcfcfc; border-color: #e5e5e5; }
 html.kk-light .testimonial-picture img { border-color: #e5e5e5; }
 html.kk-light .testimonial-author { color: #333; }
+html.kk-light .testimonial-linkedin { color: #0a66c2; }
+html.kk-light .testimonial-linkedin:hover { color: var(--kk-accent); }
 html.kk-light .testimonials.owl-carousel .owl-nav .owl-prev,
 html.kk-light .testimonials.owl-carousel .owl-nav .owl-next,
 html.kk-light .clients.owl-carousel .owl-nav .owl-prev,
 html.kk-light .clients.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
 html.kk-light .info-block-w-icon i { color: #999; }
+html.kk-light .certi-item { background-color: #fcfcfc; border-color: #e5e5e5; }
+html.kk-light .certi-item:hover { border-color: var(--kk-accent); }
+html.kk-light .certi-provider { color: #666; }
+html.kk-light .certi-date { color: #999; }
+html.kk-light .certi-filters li a { border-color: #ddd; color: #777; }
+html.kk-light .certi-filters li a:hover { border-color: #aaa; color: #222; }
+html.kk-light .certi-filters li.active a,
+html.kk-light .certi-filters li.active a:hover { border-color: var(--kk-accent); background-color: var(--kk-accent); color: #fff; }
+html.kk-light .certificates.owl-carousel .owl-nav .owl-prev,
+html.kk-light .certificates.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
+html.kk-light .certificates.owl-carousel .owl-nav .owl-prev:hover,
+html.kk-light .certificates.owl-carousel .owl-nav .owl-next:hover { background-color: var(--kk-accent); border-color: var(--kk-accent); color: #fff; }
+html.kk-light .certificates.owl-carousel .owl-dot span,
+html.kk-light .testimonials.owl-carousel .owl-dot span { background-color: #ccc; }
+html.kk-light .certificates.owl-carousel .owl-dot.active span,
+html.kk-light .testimonials.owl-carousel .owl-dot.active span { background-color: var(--kk-accent); }
 
 /* Resume */
+html.kk-light .resume-nav { border-left-color: #e5e5e5; }
+html.kk-light .resume-nav-item { color: #666; }
+html.kk-light .resume-nav-item:hover { color: #222; background-color: rgba(0,0,0,.03); }
+html.kk-light .resume-nav-item.active { color: var(--kk-accent); }
+html.kk-light .resume-nav-item .rn-num { color: #aaa; }
+html.kk-light .resume-nav-divider { background-color: #e5e5e5; }
+html.kk-light .resume-nav-cv { color: #444; }
+html.kk-light .resume-nav-cv:hover { color: #fff; background-color: var(--kk-accent); }
+html.kk-light .resume-nav-cv.is-unset:hover { color: #444; background-color: transparent; }
+@media (max-width: 991px) {
+  html.kk-light .resume-nav-item { border-color: #ddd; }
+  html.kk-light .resume-nav-item.active { border-color: var(--kk-accent); }
+}
 html.kk-light .timeline-second-style .divider { background-color: #e5e5e5; }
 html.kk-light .timeline-second-style .divider:after { background-color: #fff; }
 html.kk-light .skills-second-style .skill-percentage { border-color: #fff; }
@@ -5749,16 +5911,14 @@ toggle = yes</b:widget-setting>
               <b:widget-setting name='text-0'>About Me</b:widget-setting>
               <b:widget-setting name='link-1'>#what-i-do</b:widget-setting>
               <b:widget-setting name='text-1'>What I Do</b:widget-setting>
-              <b:widget-setting name='link-2'>#testimonials</b:widget-setting>
-              <b:widget-setting name='text-2'>Testimonials</b:widget-setting>
-              <b:widget-setting name='link-3'>#resume</b:widget-setting>
-              <b:widget-setting name='text-3'>Resume</b:widget-setting>
-              <b:widget-setting name='link-4'>#portfolio</b:widget-setting>
-              <b:widget-setting name='text-4'>Portfolio</b:widget-setting>
-              <b:widget-setting name='link-5'>#blog</b:widget-setting>
-              <b:widget-setting name='text-5'>Blog</b:widget-setting>
-              <b:widget-setting name='link-6'>#contact</b:widget-setting>
-              <b:widget-setting name='text-6'>Contact</b:widget-setting>
+              <b:widget-setting name='link-2'>#resume</b:widget-setting>
+              <b:widget-setting name='text-2'>Resume</b:widget-setting>
+              <b:widget-setting name='link-3'>#portfolio</b:widget-setting>
+              <b:widget-setting name='text-3'>Portfolio</b:widget-setting>
+              <b:widget-setting name='link-4'>#blog</b:widget-setting>
+              <b:widget-setting name='text-4'>Blog</b:widget-setting>
+              <b:widget-setting name='link-5'>#contact</b:widget-setting>
+              <b:widget-setting name='text-5'>Contact</b:widget-setting>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
@@ -5830,12 +5990,12 @@ toggle = yes</b:widget-setting>
               <div class='section-inner start-page-full-width'>
                 <div class='start-page-full-width'>
                   <div class='row'>
-                    <div class='col-sm-12 col-md-6 col-lg-6'>
+                    <div class='col-12 col-lg-6'>
                       <div class='inner-content'>
                         <b:section class='about-photo' id='about-photo' maxwidgets='1' name='About Me: Photo' showaddelement='no'>
                           <b:widget id='Image2' locked='false' title='About Me Photo' type='Image' version='2' visible='true'>
                             <b:widget-settings>
-                              <b:widget-setting name='displayUrl'>https://resources.blogblog.com/img/blank.gif</b:widget-setting>
+                              <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhGEiEA__zZzhBYYR5QXu4_WWl2lIf46Da6pAaYjgFoI6Kqut1mwLzvQg5KyLdBZmmwOdCzJjyAaOArn-JkPdZvwVEH1-l3zqr7H3pp8OvGFMhPETKJznT54OuiKpVrCgSnhAPZyxrjf58SxvvH9V5DdJasFffQA5icvJAY2Eq7arNtmdWI88tGrZWlDp5R/s1600/IMG_600_600.jpg</b:widget-setting>
                               <b:widget-setting name='displayHeight'>800</b:widget-setting>
                               <b:widget-setting name='sectionWidth'>800</b:widget-setting>
                               <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
@@ -5847,14 +6007,15 @@ toggle = yes</b:widget-setting>
                               <b:if cond='data:sourceUrl and data:sourceUrl != &quot;https://resources.blogblog.com/img/blank.gif&quot;'>
                                 <div class='fill-block' expr:style='&quot;background-image: url(&quot; + data:sourceUrl + &quot;)&quot;'></div>
                               <b:else/>
-                                <div class='fill-block'></div>
+                                <!-- No image uploaded in Layout: use this photo link (change the URL to use another photo) -->
+                                <div class='fill-block' style='background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhGEiEA__zZzhBYYR5QXu4_WWl2lIf46Da6pAaYjgFoI6Kqut1mwLzvQg5KyLdBZmmwOdCzJjyAaOArn-JkPdZvwVEH1-l3zqr7H3pp8OvGFMhPETKJznT54OuiKpVrCgSnhAPZyxrjf58SxvvH9V5DdJasFffQA5icvJAY2Eq7arNtmdWI88tGrZWlDp5R/s1600/IMG_600_600.jpg)'></div>
                               </b:if>
                             </b:includable>
                           </b:widget>
                         </b:section>
                       </div>
                     </div>
-                    <div class='col-sm-12 col-md-6 col-lg-6'>
+                    <div class='col-12 col-lg-6'>
                       <div class='inner-content'>
                         <b:section class='about-intro' id='about-intro' maxwidgets='1' name='About Me: Intro' showaddelement='no'>
                           <b:widget id='HTML1' locked='false' title='' type='HTML' version='2' visible='true'>
@@ -5865,7 +6026,7 @@ toggle = yes</b:widget-setting>
     <div class="item"><div class="sp-subtitle">Web Designer</div></div>
     <div class="item"><div class="sp-subtitle">Frontend Developer</div></div>
   </div>
-  <h2 class="hp-main-title">Your Name</h2>
+  <h2 class="hp-main-title">Krushnakant Pandya</h2>
   <p>Write a short introduction about yourself here: who you are, what you do and what you are passionate about.</p>
   <p>Add a second paragraph about your experience, the kind of projects you enjoy, or what you are looking for next.</p>
   <div class="hp-buttons">
@@ -5997,72 +6158,6 @@ toggle = yes</b:widget-setting>
               </div>
             </section>
 
-            <!-- ===== Testimonials ===== -->
-            <section class='pt-page' data-id='testimonials'>
-              <div class='section-inner custom-page-content'>
-                <b:section class='page-title' id='testimonials-title' maxwidgets='1' name='Testimonials: Title' showaddelement='no'>
-                  <b:widget id='HTML17' locked='false' title='Testimonials' type='HTML' version='2' visible='true'>
-                    <b:widget-settings>
-                      <b:widget-setting name='content'>What People Say</b:widget-setting>
-                    </b:widget-settings>
-                    <b:includable id='main'>
-                      <div class='section-title-block second-style'>
-                        <h2 class='section-title'><data:title/></h2>
-                        <h5 class='section-description'><data:content/></h5>
-                      </div>
-                    </b:includable>
-                  </b:widget>
-                </b:section>
-
-                <div class='section-content'>
-                  <b:section class='testimonials-blocks' id='testimonials-blocks' name='Testimonials: Blocks' showaddelement='yes'>
-
-                    <b:widget id='HTML3' locked='false' title='' type='HTML' version='2' visible='true'>
-                      <b:widget-settings>
-                        <b:widget-setting name='content'><![CDATA[<div class="col-inner ts-0 bs-50">
-  <div class="testimonials owl-carousel">
-    <div class="testimonial-item">
-      <div class="testimonial-content">
-        <div class="testimonial-text"><p>A short quote from a client or colleague about working with you.</p></div>
-      </div>
-      <div class="testimonial-credits">
-        <!-- Optional picture: <div class="testimonial-picture"><img src="IMAGE-URL" alt="Name"/></div> -->
-        <div class="testimonial-author-info">
-          <p class="testimonial-author">Client Name</p>
-          <p class="testimonial-firm">Company</p>
-        </div>
-      </div>
-    </div>
-    <div class="testimonial-item">
-      <div class="testimonial-content">
-        <div class="testimonial-text"><p>Another short quote from a client or colleague.</p></div>
-      </div>
-      <div class="testimonial-credits">
-        <div class="testimonial-author-info">
-          <p class="testimonial-author">Client Name</p>
-          <p class="testimonial-firm">Company</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>]]></b:widget-setting>
-                      </b:widget-settings>
-                      <b:includable id='main'>
-                        <b:include name='kkBlock'/>
-                      </b:includable>
-                      <b:includable id='kkBlock'>
-                        <b:if cond='data:title != &quot;&quot;'>
-                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
-                        </b:if>
-                        <data:content/>
-                      </b:includable>
-                    </b:widget>
-
-                  </b:section>
-                </div>
-              </div>
-            </section>
-
             <!-- ===== Resume ===== -->
             <section class='pt-page' data-id='resume'>
               <div class='section-inner custom-page-content'>
@@ -6081,72 +6176,384 @@ toggle = yes</b:widget-setting>
                 </b:section>
 
                 <div class='section-content'>
-                  <div class='row'>
-                    <div class='col-xs-12 col-sm-8'>
-                      <div class='col-inner bs-30'>
-                        <b:section class='resume-left' id='resume-left' name='Resume: Timeline' showaddelement='yes'>
-
-                          <b:widget id='HTML5' locked='false' title='Education' type='HTML' version='2' visible='true'>
-                            <b:widget-settings>
-                              <b:widget-setting name='content'><![CDATA[<div class="timeline timeline-second-style bs-30 clearfix">
-  <div class="timeline-item clearfix">
-    <div class="left-part">
-      <h5 class="item-period">2012 - 2016</h5>
-      <span class="item-company">University Name</span>
-    </div>
-    <div class="divider"></div>
-    <div class="right-part">
-      <h4 class="item-title">Degree / Course</h4>
-      <p>What you studied and anything notable.</p>
-    </div>
-  </div>
-  <div class="timeline-item clearfix">
-    <div class="left-part">
-      <h5 class="item-period">2010 - 2012</h5>
-      <span class="item-company">College Name</span>
-    </div>
-    <div class="divider"></div>
-    <div class="right-part">
-      <h4 class="item-title">Course</h4>
-      <p>What you studied and anything notable.</p>
-    </div>
-  </div>
-</div>]]></b:widget-setting>
-                            </b:widget-settings>
-                            <b:includable id='main'>
-                              <b:include name='kkBlock'/>
-                            </b:includable>
-                            <b:includable id='kkBlock'>
-                              <b:if cond='data:title != &quot;&quot;'>
-                                <div class='block-title'><h3><data:title/></h3></div>
-                              </b:if>
-                              <data:content/>
-                            </b:includable>
-                          </b:widget>
+                  <div class='row resume-tabs'>
+                    <div class='col-xs-12 col-lg-9 order-2 order-lg-1'>
+                      <div class='col-inner resume-panels'>
+                        <!-- Each gadget here = one item in the menu on the right (menu label = gadget title, order = gadget order) -->
+                        <b:section class='resume-sections' id='resume-sections' name='Resume: Sections' showaddelement='yes'>
 
                           <b:widget id='HTML6' locked='false' title='Experience' type='HTML' version='2' visible='true'>
                             <b:widget-settings>
                               <b:widget-setting name='content'><![CDATA[<div class="timeline timeline-second-style clearfix">
   <div class="timeline-item clearfix">
     <div class="left-part">
-      <h5 class="item-period">2020 - Current</h5>
-      <span class="item-company">Company Name</span>
+      <h5 class="item-period">May'2023 - Current</h5>
+      <span class="item-company">Dev Information Technology Limited</span>
     </div>
     <div class="divider"></div>
     <div class="right-part">
-      <h4 class="item-title">Job Title</h4>
+      <h4 class="item-title">Technical Project Manager</h4>
       <p>Key responsibilities and achievements.</p>
+    </div>
+  </div>
+    <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">Jan'2021 - Apr'2023</h5>
+      <span class="item-company">Eques Capital (SGL / Covrize)</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Sr. Project Manager</h4>
+      <p>Conceptualized and visualized the Police Vertical and Port Inventory Management System products. <br/>
+Defined business, functional, and non-functional requirements, then scoped, prioritized, and estimated the work, including feasibility checks, milestones, and time to market. <br/>
+Coordinated with internal and external stakeholders and assessed new technologies for cost-to-value. <br/>
+Procured tools and training for the team. <br/>
+Designed end-to-end solutions and architecture at the product and segment level. <br/>
+Identified root causes of defects and articulated their business impact. <br/>
+
+<b><u>Projects:</u></b>
+
+Port Inventory Management SaaS (team of 20): Product manager from concept through production. Now in maintenance, enhancement, and new feature development. <br/>
+IGiS Police Vertical (team of 15): Product manager from concept through production. A geo-enabled solution for police operations, including crime analysis, CCTV integration, and GPS tracking. <br/>
+IGiS Smart City (3 projects, team of 20): Product manager from RFO through production, UAT, and FAT. A GIS-based platform for utilities, waste management, revenue, and citizen services. <br/>
+
+<b><u>Achievements:</u></b>
+Contributed to the organization's CMMI Level-3 certification and CMMI Level-3 audit.  <br/>
+Contributed to the ISO/IEC 27001 audit. <br/>
+Obtained a security certification using Burp Suite. <br/>
+Led procurement of the abp.io enterprise solution with source code. <br/>
+Set up two verticals: Port Inventory Management and Police/Safe City.</p> 
     </div>
   </div>
   <div class="timeline-item clearfix">
     <div class="left-part">
-      <h5 class="item-period">2016 - 2020</h5>
-      <span class="item-company">Company Name</span>
+      <h5 class="item-period">Apr'2019 - Dec'2020</h5>
+      <span class="item-company">Prompt Softech</span>
     </div>
     <div class="divider"></div>
     <div class="right-part">
-      <h4 class="item-title">Job Title</h4>
-      <p>Key responsibilities and achievements.</p>
+      <h4 class="item-title">Project Manager</h4>
+      <p>Provided project estimates to sales and handled pre- and post-sales client communication and technical documentation.<br/>
+Defined project scope, goals, deliverables, and resource needs.<br/>
+Produced progress reports, requirements documents, and presentations. <br/>
+Managed scope changes, identified risks, and built contingency plans. <br/>
+Handled invoicing and timesheets for the consulting team. <br/>
+Coordinated engineers, designers, BAs, and QA, and removed operational bottlenecks. <br/>
+<b><u>Projects:</u></b> <br/>
+PEO Solutions SaaS (team of 32): Managed product development, new modules, enhancements, and client support for a Professional Employer Organization platform. <br/>
+E-commerce solutions (NopCommerce): Ran presales and then delivered from concept through production.</p>
+    </div>
+  </div>
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">Oct'2017 - Mar'2019</h5>
+      <span class="item-company">MSBC – Qtech</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Project Manager</h4>
+      <p>Conducted business analysis, project assessment, and feasibility studies. <br/>
+Defined product requirements and specifications. <br/>
+Researched competitors and proposed product features. <br/>
+Turned product vision into development tasks through use cases and wireframes. <br/>
+Tracked requirement risks and KPIs. <br/>
+Wrote user stories with product managers and technical teams. <br/>
+Ran release and sprint planning, retrospectives, and JIRA backlog grooming. <br/>
+Prevented teams from over-committing and drove acceptance testing and delivery. <br/>
+
+<b><u>Product:</u></b> A stock market analysis and trader intelligence platform with three applications: Portfolio Analytics, Trading Analytics, and Integrated Solutions (an API and visualization toolkit).</p>
+    </div>
+  </div>
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">Sep'2015 - Oct'2017</h5>
+      <span class="item-company">Sigma Solve Inc.</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Project Manager</h4>
+      <p>Analyzed client requirements through interviews, workshops, and workflow analysis. <br/>
+Produced high-level task sheets for ballpark estimates. <br/>
+Prepared pre-sales artifacts such as proposals, roadmaps, BRS, WBS, wireframes, use cases, and sign-off documents. <br/>
+Developed business architecture, including SWOT and risk analysis. <br/>
+Ran project kickoffs, milestone demos, change request handling, and UAT. <br/>
+Acted as the voice of the customer during development. <br/>
+
+<b><u>Projects:</u></b> Managed integration, migration, and synchronization projects across e-commerce and CMS platforms, including NopCommerce, Magento, Shopify, Amazon, and WordPress.</p>
+    </div>
+  </div>
+       <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">Mar'2011 - Aug'2015</h5>
+      <span class="item-company">Radixweb</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Tech Lead</h4>
+      <p>Set technical strategy and produced technical estimates and design and functional documents.<br/>
+Researched and troubleshot technical issues and recommended improvements to client sites.<br/>
+Built reliable, high-performing e-commerce and mobile apps.<br/>
+Ran code reviews and proposed better approaches.<br/>
+Created task-level project plans with project managers and kept work within client expectations, schedules, and budgets.<br/>
+Led infrastructure, performance optimization, and automation initiatives.</p>
+    </div>
+  </div>
+      <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">Jan'2009 - Feb'2011</h5>
+      <span class="item-company">PCB Planet</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Sr. Software Developer</h4>
+      <p>Analyzed system requirements and prioritized tasks. <br/>
+Wrote clean, testable .NET code and tested and debugged applications. <br/>
+Reviewed and refactored code and supported junior developers.<br/>
+Handled troubleshooting and bug fixing.</p>
+    </div>
+  </div>
+    <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">Jun'2007 - Dec'2008</h5>
+      <span class="item-company">Kshitij Infotech</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Software Developer</h4>
+      <p>Developed and supported web and desktop applications. <br/>
+Built modules, resolved bugs, and extended existing applications.</p>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kkBlock'/>
+                            </b:includable>
+                            <b:includable id='kkBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                          <b:widget id='HTML18' locked='false' title='Certification' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<!--
+  Each certificate = one "certi-item". Copy it to add more.
+  href  = full-size certificate image (opens in the pop-up)
+  title = Name|Provider|Date line|Credential URL (URL is optional)
+  img   = small thumbnail
+  data-tags = tag(s) of the certificate, comma separated (e.g. "Technical" or "Technical, Managerial")
+  Filter buttons: data-filter must match a tag ("all" shows everything); the button text is the label.
+-->
+<ul class="certi-filters">
+    <li class="active"><a href="#" data-filter="all">All</a></li>
+    <li><a href="#" data-filter="Technical">Technical</a></li>
+    <li><a href="#" data-filter="Managerial">Management</a></li>
+</ul>
+<div class="certificates owl-carousel">
+    <div class="certi-item" data-tags="Technical">
+      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+1" title="Sample Certificate 1|Issuing Organization|Earned: Mar 2025|https://www.example.com/credential/1">
+        <img src="https://placehold.co/400x280/png?text=Certificate+1" alt="Sample Certificate 1"/>
+      </a>
+      <div class="certi-content">
+        <h4 class="certi-title">Sample Certificate 1</h4>
+        <div class="certi-provider">Issuing Organization</div>
+        <div class="certi-date">Mar 2025</div>
+      </div>
+    </div>
+    <div class="certi-item" data-tags="Technical">
+      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+2" title="Sample Certificate 2|Issuing Organization|Earned: Nov 2024|https://www.example.com/credential/2">
+        <img src="https://placehold.co/400x280/png?text=Certificate+2" alt="Sample Certificate 2"/>
+      </a>
+      <div class="certi-content">
+        <h4 class="certi-title">Sample Certificate 2</h4>
+        <div class="certi-provider">Issuing Organization</div>
+        <div class="certi-date">Nov 2024</div>
+      </div>
+    </div>
+    <div class="certi-item" data-tags="Managerial">
+      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+3" title="Sample Certificate 3|Issuing Organization|Earned: Jun 2024|https://www.example.com/credential/3">
+        <img src="https://placehold.co/400x280/png?text=Certificate+3" alt="Sample Certificate 3"/>
+      </a>
+      <div class="certi-content">
+        <h4 class="certi-title">Sample Certificate 3</h4>
+        <div class="certi-provider">Issuing Organization</div>
+        <div class="certi-date">Jun 2024</div>
+      </div>
+    </div>
+    <div class="certi-item" data-tags="Managerial">
+      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+4" title="Sample Certificate 4|Issuing Organization|Earned: Jan 2024|https://www.example.com/credential/4">
+        <img src="https://placehold.co/400x280/png?text=Certificate+4" alt="Sample Certificate 4"/>
+      </a>
+      <div class="certi-content">
+        <h4 class="certi-title">Sample Certificate 4</h4>
+        <div class="certi-provider">Issuing Organization</div>
+        <div class="certi-date">Jan 2024</div>
+      </div>
+    </div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kkBlock'/>
+                            </b:includable>
+                            <b:includable id='kkBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                          <b:widget id='HTML3' locked='false' title='Testimonial' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<div class="col-inner ts-0 bs-50">
+  <!-- Optional picture (inside testimonial-credits): <div class="testimonial-picture"><img src="IMAGE-URL" alt="Name"/></div> -->
+  <!-- LinkedIn icon: put the person's profile URL in href (delete the <a> to hide the icon) -->
+  <div class="testimonials owl-carousel">
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>I had the opportunity to work closely with Krushnkant. He is sincere, loyal, works with a lot of respect and integrity all in all a great technical resource as well as 100% dependable. Best Wishes Krushnakant!</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Biren Zaverchand <a class="testimonial-linkedin" href="https://www.linkedin.com/in/zaverchand/" target="_blank" rel="noopener" title="Biren Zaverchand on LinkedIn" aria-label="Biren Zaverchand on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">Co-Founder - Singma Solve Inc.</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>I had chance to work with Krushnakant for approx 2-3 years during his tenure at Radix. he was famously known as KK due to pleasant personality and ability to get along with team on the floor. During his tenure he executed few projects. His overall technical skills were good. I found him very hardworking and dedicated.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Varix Patel <a class="testimonial-linkedin" href="https://www.linkedin.com/in/varixpatel/" target="_blank" rel="noopener" title="Varix Patel on LinkedIn" aria-label="Varix Patel on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">Entrepreneur - CEO Covrize IT Solutions Pvt Ltd</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>I've worked with KK on several projects in the past. KK is having good knowledge in Microsoft technologies, Database and Dotnet. He is best in handling teams when come to take the best outcome form team in tight timelines. He is truly asset for any organization.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Urmil Kapadiya <a class="testimonial-linkedin" href="https://www.linkedin.com/in/urmil-kapadiya-438b2941/" target="_blank" rel="noopener" title="Urmil Kapadiya on LinkedIn" aria-label="Urmil Kapadiya on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">Consultant</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>Krushnakant is a process oriented person, he goes in depth of each and every project attributes. He is a technically sound person. His suggestions are very helpful for our company growth and to establish smooth process in the organization.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Komal Agrawal <a class="testimonial-linkedin" href="https://www.linkedin.com/in/komal-agrawal-b596751a/" target="_blank" rel="noopener" title="Komal Agrawal on LinkedIn" aria-label="Komal Agrawal on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">Project Manager at Stridely Solutions</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>Krushnakant, lovingly known as KK among the team members, a down to earth person. Highly technical, always ready to help team mates in need.</p><p>Had an opportunity to work in KK while working in Sigma, with an environment to excel, KK had mentored a team with diversified technical expertise. He is one of the persons you can rely on when things go south, with a calm mind and cool approach, he has an ability to have good presence of mind in the darkest of the situations.</p><p>I appreciate working with KK for more then a year.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Mansoor Ali Mir <a class="testimonial-linkedin" href="https://www.linkedin.com/in/mansooralia/" target="_blank" rel="noopener" title="Mansoor Ali Mir on LinkedIn" aria-label="Mansoor Ali Mir on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">Project Manager</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>Amazing experience while working with Krushnakant. He shows initiative with developing new ways of thinking to improve projects performance.</p><p>He willingly adjusts their schedule to be available when needed. He is not only good manager but good leader too. He kows how to collaborate with others effectively to find solutions to problems.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Priyanka Raval <a class="testimonial-linkedin" href="https://www.linkedin.com/in/priyanka-raval-b806b4110/" target="_blank" rel="noopener" title="Priyanka Raval on LinkedIn" aria-label="Priyanka Raval on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">BA</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>Krushnakant is a hardworking professional and passionate about his work, Based on my experience, I can surely say that he has really good technical and functional knowledge of so many different areas of the IT industry. He is excellent in his job of business development.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Richa Avasthi <a class="testimonial-linkedin" href="https://www.linkedin.com/in/richa-avasthi-4070a599/" target="_blank" rel="noopener" title="Richa Avasthi on LinkedIn" aria-label="Richa Avasthi on LinkedIn"><i class="fab fa-linkedin"></i></a></p>
+          <p class="testimonial-firm">HR</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kkBlock'/>
+                            </b:includable>
+                            <b:includable id='kkBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                          <b:widget id='HTML5' locked='false' title='Education' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<div class="timeline timeline-second-style bs-30 clearfix">
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2007</h5>
+      <span class="item-company">Gujarat University</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Master of Computer Application (M.C.A.)</h4>      
+    </div>
+  </div>
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2002</h5>
+      <span class="item-company">C-DAC</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Post Graduate Diploma in Computer Application (PGDCA)</h4>
+    </div>
+  </div>
+    <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2001</h5>
+      <span class="item-company">Gujarat University</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Bachelor of Commerce (B.Com)</h4>
+    </div>
+  </div>
+    <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">1998</h5>
+      <span class="item-company">Gujarat Secondary and Higher Secondary</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">12th Board (GSEB)</h4>
+    </div>
+  </div>
+    <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">1996</h5>
+      <span class="item-company">Gujarat Secondary and Higher Secondary</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">10th Board (GSEB)</h4>
     </div>
   </div>
 </div>]]></b:widget-setting>
@@ -6166,68 +6573,10 @@ toggle = yes</b:widget-setting>
                       </div>
                     </div>
 
-                    <div class='col-xs-12 col-sm-4'>
-                      <div class='col-inner'>
-                        <b:section class='resume-right' id='resume-right' name='Resume: Skills' showaddelement='yes'>
-
-                          <b:widget id='HTML7' locked='false' title='Design Skills' type='HTML' version='2' visible='true'>
-                            <b:widget-settings>
-                              <b:widget-setting name='content'><![CDATA[<!-- Each skill: name, value and the same value as the bar width -->
-<div class="skills-info skills-second-style">
-  <div class="clearfix"><h4>Web Design</h4><div class="skill-value">95%</div></div>
-  <div class="skill-container"><div class="skill-percentage" style="width: 95%;"></div></div>
-
-  <div class="clearfix"><h4>UI / UX</h4><div class="skill-value">80%</div></div>
-  <div class="skill-container"><div class="skill-percentage" style="width: 80%;"></div></div>
-
-  <div class="clearfix"><h4>Graphic Design</h4><div class="skill-value">70%</div></div>
-  <div class="skill-container"><div class="skill-percentage" style="width: 70%;"></div></div>
-</div>]]></b:widget-setting>
-                            </b:widget-settings>
-                            <b:includable id='main'>
-                              <b:include name='kkBlock'/>
-                            </b:includable>
-                            <b:includable id='kkBlock'>
-                              <b:if cond='data:title != &quot;&quot;'>
-                                <div class='block-title ts-10'><h3><data:title/></h3></div>
-                              </b:if>
-                              <data:content/>
-                            </b:includable>
-                          </b:widget>
-
-                          <b:widget id='HTML8' locked='false' title='Coding Skills' type='HTML' version='2' visible='true'>
-                            <b:widget-settings>
-                              <b:widget-setting name='content'><![CDATA[<div class="skills-info skills-second-style">
-  <div class="clearfix"><h4>JavaScript</h4><div class="skill-value">85%</div></div>
-  <div class="skill-container"><div class="skill-percentage" style="width: 85%;"></div></div>
-
-  <div class="clearfix"><h4>HTML / CSS</h4><div class="skill-value">95%</div></div>
-  <div class="skill-container"><div class="skill-percentage" style="width: 95%;"></div></div>
-
-  <div class="clearfix"><h4>Python</h4><div class="skill-value">60%</div></div>
-  <div class="skill-container"><div class="skill-percentage" style="width: 60%;"></div></div>
-</div>]]></b:widget-setting>
-                            </b:widget-settings>
-                            <b:includable id='main'>
-                              <b:include name='kkBlock'/>
-                            </b:includable>
-                            <b:includable id='kkBlock'>
-                              <b:if cond='data:title != &quot;&quot;'>
-                                <div class='block-title ts-10'><h3><data:title/></h3></div>
-                              </b:if>
-                              <data:content/>
-                            </b:includable>
-                          </b:widget>
-
-                        </b:section>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class='row'>
-                    <div class='col-xs-12 col-sm-12'>
-                      <div class='col-inner ts-30'>
-                        <b:section class='resume-bottom' id='resume-bottom' name='Resume: Bottom' showaddelement='yes'>
+                    <div class='col-xs-12 col-lg-3 order-1 order-lg-2'>
+                      <div class='resume-side'>
+                        <nav aria-label='Resume sections' class='resume-nav'></nav>
+                        <b:section class='resume-cv' id='resume-bottom' maxwidgets='1' name='Resume: Download CV' showaddelement='no'>
                           <b:widget id='HTML9' locked='false' title='' type='HTML' version='2' visible='true'>
                             <b:widget-settings>
                               <b:widget-setting name='content'><![CDATA[<a href="#" target="_blank" class="btn btn-primary">Download CV</a>]]></b:widget-setting>
@@ -7151,6 +7500,18 @@ var PageTransitions = (function ($) {
             }
             $(this).attr('href', isHome ? '#' + id : home + '#' + id);
         });
+
+        // Drop repeated menu items (same link), e.g. a leftover "Contact" kept in Blogger's saved Main Menu
+        var seen = {};
+        $('.site-main-menu > li').each(function () {
+            var key = ($(this).children('a').attr('href') || '').toLowerCase();
+            if (!key) return;
+            if (seen[key]) {
+                $(this).remove();
+            } else {
+                seen[key] = true;
+            }
+        });
     }
 
     // Share buttons: <a class="btn" data-share="facebook|twitter|linkedin|whatsapp|email">
@@ -7197,6 +7558,106 @@ var PageTransitions = (function ($) {
         }
     }
 
+    // Resume: one gadget per section, shown one at a time, chosen from the menu on the right.
+    // Menu label = gadget title (its .block-title heading); menu order = gadget order in Layout.
+    // The "Resume: Download CV" gadget's link becomes the last menu item.
+    function initResumeTabs() {
+        var $wrap = $('.resume-tabs'),
+            $nav = $wrap.find('.resume-nav'),
+            $widgets = $wrap.find('.resume-sections .widget'),
+            $tabs = $(),
+            $panels = $(),
+            pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+        if (!$wrap.length || !$nav.length) {
+            return;
+        }
+
+        $widgets.each(function () {
+            var $w = $(this),
+                title = $.trim($w.find('.block-title h3').first().text());
+            if (!title) {
+                return; // untitled gadgets are not menu items and stay visible
+            }
+            var n = $panels.length + 1,
+                id = 'kk-resume-' + n;
+            $w.attr({ id: $w.attr('id') || id, role: 'tabpanel' }).addClass('kk-tab-panel');
+            var $tab = $('<button type="button" class="resume-nav-item" role="tab"></button>')
+                .attr('aria-controls', $w.attr('id'))
+                .append('<span class="rn-num">' + pad(n) + '</span>')
+                .append($('<span class="rn-label"></span>').text(title));
+            $w.attr('aria-label', title);
+            $nav.append($tab);
+            $tabs = $tabs.add($tab);
+            $panels = $panels.add($w);
+        });
+
+        if (!$panels.length) {
+            return;
+        }
+        $nav.attr('role', 'tablist').attr('aria-orientation', 'vertical');
+
+        // Download CV link -> last menu item
+        var $cv = $wrap.find('.resume-cv a').first();
+        if ($cv.length) {
+            var href = $.trim($cv.attr('href') || ''),
+                unset = !href || href === '#',
+                $item = $('<a class="resume-nav-item resume-nav-cv"></a>')
+                    .attr('href', unset ? '#' : href)
+                    .append('<span class="rn-num">' + pad($panels.length + 1) + '</span>')
+                    .append($('<span class="rn-label"></span>').text($.trim($cv.text()) || 'Download CV'))
+                    .append('<i class="fas fa-download rn-icon" aria-hidden="true"></i>');
+            if (unset) {
+                $item.addClass('is-unset').attr('title', 'CV link not set').on('click', function (e) {
+                    e.preventDefault();
+                });
+            } else {
+                $item.attr({ target: '_blank', rel: 'noopener' });
+            }
+            $nav.append('<span class="resume-nav-divider" aria-hidden="true"></span>').append($item);
+            $wrap.find('.resume-cv').addClass('kk-cv-moved');
+        }
+
+        function select(i, focus) {
+            var $panel = $panels.eq(i);
+            $tabs.removeClass('active').attr({ 'aria-selected': 'false', tabindex: '-1' });
+            $tabs.eq(i).addClass('active').attr({ 'aria-selected': 'true', tabindex: '0' });
+            if (focus) {
+                $tabs.eq(i).trigger('focus');
+            }
+            $panels.not($panel).addClass('kk-tab-hidden').removeClass('kk-tab-in');
+            $panel.removeClass('kk-tab-hidden kk-tab-in');
+            void $panel[0].offsetWidth; // restart the fade-in animation
+            $panel.addClass('kk-tab-in');
+            // Carousels measure 0 px while hidden: resize them now that they are visible
+            $panel.find('.owl-carousel').trigger('refresh.owl.carousel');
+        }
+
+        $nav.on('click', 'button.resume-nav-item', function () {
+            select($tabs.index(this));
+            var $page = $wrap.closest('.pt-page'),
+                top = $wrap.offset().top - $page.offset().top + $page.scrollTop() - 20;
+            if ($page.scrollTop() > top) {
+                $page.stop().animate({ scrollTop: top }, 300);
+            }
+        }).on('keydown', 'button.resume-nav-item', function (e) {
+            var i = $tabs.index(this),
+                last = $tabs.length - 1,
+                next = null;
+            if (e.which === 40 || e.which === 39) { next = i === last ? 0 : i + 1; }      // down / right
+            else if (e.which === 38 || e.which === 37) { next = i === 0 ? last : i - 1; } // up / left
+            else if (e.which === 36) { next = 0; }                                       // home
+            else if (e.which === 35) { next = last; }                                    // end
+            if (next !== null) {
+                e.preventDefault();
+                select(next, true);
+            }
+        });
+
+        $wrap.addClass('kk-tabs-ready');
+        select(0);
+    }
+
     //On Window load & Resize
     $(window)
         .on('load', function () {
@@ -7213,6 +7674,19 @@ var PageTransitions = (function ($) {
     // On Document Ready
     $(function () {
         normalizeMenuLinks();
+
+        // About Me: hide the blocks area under the photo/intro while none of its gadgets
+        // has anything to show (e.g. only the commented-out Clients example).
+        $('.about-blocks').each(function () {
+            var hasContent = $(this).find('.widget').filter(function () {
+                var $w = $(this).clone();
+                $w.find('.widget-item-control, script, style').remove();
+                return $.trim($w.text()).length > 0 || $w.find('img, iframe, video, svg').length > 0;
+            }).length > 0;
+            if (!hasContent) {
+                $(this).closest('.section-inner').addClass('kk-empty');
+            }
+        });
 
         // Mobile header mirrors the sidebar photo
         var photo = $('.my-photo img').attr('src');
@@ -7250,19 +7724,144 @@ var PageTransitions = (function ($) {
             mobileMenuHide();
         });
 
-        // Testimonials Slider
+        initResumeTabs();
+
+        // Testimonials Slider: one quote at a time, slides on its own,
+        // pauses while hovered; arrows and dots for manual control.
         $(".testimonials.owl-carousel").owlCarousel({
             nav: true,
-            items: 3,
-            loop: false,
+            dots: true,
+            items: 1,
+            loop: $(".testimonials.owl-carousel .testimonial-item").length > 1,
             navText: false,
             margin: 25,
+            autoplay: true,
+            autoplayTimeout: 8000,
+            autoplayHoverPause: true,
+            smartSpeed: 600
+        });
+        // Fit the slider to the quote on show (quotes differ a lot in length).
+        // Owl's own autoHeight fails here because the slider starts in a hidden tab.
+        $(".testimonials.owl-carousel").on('changed.owl.carousel refreshed.owl.carousel resized.owl.carousel', function (e) {
+            if (e.type === 'changed' && (!e.property || e.property.name !== 'position')) { return; }
+            var $item = e.type === 'changed' && e.item ? $(this).find('.owl-item').eq(e.item.index) : $(this).find('.owl-item.active').first();
+            var h = $item.outerHeight();
+            if (h) { $(this).find('.owl-stage-outer').css('height', h); }
+        }).trigger('refresh.owl.carousel');
+
+        // Certification: thumbnail carousel + pop-up slideshow with details.
+        // Each thumbnail's title is "Name|Provider|Date line|Credential URL".
+        // It is moved to data-certi so the browser doesn't show it as a tooltip.
+        $('.certificates a.certi-thumb').each(function () {
+            var $a = $(this);
+            if ($a.attr('title')) {
+                $a.attr('data-certi', $a.attr('title')).removeAttr('title');
+            }
+        });
+
+        var certiOptions = {
+            nav: true,
+            dots: true,
+            items: 2,
+            loop: false, // no cloned items, so the pop-up gallery has no duplicates
+            navText: false,
+            margin: 15,
             responsive: {
                 0: { items: 1 },
-                480: { items: 1 },
-                768: { items: 2 },
-                1200: { items: 2 }
+                480: { items: 2 }
             }
+        };
+
+        // Tag badges + filter buttons (ul.certi-filters, data-filter = a tag or "all").
+        // Each certi-item lists its tags in data-tags="Technical, Managerial".
+        function certiTags($item) {
+            return $.map(($item.attr('data-tags') || '').split(','), function (t) {
+                t = $.trim(t);
+                return t ? t : null;
+            });
+        }
+
+        $('.certificates.owl-carousel').each(function () {
+            var $car = $(this),
+                $items = $car.children('.certi-item'),
+                $filters = $car.closest('.widget').find('.certi-filters');
+
+            $items.each(function () {
+                var tags = certiTags($(this)), $box;
+                if (!tags.length) { return; }
+                $box = $('<div class="certi-tags"></div>');
+                $.each(tags, function (i, t) {
+                    $box.append($('<span class="certi-tag"></span>').text(t));
+                });
+                $(this).find('.certi-content').append($box);
+            });
+
+            if (!$filters.length) { return; }
+
+            $filters.on('click', 'a[data-filter]', function (e) {
+                e.preventDefault();
+                var $li = $(this).parent(),
+                    want = $.trim($(this).attr('data-filter') || 'all').toLowerCase(),
+                    $match;
+                if ($li.hasClass('active')) { return; }
+                $li.addClass('active').siblings().removeClass('active');
+
+                $match = want === 'all' ? $items : $items.filter(function () {
+                    return $.inArray(want, $.map(certiTags($(this)), function (t) { return t.toLowerCase(); })) !== -1;
+                });
+
+                // Rebuild the carousel with the matching certificates only; the pop-up
+                // gallery follows automatically (it uses the thumbnails in the carousel).
+                $car.trigger('destroy.owl.carousel');
+                $items.detach();
+                $car.siblings('.certi-empty').remove();
+                if ($match.length) {
+                    $car.append($match).owlCarousel(certiOptions);
+                } else {
+                    $car.after('<p class="certi-empty">No certificates for this tag yet.</p>');
+                }
+                $car.removeClass('kk-tab-in');
+                void $car[0].offsetWidth; // restart the fade
+                $car.addClass('kk-tab-in');
+            });
+        });
+
+        $(".certificates.owl-carousel").imagesLoaded().owlCarousel(certiOptions);
+
+        function certiEsc(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        $('.certificates').each(function () {
+            $(this).magnificPopup({
+                delegate: 'a.certi-thumb',
+                type: 'image',
+                removalDelay: 300,
+                mainClass: 'mfp-fade',
+                gallery: {
+                    enabled: true,
+                    tCounter: '%curr% / %total%'
+                },
+                image: {
+                    titleSrc: function (item) {
+                        var parts = (item.el.attr('data-certi') || '').split('|'),
+                            name = parts[0] || '',
+                            provider = parts[1] || '',
+                            date = parts[2] || '',
+                            url = $.trim(parts[3] || ''),
+                            html = '<div class="certi-caption">';
+                        if (name) { html += '<div class="certi-caption-title">' + certiEsc(name) + '</div>'; }
+                        if (provider) { html += '<div class="certi-caption-provider">' + certiEsc(provider) + '</div>'; }
+                        if (date) { html += '<div class="certi-caption-date">' + certiEsc(date) + '</div>'; }
+                        if (/^https?:\/\//i.test(url)) {
+                            html += '<a class="certi-caption-link" href="' + certiEsc(url) + '" target="_blank" rel="noopener">View credential</a>';
+                        }
+                        return html + '</div>';
+                    }
+                }
+            });
         });
 
         $(".clients.owl-carousel").imagesLoaded().owlCarousel({

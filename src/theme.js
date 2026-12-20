@@ -432,6 +432,18 @@ var PageTransitions = (function ($) {
             }
             $(this).attr('href', isHome ? '#' + id : home + '#' + id);
         });
+
+        // Drop repeated menu items (same link), e.g. a leftover "Contact" kept in Blogger's saved Main Menu
+        var seen = {};
+        $('.site-main-menu > li').each(function () {
+            var key = ($(this).children('a').attr('href') || '').toLowerCase();
+            if (!key) return;
+            if (seen[key]) {
+                $(this).remove();
+            } else {
+                seen[key] = true;
+            }
+        });
     }
 
     // Share buttons: <a class="btn" data-share="facebook|twitter|linkedin|whatsapp|email">
@@ -478,6 +490,106 @@ var PageTransitions = (function ($) {
         }
     }
 
+    // Resume: one gadget per section, shown one at a time, chosen from the menu on the right.
+    // Menu label = gadget title (its .block-title heading); menu order = gadget order in Layout.
+    // The "Resume: Download CV" gadget's link becomes the last menu item.
+    function initResumeTabs() {
+        var $wrap = $('.resume-tabs'),
+            $nav = $wrap.find('.resume-nav'),
+            $widgets = $wrap.find('.resume-sections .widget'),
+            $tabs = $(),
+            $panels = $(),
+            pad = function (n) { return (n < 10 ? '0' : '') + n; };
+
+        if (!$wrap.length || !$nav.length) {
+            return;
+        }
+
+        $widgets.each(function () {
+            var $w = $(this),
+                title = $.trim($w.find('.block-title h3').first().text());
+            if (!title) {
+                return; // untitled gadgets are not menu items and stay visible
+            }
+            var n = $panels.length + 1,
+                id = 'kk-resume-' + n;
+            $w.attr({ id: $w.attr('id') || id, role: 'tabpanel' }).addClass('kk-tab-panel');
+            var $tab = $('<button type="button" class="resume-nav-item" role="tab"></button>')
+                .attr('aria-controls', $w.attr('id'))
+                .append('<span class="rn-num">' + pad(n) + '</span>')
+                .append($('<span class="rn-label"></span>').text(title));
+            $w.attr('aria-label', title);
+            $nav.append($tab);
+            $tabs = $tabs.add($tab);
+            $panels = $panels.add($w);
+        });
+
+        if (!$panels.length) {
+            return;
+        }
+        $nav.attr('role', 'tablist').attr('aria-orientation', 'vertical');
+
+        // Download CV link -> last menu item
+        var $cv = $wrap.find('.resume-cv a').first();
+        if ($cv.length) {
+            var href = $.trim($cv.attr('href') || ''),
+                unset = !href || href === '#',
+                $item = $('<a class="resume-nav-item resume-nav-cv"></a>')
+                    .attr('href', unset ? '#' : href)
+                    .append('<span class="rn-num">' + pad($panels.length + 1) + '</span>')
+                    .append($('<span class="rn-label"></span>').text($.trim($cv.text()) || 'Download CV'))
+                    .append('<i class="fas fa-download rn-icon" aria-hidden="true"></i>');
+            if (unset) {
+                $item.addClass('is-unset').attr('title', 'CV link not set').on('click', function (e) {
+                    e.preventDefault();
+                });
+            } else {
+                $item.attr({ target: '_blank', rel: 'noopener' });
+            }
+            $nav.append('<span class="resume-nav-divider" aria-hidden="true"></span>').append($item);
+            $wrap.find('.resume-cv').addClass('kk-cv-moved');
+        }
+
+        function select(i, focus) {
+            var $panel = $panels.eq(i);
+            $tabs.removeClass('active').attr({ 'aria-selected': 'false', tabindex: '-1' });
+            $tabs.eq(i).addClass('active').attr({ 'aria-selected': 'true', tabindex: '0' });
+            if (focus) {
+                $tabs.eq(i).trigger('focus');
+            }
+            $panels.not($panel).addClass('kk-tab-hidden').removeClass('kk-tab-in');
+            $panel.removeClass('kk-tab-hidden kk-tab-in');
+            void $panel[0].offsetWidth; // restart the fade-in animation
+            $panel.addClass('kk-tab-in');
+            // Carousels measure 0 px while hidden: resize them now that they are visible
+            $panel.find('.owl-carousel').trigger('refresh.owl.carousel');
+        }
+
+        $nav.on('click', 'button.resume-nav-item', function () {
+            select($tabs.index(this));
+            var $page = $wrap.closest('.pt-page'),
+                top = $wrap.offset().top - $page.offset().top + $page.scrollTop() - 20;
+            if ($page.scrollTop() > top) {
+                $page.stop().animate({ scrollTop: top }, 300);
+            }
+        }).on('keydown', 'button.resume-nav-item', function (e) {
+            var i = $tabs.index(this),
+                last = $tabs.length - 1,
+                next = null;
+            if (e.which === 40 || e.which === 39) { next = i === last ? 0 : i + 1; }      // down / right
+            else if (e.which === 38 || e.which === 37) { next = i === 0 ? last : i - 1; } // up / left
+            else if (e.which === 36) { next = 0; }                                       // home
+            else if (e.which === 35) { next = last; }                                    // end
+            if (next !== null) {
+                e.preventDefault();
+                select(next, true);
+            }
+        });
+
+        $wrap.addClass('kk-tabs-ready');
+        select(0);
+    }
+
     //On Window load & Resize
     $(window)
         .on('load', function () {
@@ -494,6 +606,19 @@ var PageTransitions = (function ($) {
     // On Document Ready
     $(function () {
         normalizeMenuLinks();
+
+        // About Me: hide the blocks area under the photo/intro while none of its gadgets
+        // has anything to show (e.g. only the commented-out Clients example).
+        $('.about-blocks').each(function () {
+            var hasContent = $(this).find('.widget').filter(function () {
+                var $w = $(this).clone();
+                $w.find('.widget-item-control, script, style').remove();
+                return $.trim($w.text()).length > 0 || $w.find('img, iframe, video, svg').length > 0;
+            }).length > 0;
+            if (!hasContent) {
+                $(this).closest('.section-inner').addClass('kk-empty');
+            }
+        });
 
         // Mobile header mirrors the sidebar photo
         var photo = $('.my-photo img').attr('src');
@@ -531,19 +656,144 @@ var PageTransitions = (function ($) {
             mobileMenuHide();
         });
 
-        // Testimonials Slider
+        initResumeTabs();
+
+        // Testimonials Slider: one quote at a time, slides on its own,
+        // pauses while hovered; arrows and dots for manual control.
         $(".testimonials.owl-carousel").owlCarousel({
             nav: true,
-            items: 3,
-            loop: false,
+            dots: true,
+            items: 1,
+            loop: $(".testimonials.owl-carousel .testimonial-item").length > 1,
             navText: false,
             margin: 25,
+            autoplay: true,
+            autoplayTimeout: 8000,
+            autoplayHoverPause: true,
+            smartSpeed: 600
+        });
+        // Fit the slider to the quote on show (quotes differ a lot in length).
+        // Owl's own autoHeight fails here because the slider starts in a hidden tab.
+        $(".testimonials.owl-carousel").on('changed.owl.carousel refreshed.owl.carousel resized.owl.carousel', function (e) {
+            if (e.type === 'changed' && (!e.property || e.property.name !== 'position')) { return; }
+            var $item = e.type === 'changed' && e.item ? $(this).find('.owl-item').eq(e.item.index) : $(this).find('.owl-item.active').first();
+            var h = $item.outerHeight();
+            if (h) { $(this).find('.owl-stage-outer').css('height', h); }
+        }).trigger('refresh.owl.carousel');
+
+        // Certification: thumbnail carousel + pop-up slideshow with details.
+        // Each thumbnail's title is "Name|Provider|Date line|Credential URL".
+        // It is moved to data-certi so the browser doesn't show it as a tooltip.
+        $('.certificates a.certi-thumb').each(function () {
+            var $a = $(this);
+            if ($a.attr('title')) {
+                $a.attr('data-certi', $a.attr('title')).removeAttr('title');
+            }
+        });
+
+        var certiOptions = {
+            nav: true,
+            dots: true,
+            items: 2,
+            loop: false, // no cloned items, so the pop-up gallery has no duplicates
+            navText: false,
+            margin: 15,
             responsive: {
                 0: { items: 1 },
-                480: { items: 1 },
-                768: { items: 2 },
-                1200: { items: 2 }
+                480: { items: 2 }
             }
+        };
+
+        // Tag badges + filter buttons (ul.certi-filters, data-filter = a tag or "all").
+        // Each certi-item lists its tags in data-tags="Technical, Managerial".
+        function certiTags($item) {
+            return $.map(($item.attr('data-tags') || '').split(','), function (t) {
+                t = $.trim(t);
+                return t ? t : null;
+            });
+        }
+
+        $('.certificates.owl-carousel').each(function () {
+            var $car = $(this),
+                $items = $car.children('.certi-item'),
+                $filters = $car.closest('.widget').find('.certi-filters');
+
+            $items.each(function () {
+                var tags = certiTags($(this)), $box;
+                if (!tags.length) { return; }
+                $box = $('<div class="certi-tags"></div>');
+                $.each(tags, function (i, t) {
+                    $box.append($('<span class="certi-tag"></span>').text(t));
+                });
+                $(this).find('.certi-content').append($box);
+            });
+
+            if (!$filters.length) { return; }
+
+            $filters.on('click', 'a[data-filter]', function (e) {
+                e.preventDefault();
+                var $li = $(this).parent(),
+                    want = $.trim($(this).attr('data-filter') || 'all').toLowerCase(),
+                    $match;
+                if ($li.hasClass('active')) { return; }
+                $li.addClass('active').siblings().removeClass('active');
+
+                $match = want === 'all' ? $items : $items.filter(function () {
+                    return $.inArray(want, $.map(certiTags($(this)), function (t) { return t.toLowerCase(); })) !== -1;
+                });
+
+                // Rebuild the carousel with the matching certificates only; the pop-up
+                // gallery follows automatically (it uses the thumbnails in the carousel).
+                $car.trigger('destroy.owl.carousel');
+                $items.detach();
+                $car.siblings('.certi-empty').remove();
+                if ($match.length) {
+                    $car.append($match).owlCarousel(certiOptions);
+                } else {
+                    $car.after('<p class="certi-empty">No certificates for this tag yet.</p>');
+                }
+                $car.removeClass('kk-tab-in');
+                void $car[0].offsetWidth; // restart the fade
+                $car.addClass('kk-tab-in');
+            });
+        });
+
+        $(".certificates.owl-carousel").imagesLoaded().owlCarousel(certiOptions);
+
+        function certiEsc(s) {
+            return String(s).replace(/[&<>"']/g, function (c) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+            });
+        }
+
+        $('.certificates').each(function () {
+            $(this).magnificPopup({
+                delegate: 'a.certi-thumb',
+                type: 'image',
+                removalDelay: 300,
+                mainClass: 'mfp-fade',
+                gallery: {
+                    enabled: true,
+                    tCounter: '%curr% / %total%'
+                },
+                image: {
+                    titleSrc: function (item) {
+                        var parts = (item.el.attr('data-certi') || '').split('|'),
+                            name = parts[0] || '',
+                            provider = parts[1] || '',
+                            date = parts[2] || '',
+                            url = $.trim(parts[3] || ''),
+                            html = '<div class="certi-caption">';
+                        if (name) { html += '<div class="certi-caption-title">' + certiEsc(name) + '</div>'; }
+                        if (provider) { html += '<div class="certi-caption-provider">' + certiEsc(provider) + '</div>'; }
+                        if (date) { html += '<div class="certi-caption-date">' + certiEsc(date) + '</div>'; }
+                        if (/^https?:\/\//i.test(url)) {
+                            html += '<a class="certi-caption-link" href="' + certiEsc(url) + '" target="_blank" rel="noopener">View credential</a>';
+                        }
+                        return html + '</div>';
+                    }
+                }
+            });
         });
 
         $(".clients.owl-carousel").imagesLoaded().owlCarousel({

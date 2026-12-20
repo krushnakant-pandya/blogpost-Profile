@@ -6023,12 +6023,22 @@ toggle = yes</b:widget-setting>
                               <b:widget-setting name='content'><![CDATA[<div class="hp-text-block">
   <!-- Rotating subtitles: add/remove <div class="item"> blocks -->
   <div class="owl-carousel text-rotation">
-    <div class="item"><div class="sp-subtitle">Web Designer</div></div>
-    <div class="item"><div class="sp-subtitle">Frontend Developer</div></div>
+    <div class="item"><div class="sp-subtitle">Operations</div></div>
+    <div class="item"><div class="sp-subtitle">Management</div></div>
+    <div class="item"><div class="sp-subtitle">Technical Excellence</div></div>
   </div>
   <h2 class="hp-main-title">Krushnakant Pandya</h2>
-  <p>Write a short introduction about yourself here: who you are, what you do and what you are passionate about.</p>
-  <p>Add a second paragraph about your experience, the kind of projects you enjoy, or what you are looking for next.</p>
+<p> Welcome to my corner of the internet. I'm Krushnakant Pandya, a Solution Architect who designs AI-enabled solutions for enterprise organizations. I write about how large organizations can adopt AI in ways that are secure, scalable, and tied to real business outcomes. My work has covered three connected areas: operations, management, and technical excellence, and each one now feeds into how I approach AI architecture.</p> 
+
+<p> I hold the Project Management Professional (PMP) certification, along with Certified Scrum Master and Microsoft Certified Professional (MCP) credentials. Over 19+ years, I've worked in Agile and Scrum environments, enterprise product architecture, and solution design, turning complex business problems into systems that hold up in production.</p>
+
+<p> On the operations side, I've focused on the day-to-day machinery that keeps delivery healthy: requirement analysis, resource planning, and governance using tools like JIRA, Git, SVN, and TFS. I've led globally distributed teams, and I've learned that clear communication and shared goals matter more than geography. I also contribute to presales engagements, helping shape solutions before a single line of code is written.</p>
+
+<p> On the management side, I work at both project and portfolio levels, balancing scope, cost, and timelines while keeping each initiative aligned with the broader strategy. For AI programs, that alignment is what separates a successful pilot from one that never reaches production.</p>
+
+<p> On the architecture side, my depth spans modern front-end frameworks like Angular and React and backend development within the .NET ecosystem. I design end-to-end enterprise architectures on cloud platforms, with security and performance built in from the start. My current focus is Agentic AI, Generative AI, and Large Language Models (LLMs). I help enterprises decide where these technologies fit, how to integrate them with existing systems and data, and how to govern them responsibly as they move into production.</p>
+
+<p> This blog is where I share architectural patterns, practical lessons from enterprise AI projects, and my thinking on how organizations can design AI solutions that teams can actually build, run, and trust.</p>
   <div class="hp-buttons">
     <a href="#" target="_blank" class="btn btn-primary">Download CV</a>
   </div>
@@ -6164,7 +6174,7 @@ toggle = yes</b:widget-setting>
                 <b:section class='page-title' id='resume-title' maxwidgets='1' name='Resume: Title' showaddelement='no'>
                   <b:widget id='HTML10' locked='false' title='Resume' type='HTML' version='2' visible='true'>
                     <b:widget-settings>
-                      <b:widget-setting name='content'>7 Years of Experience</b:widget-setting>
+                      <b:widget-setting name='content'>19+ Years of Experience</b:widget-setting>
                     </b:widget-settings>
                     <b:includable id='main'>
                       <div class='section-title-block second-style'>
@@ -6354,13 +6364,13 @@ Built modules, resolved bugs, and extended existing applications.</p>
 </ul>
 <div class="certificates owl-carousel">
     <div class="certi-item" data-tags="Technical">
-      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+1" title="Sample Certificate 1|Issuing Organization|Earned: Mar 2025|https://www.example.com/credential/1">
-        <img src="https://placehold.co/400x280/png?text=Certificate+1" alt="Sample Certificate 1"/>
+      <a class="certi-thumb" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMohoF1BgFZ4lWv6_0snIbn9qwhb9aMHNpTLx9febDXBZy9KUvcLi1e-d6AhFxX71SY2Ex946QyOAc2OPB6_BfpT021eDoN3PEZavkxO97v841FHy9lnrkULDXwjYniwKteTQlbZyQEwPslTkrPvwg9G29F79U1DFGvbhiwMpEsMw2EYhli6rukMyYhWSD/s1600-rw/AZ-900-Certificate.png" title="AZ - 900|Microsoft|Earned: Sep 2023|https://learn.microsoft.com/api/credentials/share/en-us/KrushnakantPandya/C8A8193C8093219E?sharingId=6E7DF99228F1FE33">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMohoF1BgFZ4lWv6_0snIbn9qwhb9aMHNpTLx9febDXBZy9KUvcLi1e-d6AhFxX71SY2Ex946QyOAc2OPB6_BfpT021eDoN3PEZavkxO97v841FHy9lnrkULDXwjYniwKteTQlbZyQEwPslTkrPvwg9G29F79U1DFGvbhiwMpEsMw2EYhli6rukMyYhWSD/s1600-rw/AZ-900-Certificate.png" alt="AZ-900-Certificate"/>
       </a>
       <div class="certi-content">
-        <h4 class="certi-title">Sample Certificate 1</h4>
-        <div class="certi-provider">Issuing Organization</div>
-        <div class="certi-date">Mar 2025</div>
+        <h4 class="certi-title">Microsoft Certified: Azure Fundamentals</h4>
+        <div class="certi-provider">Microsoft</div>
+        <div class="certi-date">Sep 2023</div>
       </div>
     </div>
     <div class="certi-item" data-tags="Technical">
@@ -6374,13 +6384,13 @@ Built modules, resolved bugs, and extended existing applications.</p>
       </div>
     </div>
     <div class="certi-item" data-tags="Managerial">
-      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+3" title="Sample Certificate 3|Issuing Organization|Earned: Jun 2024|https://www.example.com/credential/3">
-        <img src="https://placehold.co/400x280/png?text=Certificate+3" alt="Sample Certificate 3"/>
+      <a class="certi-thumb" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNjKOESwjxt1xbfcUuRORZvyBDXuSiFTukDzOzzdD0yHSjj85movdTBV3Dw7pq3IPEegseMLSdvg2XENGPFaPLIpR1EF3hG6UuE4mA6doV1rqB0GiQuJmyZGpp1LB7UhV4A0APLmy_6hHYChdCr76OEz31jXeBMZjJm4EDbwSCAVwggOk0KrzygdwCMfVp/s1600/CSM-Scrum-Alliance.png" title="Certified Scrum Master|Scrum Alliance|Earned: Oct 2017|https://www.example.com/credential/3">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNjKOESwjxt1xbfcUuRORZvyBDXuSiFTukDzOzzdD0yHSjj85movdTBV3Dw7pq3IPEegseMLSdvg2XENGPFaPLIpR1EF3hG6UuE4mA6doV1rqB0GiQuJmyZGpp1LB7UhV4A0APLmy_6hHYChdCr76OEz31jXeBMZjJm4EDbwSCAVwggOk0KrzygdwCMfVp/s1600/CSM-Scrum-Alliance.png" alt="Certified Scrum Master"/>
       </a>
       <div class="certi-content">
-        <h4 class="certi-title">Sample Certificate 3</h4>
-        <div class="certi-provider">Issuing Organization</div>
-        <div class="certi-date">Jun 2024</div>
+        <h4 class="certi-title">Certified Scrum Master</h4>
+        <div class="certi-provider">Scrum Alliance</div>
+        <div class="certi-date">Oct 2017</div>
       </div>
     </div>
     <div class="certi-item" data-tags="Managerial">

@@ -271,12 +271,22 @@ toggle = yes</b:widget-setting>
                               <b:widget-setting name='content'><![CDATA[<div class="hp-text-block">
   <!-- Rotating subtitles: add/remove <div class="item"> blocks -->
   <div class="owl-carousel text-rotation">
-    <div class="item"><div class="sp-subtitle">Web Designer</div></div>
-    <div class="item"><div class="sp-subtitle">Frontend Developer</div></div>
+    <div class="item"><div class="sp-subtitle">Operations</div></div>
+    <div class="item"><div class="sp-subtitle">Management</div></div>
+    <div class="item"><div class="sp-subtitle">Technical Excellence</div></div>
   </div>
   <h2 class="hp-main-title">Krushnakant Pandya</h2>
-  <p>Write a short introduction about yourself here: who you are, what you do and what you are passionate about.</p>
-  <p>Add a second paragraph about your experience, the kind of projects you enjoy, or what you are looking for next.</p>
+<p> Welcome to my corner of the internet. I'm Krushnakant Pandya, a Solution Architect who designs AI-enabled solutions for enterprise organizations. I write about how large organizations can adopt AI in ways that are secure, scalable, and tied to real business outcomes. My work has covered three connected areas: operations, management, and technical excellence, and each one now feeds into how I approach AI architecture.</p> 
+
+<p> I hold the Project Management Professional (PMP) certification, along with Certified Scrum Master and Microsoft Certified Professional (MCP) credentials. Over 19+ years, I've worked in Agile and Scrum environments, enterprise product architecture, and solution design, turning complex business problems into systems that hold up in production.</p>
+
+<p> On the operations side, I've focused on the day-to-day machinery that keeps delivery healthy: requirement analysis, resource planning, and governance using tools like JIRA, Git, SVN, and TFS. I've led globally distributed teams, and I've learned that clear communication and shared goals matter more than geography. I also contribute to presales engagements, helping shape solutions before a single line of code is written.</p>
+
+<p> On the management side, I work at both project and portfolio levels, balancing scope, cost, and timelines while keeping each initiative aligned with the broader strategy. For AI programs, that alignment is what separates a successful pilot from one that never reaches production.</p>
+
+<p> On the architecture side, my depth spans modern front-end frameworks like Angular and React and backend development within the .NET ecosystem. I design end-to-end enterprise architectures on cloud platforms, with security and performance built in from the start. My current focus is Agentic AI, Generative AI, and Large Language Models (LLMs). I help enterprises decide where these technologies fit, how to integrate them with existing systems and data, and how to govern them responsibly as they move into production.</p>
+
+<p> This blog is where I share architectural patterns, practical lessons from enterprise AI projects, and my thinking on how organizations can design AI solutions that teams can actually build, run, and trust.</p>
   <div class="hp-buttons">
     <a href="#" target="_blank" class="btn btn-primary">Download CV</a>
   </div>
@@ -452,26 +462,25 @@ toggle = yes</b:widget-setting>
     <div class="divider"></div>
     <div class="right-part">
       <h4 class="item-title">Sr. Project Manager</h4>
-      <p>Conceptualized and visualized the Police Vertical and Port Inventory Management System products.
-Defined business, functional, and non-functional requirements, then scoped, prioritized, and estimated the work, including feasibility checks, milestones, and time to market.
-Coordinated with internal and external stakeholders and assessed new technologies for cost-to-value.
-Procured tools and training for the team.
-Designed end-to-end solutions and architecture at the product and segment level.
-Identified root causes of defects and articulated their business impact.
+      <p>Conceptualized and visualized the Police Vertical and Port Inventory Management System products. <br/>
+Defined business, functional, and non-functional requirements, then scoped, prioritized, and estimated the work, including feasibility checks, milestones, and time to market. <br/>
+Coordinated with internal and external stakeholders and assessed new technologies for cost-to-value. <br/>
+Procured tools and training for the team. <br/>
+Designed end-to-end solutions and architecture at the product and segment level. <br/>
+Identified root causes of defects and articulated their business impact. <br/>
 
-Projects
+<b><u>Projects:</u></b>
 
-Port Inventory Management SaaS (team of 20): Product manager from concept through production. Now in maintenance, enhancement, and new feature development.
-IGiS Police Vertical (team of 15): Product manager from concept through production. A geo-enabled solution for police operations, including crime analysis, CCTV integration, and GPS tracking.
-IGiS Smart City (3 projects, team of 20): Product manager from RFO through production, UAT, and FAT. A GIS-based platform for utilities, waste management, revenue, and citizen services.
+Port Inventory Management SaaS (team of 20): Product manager from concept through production. Now in maintenance, enhancement, and new feature development. <br/>
+IGiS Police Vertical (team of 15): Product manager from concept through production. A geo-enabled solution for police operations, including crime analysis, CCTV integration, and GPS tracking. <br/>
+IGiS Smart City (3 projects, team of 20): Product manager from RFO through production, UAT, and FAT. A GIS-based platform for utilities, waste management, revenue, and citizen services. <br/>
 
-Achievements
-
-Contributed to the organization's CMMI Level-3 certification and CMMI Level-3 audit.
-Contributed to the ISO/IEC 27001 audit.
-Obtained a security certification using Burp Suite.
-Led procurement of the abp.io enterprise solution with source code.
-Set up two verticals: Port Inventory Management and Police/Safe City.</p>
+<b><u>Achievements:</u></b>
+Contributed to the organization's CMMI Level-3 certification and CMMI Level-3 audit.  <br/>
+Contributed to the ISO/IEC 27001 audit. <br/>
+Obtained a security certification using Burp Suite. <br/>
+Led procurement of the abp.io enterprise solution with source code. <br/>
+Set up two verticals: Port Inventory Management and Police/Safe City.</p> 
     </div>
   </div>
   <div class="timeline-item clearfix">

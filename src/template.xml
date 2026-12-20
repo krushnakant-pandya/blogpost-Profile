@@ -157,16 +157,14 @@ toggle = yes</b:widget-setting>
             <b:widget-settings>
               <b:widget-setting name='link-0'>#about-me</b:widget-setting>
               <b:widget-setting name='text-0'>About Me</b:widget-setting>
-              <b:widget-setting name='link-1'>#what-i-do</b:widget-setting>
-              <b:widget-setting name='text-1'>What I Do</b:widget-setting>
-              <b:widget-setting name='link-2'>#resume</b:widget-setting>
-              <b:widget-setting name='text-2'>Resume</b:widget-setting>
-              <b:widget-setting name='link-3'>#portfolio</b:widget-setting>
-              <b:widget-setting name='text-3'>Portfolio</b:widget-setting>
-              <b:widget-setting name='link-4'>#blog</b:widget-setting>
-              <b:widget-setting name='text-4'>Blog</b:widget-setting>
-              <b:widget-setting name='link-5'>#contact</b:widget-setting>
-              <b:widget-setting name='text-5'>Contact</b:widget-setting>
+              <b:widget-setting name='link-1'>#resume</b:widget-setting>
+              <b:widget-setting name='text-1'>Resume</b:widget-setting>
+              <b:widget-setting name='link-2'>#portfolio</b:widget-setting>
+              <b:widget-setting name='text-2'>Project Portfolio</b:widget-setting>
+              <b:widget-setting name='link-3'>#blog</b:widget-setting>
+              <b:widget-setting name='text-3'>Blog</b:widget-setting>
+              <b:widget-setting name='link-4'>#contact</b:widget-setting>
+              <b:widget-setting name='text-4'>Contact</b:widget-setting>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
@@ -335,94 +333,13 @@ toggle = yes</b:widget-setting>
               </div>
             </section>
 
-            <!-- ===== What I Do ===== -->
-            <section class='pt-page' data-id='what-i-do'>
-              <div class='section-inner custom-page-content'>
-                <b:section class='page-title' id='what-i-do-title' maxwidgets='1' name='What I Do: Title' showaddelement='no'>
-                  <b:widget id='HTML16' locked='false' title='What I Do' type='HTML' version='2' visible='true'>
-                    <b:widget-settings>
-                      <b:widget-setting name='content'>Services I Offer</b:widget-setting>
-                    </b:widget-settings>
-                    <b:includable id='main'>
-                      <div class='section-title-block second-style'>
-                        <h2 class='section-title'><data:title/></h2>
-                        <h5 class='section-description'><data:content/></h5>
-                      </div>
-                    </b:includable>
-                  </b:widget>
-                </b:section>
-
-                <div class='section-content'>
-                  <b:section class='what-i-do-blocks' id='what-i-do-blocks' name='What I Do: Blocks' showaddelement='yes'>
-
-                    <b:widget id='HTML2' locked='false' title='' type='HTML' version='2' visible='true'>
-                      <b:widget-settings>
-                        <b:widget-setting name='content'><![CDATA[<div class="row">
-  <div class="col-xs-12 col-sm-6">
-    <div class="col-inner">
-      <div class="info-list-w-icon">
-        <div class="info-block-w-icon">
-          <div class="ci-icon"><i class="lnr lnr-laptop-phone"></i></div>
-          <div class="ci-text">
-            <h4>Web Design</h4>
-            <p>Describe this service in one or two sentences.</p>
-          </div>
-        </div>
-        <div class="info-block-w-icon">
-          <div class="ci-icon"><i class="lnr lnr-code"></i></div>
-          <div class="ci-text">
-            <h4>Development</h4>
-            <p>Describe this service in one or two sentences.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-xs-12 col-sm-6">
-    <div class="col-inner">
-      <div class="info-list-w-icon">
-        <div class="info-block-w-icon">
-          <div class="ci-icon"><i class="lnr lnr-pencil"></i></div>
-          <div class="ci-text">
-            <h4>Writing</h4>
-            <p>Describe this service in one or two sentences.</p>
-          </div>
-        </div>
-        <div class="info-block-w-icon">
-          <div class="ci-icon"><i class="lnr lnr-flag"></i></div>
-          <div class="ci-text">
-            <h4>Management</h4>
-            <p>Describe this service in one or two sentences.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>]]></b:widget-setting>
-                      </b:widget-settings>
-                      <b:includable id='main'>
-                        <b:include name='kkBlock'/>
-                      </b:includable>
-                      <b:includable id='kkBlock'>
-                        <b:if cond='data:title != &quot;&quot;'>
-                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
-                        </b:if>
-                        <data:content/>
-                      </b:includable>
-                    </b:widget>
-
-                  </b:section>
-                </div>
-              </div>
-            </section>
-
             <!-- ===== Resume ===== -->
             <section class='pt-page' data-id='resume'>
               <div class='section-inner custom-page-content'>
                 <b:section class='page-title' id='resume-title' maxwidgets='1' name='Resume: Title' showaddelement='no'>
                   <b:widget id='HTML10' locked='false' title='Resume' type='HTML' version='2' visible='true'>
                     <b:widget-settings>
-                      <b:widget-setting name='content'>7 Years of Experience</b:widget-setting>
+                      <b:widget-setting name='content'>19+ Years of Experience</b:widget-setting>
                     </b:widget-settings>
                     <b:includable id='main'>
                       <div class='section-title-block second-style'>
@@ -451,7 +368,24 @@ toggle = yes</b:widget-setting>
     <div class="divider"></div>
     <div class="right-part">
       <h4 class="item-title">Technical Project Manager</h4>
-      <p>Key responsibilities and achievements.</p>
+      <p>Own the full talent lifecycle for delivery teams, from hiring and onboarding to capability development. <br/>
+Lead presales engagements, shaping solutions and proposals that align with client business goals. <br/>
+Manage client relationships end to end, identifying upsell and cross-sell opportunities that grow account value. <br/>
+Deliver projects using Agile and Scrum, with a focus on enterprise product architecture and solution design. <br/>
+Govern projects through requirement analysis, resource planning, and tooling in JIRA, Git, SVN, and TFS. <br/>
+Lead globally distributed teams, driving collaboration and delivery across geographies. <br/>
+Design microservice, AI, and other architecture frameworks that reduce development cost and raise team efficiency.<br/>
+Define and implement SOPs and delivery processes that standardize quality and predictability. <br/>
+Build secure, high-performance systems on cloud platforms, using Angular, React, and the .NET ecosystem.<br/>
+Drive digital transformation initiatives using Agentic AI, Generative AI, and Large Language Models (LLMs). <br/>
+
+<b><u>Achievements</u></b><br/>
+Built and scaled delivery capability by hiring and onboarding 20 resources across 2 teams. <br/>
+Grew existing accounts by 25% through upsell and cross-sell. <br/>
+Designed a microservice and AI architecture framework that reduced development cost by 30% and improved team efficiency by 25%.<br/>
+Implemented SOPs and delivery processes that improved on-time delivery to 20% across 8 projects.<br/>
+Earned Certified Scrum Master, Microsoft Certified Professional (MCP), and PMP credentials.<br/>
+Accumulated over 18 years of experience across Agile, architecture, and solution design.</p>
     </div>
   </div>
     <div class="timeline-item clearfix">
@@ -611,46 +545,37 @@ Built modules, resolved bugs, and extended existing applications.</p>
     <li><a href="#" data-filter="Managerial">Management</a></li>
 </ul>
 <div class="certificates owl-carousel">
-    <div class="certi-item" data-tags="Technical">
-      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+1" title="Sample Certificate 1|Issuing Organization|Earned: Mar 2025|https://www.example.com/credential/1">
-        <img src="https://placehold.co/400x280/png?text=Certificate+1" alt="Sample Certificate 1"/>
+
+    <div class="certi-item" data-tags="Managerial">
+      <a class="certi-thumb" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgH1cKXpIQnGMmgjqBsaS03vS2CvEcuAGj-4H9ixL9r2HrhtZQqTIpDtUqrwAZljcbgj8uN_2XfJO6_-p7XxWi7_E1R3sH-igGRbX2bu3V6G5G5v8NTsnkz9ZGYmZa8oJhpmw_HY8g_45YVfkY60Htw0WyjwSK3Bcn2GSJqFljJQFmlDmfICnUy5WU0zCQC/s1600/PMP-Certificate.png" title="Project Management Professional (PMP)|Project Management Institute (PMI)|Earned: Mar 2026|https://www.credly.com/badges/e14cd387-f382-439f-ac21-3c7fd3ee6f23/public_url">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgH1cKXpIQnGMmgjqBsaS03vS2CvEcuAGj-4H9ixL9r2HrhtZQqTIpDtUqrwAZljcbgj8uN_2XfJO6_-p7XxWi7_E1R3sH-igGRbX2bu3V6G5G5v8NTsnkz9ZGYmZa8oJhpmw_HY8g_45YVfkY60Htw0WyjwSK3Bcn2GSJqFljJQFmlDmfICnUy5WU0zCQC/s1600/PMP-Certificate.png" alt="Project Management Professional (PMP)"/>
       </a>
       <div class="certi-content">
-        <h4 class="certi-title">Sample Certificate 1</h4>
-        <div class="certi-provider">Issuing Organization</div>
-        <div class="certi-date">Mar 2025</div>
+        <h4 class="certi-title">Project Management Professional (PMP)</h4>
+        <div class="certi-provider">Project Management Institute (PMI)</div>
+        <div class="certi-date">Mar 2026</div>
       </div>
     </div>
-    <div class="certi-item" data-tags="Technical">
-      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+2" title="Sample Certificate 2|Issuing Organization|Earned: Nov 2024|https://www.example.com/credential/2">
-        <img src="https://placehold.co/400x280/png?text=Certificate+2" alt="Sample Certificate 2"/>
+        <div class="certi-item" data-tags="Technical">
+      <a class="certi-thumb" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMohoF1BgFZ4lWv6_0snIbn9qwhb9aMHNpTLx9febDXBZy9KUvcLi1e-d6AhFxX71SY2Ex946QyOAc2OPB6_BfpT021eDoN3PEZavkxO97v841FHy9lnrkULDXwjYniwKteTQlbZyQEwPslTkrPvwg9G29F79U1DFGvbhiwMpEsMw2EYhli6rukMyYhWSD/s1600-rw/AZ-900-Certificate.png" title="AZ - 900|Microsoft|Earned: Sep 2023|https://learn.microsoft.com/api/credentials/share/en-us/KrushnakantPandya/C8A8193C8093219E?sharingId=6E7DF99228F1FE33">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMohoF1BgFZ4lWv6_0snIbn9qwhb9aMHNpTLx9febDXBZy9KUvcLi1e-d6AhFxX71SY2Ex946QyOAc2OPB6_BfpT021eDoN3PEZavkxO97v841FHy9lnrkULDXwjYniwKteTQlbZyQEwPslTkrPvwg9G29F79U1DFGvbhiwMpEsMw2EYhli6rukMyYhWSD/s1600-rw/AZ-900-Certificate.png" alt="AZ-900-Certificate"/>
       </a>
       <div class="certi-content">
-        <h4 class="certi-title">Sample Certificate 2</h4>
-        <div class="certi-provider">Issuing Organization</div>
-        <div class="certi-date">Nov 2024</div>
+        <h4 class="certi-title">Microsoft Certified: Azure Fundamentals</h4>
+        <div class="certi-provider">Microsoft</div>
+        <div class="certi-date">Sep 2023</div>
       </div>
     </div>
     <div class="certi-item" data-tags="Managerial">
-      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+3" title="Sample Certificate 3|Issuing Organization|Earned: Jun 2024|https://www.example.com/credential/3">
-        <img src="https://placehold.co/400x280/png?text=Certificate+3" alt="Sample Certificate 3"/>
+      <a class="certi-thumb" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNjKOESwjxt1xbfcUuRORZvyBDXuSiFTukDzOzzdD0yHSjj85movdTBV3Dw7pq3IPEegseMLSdvg2XENGPFaPLIpR1EF3hG6UuE4mA6doV1rqB0GiQuJmyZGpp1LB7UhV4A0APLmy_6hHYChdCr76OEz31jXeBMZjJm4EDbwSCAVwggOk0KrzygdwCMfVp/s1600/CSM-Scrum-Alliance.png" title="Certified Scrum Master|Scrum Alliance|Earned: Oct 2017|https://www.example.com/credential/3">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiNjKOESwjxt1xbfcUuRORZvyBDXuSiFTukDzOzzdD0yHSjj85movdTBV3Dw7pq3IPEegseMLSdvg2XENGPFaPLIpR1EF3hG6UuE4mA6doV1rqB0GiQuJmyZGpp1LB7UhV4A0APLmy_6hHYChdCr76OEz31jXeBMZjJm4EDbwSCAVwggOk0KrzygdwCMfVp/s1600/CSM-Scrum-Alliance.png" alt="Certified Scrum Master"/>
       </a>
       <div class="certi-content">
-        <h4 class="certi-title">Sample Certificate 3</h4>
-        <div class="certi-provider">Issuing Organization</div>
-        <div class="certi-date">Jun 2024</div>
+        <h4 class="certi-title">Certified Scrum Master</h4>
+        <div class="certi-provider">Scrum Alliance</div>
+        <div class="certi-date">Oct 2017</div>
       </div>
-    </div>
-    <div class="certi-item" data-tags="Managerial">
-      <a class="certi-thumb" href="https://placehold.co/800x560/png?text=Certificate+4" title="Sample Certificate 4|Issuing Organization|Earned: Jan 2024|https://www.example.com/credential/4">
-        <img src="https://placehold.co/400x280/png?text=Certificate+4" alt="Sample Certificate 4"/>
-      </a>
-      <div class="certi-content">
-        <h4 class="certi-title">Sample Certificate 4</h4>
-        <div class="certi-provider">Issuing Organization</div>
-        <div class="certi-date">Jan 2024</div>
-      </div>
-    </div>
+    </div>    
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
@@ -855,7 +780,7 @@ Built modules, resolved bugs, and extended existing applications.</p>
             <section class='pt-page' data-id='portfolio'>
               <div class='section-inner custom-page-content'>
                 <b:section class='page-title' id='portfolio-title' maxwidgets='1' name='Portfolio: Title' showaddelement='no'>
-                  <b:widget id='HTML11' locked='false' title='Portfolio' type='HTML' version='2' visible='true'>
+                  <b:widget id='HTML11' locked='false' title='Project Portfolio' type='HTML' version='2' visible='true'>
                     <b:widget-settings>
                       <b:widget-setting name='content'>My Works</b:widget-setting>
                     </b:widget-settings>

@@ -5747,14 +5747,18 @@ toggle = yes</b:widget-setting>
             <b:widget-settings>
               <b:widget-setting name='link-0'>#about-me</b:widget-setting>
               <b:widget-setting name='text-0'>About Me</b:widget-setting>
-              <b:widget-setting name='link-1'>#resume</b:widget-setting>
-              <b:widget-setting name='text-1'>Resume</b:widget-setting>
-              <b:widget-setting name='link-2'>#portfolio</b:widget-setting>
-              <b:widget-setting name='text-2'>Portfolio</b:widget-setting>
-              <b:widget-setting name='link-3'>#blog</b:widget-setting>
-              <b:widget-setting name='text-3'>Blog</b:widget-setting>
-              <b:widget-setting name='link-4'>#contact</b:widget-setting>
-              <b:widget-setting name='text-4'>Contact</b:widget-setting>
+              <b:widget-setting name='link-1'>#what-i-do</b:widget-setting>
+              <b:widget-setting name='text-1'>What I Do</b:widget-setting>
+              <b:widget-setting name='link-2'>#testimonials</b:widget-setting>
+              <b:widget-setting name='text-2'>Testimonials</b:widget-setting>
+              <b:widget-setting name='link-3'>#resume</b:widget-setting>
+              <b:widget-setting name='text-3'>Resume</b:widget-setting>
+              <b:widget-setting name='link-4'>#portfolio</b:widget-setting>
+              <b:widget-setting name='text-4'>Portfolio</b:widget-setting>
+              <b:widget-setting name='link-5'>#blog</b:widget-setting>
+              <b:widget-setting name='text-5'>Blog</b:widget-setting>
+              <b:widget-setting name='link-6'>#contact</b:widget-setting>
+              <b:widget-setting name='text-6'>Contact</b:widget-setting>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
@@ -5770,16 +5774,14 @@ toggle = yes</b:widget-setting>
 
           <b:widget id='LinkList2' locked='false' title='Social Links' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='link-0'>https://www.linkedin.com/</b:widget-setting>
+              <b:widget-setting name='link-0'>https://www.linkedin.com/in/krushnakant-pandya</b:widget-setting>
               <b:widget-setting name='text-0'>linkedin</b:widget-setting>
               <b:widget-setting name='link-1'>https://github.com/</b:widget-setting>
               <b:widget-setting name='text-1'>github</b:widget-setting>
-              <b:widget-setting name='link-2'>https://twitter.com/</b:widget-setting>
-              <b:widget-setting name='text-2'>twitter</b:widget-setting>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
-              <!-- Link "name" = Font Awesome 5 brand icon name: linkedin, github, twitter, facebook-f, instagram, youtube, dribbble, behance, medium ... -->
+              <!-- Link "name" = Font Awesome 5 brand icon name: linkedin, github, facebook-f, instagram, youtube, dribbble, behance, medium ... -->
               <div class='social-links'>
                 <b:loop values='data:links' var='link'>
                   <a expr:href='data:link.target' expr:title='data:link.name' rel='noopener' target='_blank'><i expr:class='&quot;fab fa-&quot; + data:link.name'></i></a>
@@ -5886,7 +5888,55 @@ toggle = yes</b:widget-setting>
                 <div class='page-content'>
                   <b:section class='about-blocks' id='about-blocks' name='About Me: Blocks' showaddelement='yes'>
 
-                    <b:widget id='HTML2' locked='false' title='What I Do' type='HTML' version='2' visible='true'>
+                    <b:widget id='HTML4' locked='false' title='' type='HTML' version='2' visible='true'>
+                      <b:widget-settings>
+                        <b:widget-setting name='content'><![CDATA[<!--
+  Clients block: set this gadget's title to "Clients" and replace this comment with:
+  <div class="col-inner">
+    <div class="clients owl-carousel">
+      <div class="client-block"><a href="https://client-site.com" target="_blank" title="Client"><img src="LOGO-URL" alt="Client"/></a></div>
+      <div class="client-block"><a href="https://client-site.com" target="_blank" title="Client"><img src="LOGO-URL" alt="Client"/></a></div>
+    </div>
+  </div>
+-->]]></b:widget-setting>
+                      </b:widget-settings>
+                      <b:includable id='main'>
+                        <b:include name='kkBlock'/>
+                      </b:includable>
+                      <b:includable id='kkBlock'>
+                        <b:if cond='data:title != &quot;&quot;'>
+                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
+                        </b:if>
+                        <data:content/>
+                      </b:includable>
+                    </b:widget>
+
+                  </b:section>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== What I Do ===== -->
+            <section class='pt-page' data-id='what-i-do'>
+              <div class='section-inner custom-page-content'>
+                <b:section class='page-title' id='what-i-do-title' maxwidgets='1' name='What I Do: Title' showaddelement='no'>
+                  <b:widget id='HTML16' locked='false' title='What I Do' type='HTML' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='content'>Services I Offer</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <div class='section-title-block second-style'>
+                        <h2 class='section-title'><data:title/></h2>
+                        <h5 class='section-description'><data:content/></h5>
+                      </div>
+                    </b:includable>
+                  </b:widget>
+                </b:section>
+
+                <div class='section-content'>
+                  <b:section class='what-i-do-blocks' id='what-i-do-blocks' name='What I Do: Blocks' showaddelement='yes'>
+
+                    <b:widget id='HTML2' locked='false' title='' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
                         <b:widget-setting name='content'><![CDATA[<div class="row">
   <div class="col-xs-12 col-sm-6">
@@ -5942,7 +5992,32 @@ toggle = yes</b:widget-setting>
                       </b:includable>
                     </b:widget>
 
-                    <b:widget id='HTML3' locked='false' title='Testimonials' type='HTML' version='2' visible='true'>
+                  </b:section>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Testimonials ===== -->
+            <section class='pt-page' data-id='testimonials'>
+              <div class='section-inner custom-page-content'>
+                <b:section class='page-title' id='testimonials-title' maxwidgets='1' name='Testimonials: Title' showaddelement='no'>
+                  <b:widget id='HTML17' locked='false' title='Testimonials' type='HTML' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='content'>What People Say</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <div class='section-title-block second-style'>
+                        <h2 class='section-title'><data:title/></h2>
+                        <h5 class='section-description'><data:content/></h5>
+                      </div>
+                    </b:includable>
+                  </b:widget>
+                </b:section>
+
+                <div class='section-content'>
+                  <b:section class='testimonials-blocks' id='testimonials-blocks' name='Testimonials: Blocks' showaddelement='yes'>
+
+                    <b:widget id='HTML3' locked='false' title='' type='HTML' version='2' visible='true'>
                       <b:widget-settings>
                         <b:widget-setting name='content'><![CDATA[<div class="col-inner ts-0 bs-50">
   <div class="testimonials owl-carousel">
@@ -5971,29 +6046,6 @@ toggle = yes</b:widget-setting>
     </div>
   </div>
 </div>]]></b:widget-setting>
-                      </b:widget-settings>
-                      <b:includable id='main'>
-                        <b:include name='kkBlock'/>
-                      </b:includable>
-                      <b:includable id='kkBlock'>
-                        <b:if cond='data:title != &quot;&quot;'>
-                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
-                        </b:if>
-                        <data:content/>
-                      </b:includable>
-                    </b:widget>
-
-                    <b:widget id='HTML4' locked='false' title='' type='HTML' version='2' visible='true'>
-                      <b:widget-settings>
-                        <b:widget-setting name='content'><![CDATA[<!--
-  Clients block: set this gadget's title to "Clients" and replace this comment with:
-  <div class="col-inner">
-    <div class="clients owl-carousel">
-      <div class="client-block"><a href="https://client-site.com" target="_blank" title="Client"><img src="LOGO-URL" alt="Client"/></a></div>
-      <div class="client-block"><a href="https://client-site.com" target="_blank" title="Client"><img src="LOGO-URL" alt="Client"/></a></div>
-    </div>
-  </div>
--->]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
                         <b:include name='kkBlock'/>

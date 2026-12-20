@@ -2,7 +2,7 @@
 
 A Blogger (Blogspot) theme built from the purchased **Resume / CV / vCard Template v2.5** (lmpixels), found in `../Original-Template`.
 
-- **Homepage:** the original one-page profile with About Me, Resume, Portfolio, Blog and Contact sections, animated page transitions and hash URLs (`/#resume`).
+- **Homepage:** the original one-page profile with About Me, What I Do, Testimonials, Resume, Portfolio, Blog and Contact sections, animated page transitions and hash URLs (`/#resume`).
 - **Posts, pages, search, labels, archive:** the Krushnakant Profile single-post / blog layout, driven by Blogger.
 - **Content:** edited from **Dashboard → Layout**. Normal content changes don't need any template code.
 
@@ -42,11 +42,15 @@ Run it after any change in `src/`. It prints `OK … well-formed XML` or the lin
 |---|---|---|
 | Sidebar | Profile Photo (Image) | Upload your square photo (≈160×160) |
 | | Site Title (Header) | Your name (it is the blog title) |
-| | Main Menu (Link List) | Keep links as `#about-me`, `#resume`, `#portfolio`, `#blog`, `#contact`. Order = menu order. |
-| | Social Links (Link List) | **Name = Font Awesome brand icon** (`linkedin`, `github`, `twitter`, `facebook-f`, `instagram`, `youtube`, `dribbble`, `behance`…). URL = your profile. |
+| | Main Menu (Link List) | Keep links as `#about-me`, `#what-i-do`, `#testimonials`, `#resume`, `#portfolio`, `#blog`, `#contact`. Order = menu order. |
+| | Social Links (Link List) | **Name = Font Awesome brand icon** (`linkedin`, `github`, `facebook-f`, `instagram`, `youtube`, `dribbble`, `behance`…). URL = your profile. |
 | About Me: Photo | About Me Photo (Image) | Large portrait for the left half of the hero |
 | About Me: Intro | HTML | Rotating subtitles, name, intro, CV link |
-| About Me: Blocks | What I Do / Testimonials / (Clients) | Services, quotes, client logos (Clients example is inside the gadget as a comment) |
+| About Me: Blocks | HTML (Clients) | Extra About Me blocks, e.g. client logos (Clients example is inside the gadget as a comment) |
+| What I Do: Title | HTML | Title = "What I Do", content = subtitle |
+| What I Do: Blocks | HTML | Services (icon, heading, short text). Add more HTML gadgets for more blocks |
+| Testimonials: Title | HTML | Title = "Testimonials", content = subtitle |
+| Testimonials: Blocks | HTML | Copy a `testimonial-item` block to add a quote |
 | Resume: Title | HTML | Title = "Resume", content = subtitle |
 | Resume: Timeline | Education, Experience | Copy a `timeline-item` block to add an entry |
 | Resume: Skills | Design Skills, Coding Skills | Keep `skill-value` and `style="width: NN%"` the same |

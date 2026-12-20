@@ -1,15 +1,15 @@
 /* =============================================================================
-   Kerge for Blogger - overrides
-   Appended after main.css inside <b:skin>. Adapts Kerge styles to the markup that
+   Krushnakant Profile - overrides
+   Appended after main.css inside <b:skin>. Adapts theme styles to the markup that
    Blogger generates (section/widget wrappers, ContactForm, comments, pager).
 ============================================================================= */
 
 /* Accent color presets (chosen in the "Theme Options" gadget) */
-:root { --kerge-accent: $(accent.color); }
-html.kerge-color-blue   { --kerge-accent: #0099e5; }
-html.kerge-color-orange { --kerge-accent: #ff7a00; }
-html.kerge-color-purple { --kerge-accent: #8e44ec; }
-html.kerge-color-yellow { --kerge-accent: #f2b600; }
+:root { --kk-accent: $(accent.color); }
+html.kk-color-blue   { --kk-accent: #0099e5; }
+html.kk-color-orange { --kk-accent: #ff7a00; }
+html.kk-color-purple { --kk-accent: #8e44ec; }
+html.kk-color-yellow { --kk-accent: #f2b600; }
 
 /* Wider sidebar so longer names fit */
 @media only screen and (min-width: 991px) {
@@ -20,15 +20,15 @@ html.kerge-color-yellow { --kerge-accent: #f2b600; }
 .site-title { overflow-wrap: break-word; word-wrap: break-word; }
 
 /* Dark / light toggle */
-.kerge-mode-switch { text-align: center; margin: 18px 0 0; }
-.kerge-mode-toggle { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; cursor: pointer; color: #aaa; background-color: #444; }
-.kerge-mode-toggle:hover { color: #fff; background-color: var(--kerge-accent); }
-.mobile-header .kerge-mode-toggle { float: right; margin: 11px 0; background: transparent; font-size: 18px; }
-html.kerge-dark .kerge-mode-toggle .fa-moon,
-html.kerge-light .kerge-mode-toggle .fa-sun { display: none; }
-html.kerge-no-toggle .kerge-mode-toggle, html.kerge-no-toggle .kerge-mode-switch { display: none; }
-html.kerge-light .kerge-mode-toggle { background-color: #eee; color: #777; }
-html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; color: #333; }
+.kk-mode-switch { text-align: center; margin: 18px 0 0; }
+.kk-mode-toggle { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; cursor: pointer; color: #aaa; background-color: #444; }
+.kk-mode-toggle:hover { color: #fff; background-color: var(--kk-accent); }
+.mobile-header .kk-mode-toggle { float: right; margin: 11px 0; background: transparent; font-size: 18px; }
+html.kk-dark .kk-mode-toggle .fa-moon,
+html.kk-light .kk-mode-toggle .fa-sun { display: none; }
+html.kk-no-toggle .kk-mode-toggle, html.kk-no-toggle .kk-mode-switch { display: none; }
+html.kk-light .kk-mode-toggle { background-color: #eee; color: #777; }
+html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #333; }
 #theme-options { display: none; }
 
 /* Blogger chrome */
@@ -49,11 +49,11 @@ html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; co
 .site-main-menu { margin: 0; }
 
 /* Portfolio feed states */
-.kerge-feed-status { padding: 30px 0; text-align: center; color: #9e9e9e; }
+.kk-feed-status { padding: 30px 0; text-align: center; color: #9e9e9e; }
 .portfolio-grid figure .portfolio-item-img img { width: 100%; height: auto; }
 .blog-masonry .blog-card .media-block img { width: 100%; height: auto; }
 .blog-masonry .no-image .media-block { min-height: 60px; background: #333; }
-.kerge-view-all { margin-top: 30px; text-align: center; }
+.kk-view-all { margin-top: 30px; text-align: center; }
 
 /* Portfolio detail panel built from the feed */
 .ajax-page-content .project-description .post-text img,
@@ -72,22 +72,22 @@ html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; co
 .share-buttons .btn { cursor: pointer; }
 
 /* Listing pages (search, label, archive) */
-.kerge-listing .section-title-block { padding-top: 40px; }
-.kerge-listing .page-content { padding: 0 40px 50px; }
+.kk-listing .section-title-block { padding-top: 40px; }
+.kk-listing .page-content { padding: 0 40px 50px; }
 .blog-pager { display: flex; justify-content: space-between; margin: 30px 0 0; }
 .blog-pager a { display: inline-block; }
-.kerge-empty { padding: 40px 0; color: #9e9e9e; }
+.kk-empty { padding: 40px 0; color: #9e9e9e; }
 
-/* ContactForm widget restyled as the Kerge contact form */
+/* ContactForm widget restyled as the Krushnakant Profile contact form */
 .contact-form .contact-form-error-message,
 .contact-form .contact-form-success-message { margin: 10px 0 0; font-size: 13px; }
 .contact-form .contact-form-error-message { color: #ff6b6b; }
-.contact-form .contact-form-success-message { color: var(--kerge-accent); }
+.contact-form .contact-form-success-message { color: var(--kk-accent); }
 .contact-form .contact-form-cross { cursor: pointer; margin-left: 6px; }
 .contact-form .contact-form-error-message-with-border,
 .contact-form .contact-form-success-message-with-border { display: block; }
 
-/* Blogger native comments, styled to match Kerge */
+/* Blogger native comments, styled to match Krushnakant Profile */
 .comments-area { padding-top: 30px; }
 .comments .comments-content { margin-bottom: 20px; }
 .comments h3.title, .comments .comments-title { font-size: 21px; margin: 0 0 25px; }
@@ -101,8 +101,8 @@ html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; co
 .comments .comment-header .user, .comments .comment-header .user a { color: #fff; font-weight: 600; }
 .comments .comment-header .datetime, .comments .comment-header .datetime a { font-size: 12px; color: #9e9e9e; margin-left: 8px; }
 .comments .comment-content { margin: 8px 0; color: #d5d5d5; }
-.comments .comment-actions a { font-size: 12px; margin-right: 12px; color: var(--kerge-accent); }
-.comments .continue a, .comments .comment-footer a, .comments .loadmore a { color: var(--kerge-accent); }
+.comments .comment-actions a { font-size: 12px; margin-right: 12px; color: var(--kk-accent); }
+.comments .continue a, .comments .comment-footer a, .comments .loadmore a { color: var(--kk-accent); }
 .comments .comment-form, .comments #comment-editor { width: 100%; max-width: 100%; }
 .comments .thread-toggle { display: none; }
 .comments .blog-admin { display: none; }

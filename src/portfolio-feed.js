@@ -1,17 +1,17 @@
 /*
-* Kerge for Blogger - feed renderer
+* Krushnakant Profile - feed renderer
 * Fills the homepage Portfolio and Blog subpages from the blog's own JSON feed.
 *
-*  Portfolio: posts labelled KergeConfig.portfolioLabel (default "Portfolio").
+*  Portfolio: posts labelled KKConfig.portfolioLabel (default "Portfolio").
 *             Every other label on those posts becomes a filter button.
-*  Blog:      latest posts that are NOT portfolio posts (KergeConfig.blogPosts, default 6).
+*  Blog:      latest posts that are NOT portfolio posts (KKConfig.blogPosts, default 6).
 *
-* Exposes window.KergePortfolio = { has(slug), render(slug) } for the detail panel in theme.js.
+* Exposes window.KKPortfolio = { has(slug), render(slug) } for the detail panel in theme.js.
 */
 (function ($) {
 "use strict";
 
-    var cfg = window.KergeConfig || {},
+    var cfg = window.KKConfig || {},
         portfolioLabel = cfg.portfolioLabel || 'Portfolio',
         blogCount = parseInt(cfg.blogPosts, 10) || 6,
         items = {},
@@ -145,7 +145,7 @@
         });
 
         if (!entries.length) {
-            $grid.replaceWith('<p class="kerge-feed-status">No projects yet. Publish a post with the label &quot;' + esc(portfolioLabel) + '&quot;.</p>');
+            $grid.replaceWith('<p class="kk-feed-status">No projects yet. Publish a post with the label &quot;' + esc(portfolioLabel) + '&quot;.</p>');
             $filters.remove();
             return;
         }
@@ -158,8 +158,8 @@
         $grid.html(html.join(''));
 
         $grid.imagesLoaded(function () {
-            if (window.KergeLayout) {
-                KergeLayout.initPortfolio();
+            if (window.KKLayout) {
+                KKLayout.initPortfolio();
             }
         });
     }
@@ -170,7 +170,7 @@
             html = [];
 
         if (!entries.length) {
-            $wrap.replaceWith('<p class="kerge-feed-status">No posts yet.</p>');
+            $wrap.replaceWith('<p class="kk-feed-status">No posts yet.</p>');
             return;
         }
 
@@ -196,13 +196,13 @@
         });
 
         $wrap.html(html.join(''));
-        if (window.KergeLayout) {
-            KergeLayout.initBlog();
+        if (window.KKLayout) {
+            KKLayout.initBlog();
         }
     }
 
     /* ---------- Detail panel (used by theme.js) ---------- */
-    window.KergePortfolio = {
+    window.KKPortfolio = {
         has: function (slug) {
             return !!items[slug];
         },
@@ -275,7 +275,7 @@
             }
         })
         .fail(function () {
-            $('.portfolio-grid').html('<p class="kerge-feed-status">Projects could not be loaded.</p>');
+            $('.portfolio-grid').html('<p class="kk-feed-status">Projects could not be loaded.</p>');
         });
 
     getFeed('/feeds/posts/default', blogCount + 25)
@@ -286,7 +286,7 @@
             renderBlog(posts.slice(0, blogCount));
         })
         .fail(function () {
-            $('.blog-masonry').html('<p class="kerge-feed-status">Posts could not be loaded.</p>');
+            $('.blog-masonry').html('<p class="kk-feed-status">Posts could not be loaded.</p>');
         });
 
 })(jQuery);

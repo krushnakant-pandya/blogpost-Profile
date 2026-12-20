@@ -1,9 +1,9 @@
-# Kerge for Blogger
+# Krushnakant Profile
 
-A Blogger (Blogspot) theme built from the purchased **Kerge – Resume / CV / vCard Template v2.5** (lmpixels), found in `../Original-Template`.
+A Blogger (Blogspot) theme built from the purchased **Resume / CV / vCard Template v2.5** (lmpixels), found in `../Original-Template`.
 
-- **Homepage:** the original Kerge one-page profile with About Me, Resume, Portfolio, Blog and Contact sections, animated page transitions and hash URLs (`/#resume`).
-- **Posts, pages, search, labels, archive:** the Kerge single-post / blog layout, driven by Blogger.
+- **Homepage:** the original one-page profile with About Me, Resume, Portfolio, Blog and Contact sections, animated page transitions and hash URLs (`/#resume`).
+- **Posts, pages, search, labels, archive:** the Krushnakant Profile single-post / blog layout, driven by Blogger.
 - **Content:** edited from **Dashboard → Layout**. Normal content changes don't need any template code.
 
 ## Files
@@ -15,7 +15,7 @@ A Blogger (Blogspot) theme built from the purchased **Kerge – Resume / CV / vC
 | `src/template.xml` | Blogger markup: sections, widgets, post/listing/comment layouts. |
 | `src/skin.css` | Original CSS (owl, magnific-popup, animations, main.css) with `@import` lines removed and the accent color turned into a variable. |
 | `src/blogger-overrides.css` | Fixes for Blogger's wrapper markup, ContactForm, comments and the pager, plus color presets, sidebar width and the mode switch. |
-| `src/light-mode.css` | Light-mode colors (applied when `<html>` has `kerge-light`). |
+| `src/light-mode.css` | Light-mode colors (applied when `<html>` has `kk-light`). |
 | `src/theme.js` | `pages-switcher.js` + `main.js`, adapted for Blogger. |
 | `src/portfolio-feed.js` | Builds the Portfolio grid and Blog cards from the blog's JSON feed. |
 | `src/vendor/` | Modernizr and Shuffle 3 from the original theme (inlined). |
@@ -65,18 +65,18 @@ The Portfolio section lists posts with the label **`Portfolio`**.
 
 - **Thumbnail:** the first image in the post.
 - **Filters:** every other label on the post becomes a filter button (e.g. `Portfolio`, `Web`, `Branding`).
-- **Detail panel:** clicking an item opens the Kerge project panel at `/#portfolio/<post-slug>`. It shows an image carousel when the post has several images, the video when it embeds YouTube or Vimeo, a text excerpt, and the categories, plus a link to the full post.
+- **Detail panel:** clicking an item opens the Krushnakant Profile project panel at `/#portfolio/<post-slug>`. It shows an image carousel when the post has several images, the video when it embeds YouTube or Vimeo, a text excerpt, and the categories, plus a link to the full post.
 
 Portfolio posts are excluded from the homepage Blog section. They still appear in search and label pages.
 
-Settings live at the bottom of the template (`KergeConfig`):
+Settings live at the bottom of the template (`KKConfig`):
 
 ```js
 portfolioLabel: 'Portfolio', // label used for portfolio posts
 blogPosts: 6,                // posts shown in the homepage Blog section
 animation: ''                // '' random | '1'..'67' | '1-9-58' (random from list)
 ```
-If you rename the label, also change `"Portfolio"` in the `b:class` line of `kergePost` in `src/template.xml`. It hides the date on portfolio posts.
+If you rename the label, also change `"Portfolio"` in the `b:class` line of `kkPost` in `src/template.xml`. It hides the date on portfolio posts.
 
 ## Colors, dark / light mode
 

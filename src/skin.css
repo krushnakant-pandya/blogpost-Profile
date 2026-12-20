@@ -1,6 +1,6 @@
 /*
- * Kerge for Blogger - skin
- * Based on: Kerge - Resume / CV / vCard Template v2.5 by lmpixels
+ * Krushnakant Profile - skin
+ * Based on: Resume / CV / vCard Template v2.5 by lmpixels
  * Sources merged (in order): owl.carousel.css, magnific-popup.css, animations.css, main.css,
  * then Blogger-specific overrides (blogger-overrides.css).
  *
@@ -1889,7 +1889,7 @@ img.mfp-img {
 }
 /* ===== main.css ===== */
 /*
-* Template Name: Kerge - Resume / CV / vCard Template
+* Template Name: Resume / CV / vCard Template
 * Author: lmpixels
 * Author URL: http://themeforest.net/user/lmpixels
 * Version: 2.5
@@ -1983,7 +1983,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 a {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
   text-decoration: none;
   outline: none;
   -webkit-transition: all 0.3s ease-in-out;
@@ -2117,7 +2117,7 @@ textarea.form-control, textarea.form-control:focus {
   left: 50%;
   right: 50%;
   bottom: 0;
-  background: var(--kerge-accent);
+  background: var(--kk-accent);
   height: 2px;
   -webkit-transition: all 0.3s ease-in-out;
   -moz-transition: all 0.3s ease-in-out;
@@ -2184,7 +2184,7 @@ textarea.form-control, textarea.form-control:focus {
 }
 
 .form-group-with-icon.form-group-focus i {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .form-group.form-group-w-checkbox {
@@ -2259,7 +2259,7 @@ input[type="submit"] {
   line-height: 1.2;
   border: 0;
   outline: 0;
-  border: 2px solid var(--kerge-accent);
+  border: 2px solid var(--kk-accent);
   color: #fff;
   text-shadow: none;
   background-color: transparent;
@@ -2280,8 +2280,8 @@ input[type="button"]:hover,
 input[type="button"]:focus,
 input[type="submit"]:hover,
 input[type="submit"]:focus {
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
   color: #fff;
 }
 
@@ -2299,11 +2299,11 @@ input[type="submit"]:focus {
 /* / buttons */
 
 .border-top {
-  border-top: 2px solid var(--kerge-accent);
+  border-top: 2px solid var(--kk-accent);
 }
 
 .border-bottom {
-  border-bottom: 2px solid var(--kerge-accent);
+  border-bottom: 2px solid var(--kk-accent);
 }
 
 /* Footer */
@@ -2445,7 +2445,7 @@ blockquote {
   width: 52px;
   height: 52px;
   margin: 100px auto;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 
   border-radius: 100%;  
   -webkit-animation: sk-scaleout 1.0s infinite ease-in-out;
@@ -2728,7 +2728,7 @@ blockquote {
 }
 
 .site-title span {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .header.sticked .site-title {
@@ -2803,7 +2803,7 @@ blockquote {
 }
 
 .site-main-menu li.active a:after {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 /* /Main menu */
 
@@ -2829,7 +2829,7 @@ blockquote {
 }
 
 .header .social-links a:hover {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 .header .social-links a i {
@@ -2926,7 +2926,7 @@ blockquote {
   width: 100%;
   height: 2px;
   margin-top: -1px;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 
@@ -3107,8 +3107,8 @@ blockquote {
 .clients.owl-carousel .owl-nav .owl-prev:hover,
 .clients.owl-carousel .owl-nav .owl-next:hover {
   color: #fff;
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
 }
 
 
@@ -3164,7 +3164,7 @@ blockquote {
   height: 11px;
   margin-left: -5px;
   border-radius: 5px;
-  border: 2px solid var(--kerge-accent);
+  border: 2px solid var(--kk-accent);
   background-color: #222;
 }
 
@@ -3215,7 +3215,7 @@ blockquote {
 .skills-second-style .skill-container {
   position: relative;
   background-color: transparent;
-  border: 1px solid var(--kerge-accent);
+  border: 1px solid var(--kk-accent);
   -moz-border-radius: 8px;
   -webkit-border-radius: 8px;
   border-radius: 8px;
@@ -3228,7 +3228,7 @@ blockquote {
 }
 
 .skills-second-style .skill-percentage {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
   border: 2px solid #222;
   -moz-border-radius: 9px;
   -webkit-border-radius: 9px;
@@ -3324,7 +3324,7 @@ blockquote {
 .portfolio-filters li.active a,
 .portfolio-filters li.active a:hover {
   background-color: #222;
-  border: 2px solid var(--kerge-accent);
+  border: 2px solid var(--kk-accent);
   color: #f5f5f5;
 }
 
@@ -3445,7 +3445,7 @@ blockquote {
   width: 30px;
   height: 30px;
   background-color: #fff;
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
   text-align: center;
   line-height: 30px;
   -webkit-transition: all 0.3s ease-in-out;
@@ -3798,8 +3798,8 @@ blockquote {
 .testimonials.owl-carousel .owl-nav .owl-next:hover,
 .clients.owl-carousel .owl-nav .owl-prev:hover,
 .clients.owl-carousel .owl-nav .owl-next:hover {
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
   color: #fff;
 }
 
@@ -3983,7 +3983,7 @@ blockquote {
 }
 
 .ajax-page-nav > div.nav-item a:hover {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
   color: #fff;
 }
 
@@ -4042,7 +4042,7 @@ blockquote {
 }
 
 .project-general-info .fa {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
   margin-right: 5px;
 }
 
@@ -4074,8 +4074,8 @@ blockquote {
 
 .share-buttons a:hover {
   color: #fff;
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
 }
 
 .share-buttons a:last-child {
@@ -4309,7 +4309,7 @@ blockquote {
 }
 
 .post-comments .media-footer a:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .blog-post-content .divider {
@@ -4383,7 +4383,7 @@ blockquote p {
 }
 
 .entry-meta a:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .entry-meta.entry-meta-top > span:after {
@@ -4424,7 +4424,7 @@ blockquote p {
   font-size: 14px;
   margin: 0 6px 6px 0;
   color: #fff;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
   padding: 2px 5px;
 }
 
@@ -4434,7 +4434,7 @@ blockquote p {
 
 .cat-links li a:hover {
   color: #fff;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 .byline {
@@ -4532,7 +4532,7 @@ blockquote p {
 
 .post-navigation a:hover,
 .image-navigation a:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 /* Posts Navigation & Comments */
@@ -4898,7 +4898,7 @@ blockquote p {
     padding-top: 0;
   }
 
-  .kerge-additional-menu.site-main-menu > li:first-child > a {
+  .kk-additional-menu.site-main-menu > li:first-child > a {
     margin-left: 0;
   }
 
@@ -5252,7 +5252,7 @@ blockquote p {
   font-weight: 400;
   display: block;
   margin: 10px 0;
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .lmpixels-arrows-nav {
@@ -5285,7 +5285,7 @@ blockquote p {
 }
 
 .lmpixels-arrows-nav > div:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .info-list {
@@ -5311,7 +5311,7 @@ blockquote p {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 @media only screen and (max-width: 991px) {

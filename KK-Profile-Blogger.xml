@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <!--
-  Kerge for Blogger
-  Based on "Kerge - Resume / CV / vCard Template" v2.5 by lmpixels.
+  Krushnakant Profile
+  Based on "Resume / CV / vCard Template" v2.5 by lmpixels.
 -->
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' class='no-js' expr:dir='data:blog.languageDirection' expr:lang='data:blog.localeUnderscoreDelimited' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
@@ -35,8 +35,8 @@
 
   <b:skin version='1.0.0'><![CDATA[
 /*
- * Kerge for Blogger - skin
- * Based on: Kerge - Resume / CV / vCard Template v2.5 by lmpixels
+ * Krushnakant Profile - skin
+ * Based on: Resume / CV / vCard Template v2.5 by lmpixels
  * Sources merged (in order): owl.carousel.css, magnific-popup.css, animations.css, main.css,
  * then Blogger-specific overrides (blogger-overrides.css).
  *
@@ -1925,7 +1925,7 @@ img.mfp-img {
 }
 /* ===== main.css ===== */
 /*
-* Template Name: Kerge - Resume / CV / vCard Template
+* Template Name: Resume / CV / vCard Template
 * Author: lmpixels
 * Author URL: http://themeforest.net/user/lmpixels
 * Version: 2.5
@@ -2019,7 +2019,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 a {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
   text-decoration: none;
   outline: none;
   -webkit-transition: all 0.3s ease-in-out;
@@ -2153,7 +2153,7 @@ textarea.form-control, textarea.form-control:focus {
   left: 50%;
   right: 50%;
   bottom: 0;
-  background: var(--kerge-accent);
+  background: var(--kk-accent);
   height: 2px;
   -webkit-transition: all 0.3s ease-in-out;
   -moz-transition: all 0.3s ease-in-out;
@@ -2220,7 +2220,7 @@ textarea.form-control, textarea.form-control:focus {
 }
 
 .form-group-with-icon.form-group-focus i {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .form-group.form-group-w-checkbox {
@@ -2295,7 +2295,7 @@ input[type="submit"] {
   line-height: 1.2;
   border: 0;
   outline: 0;
-  border: 2px solid var(--kerge-accent);
+  border: 2px solid var(--kk-accent);
   color: #fff;
   text-shadow: none;
   background-color: transparent;
@@ -2316,8 +2316,8 @@ input[type="button"]:hover,
 input[type="button"]:focus,
 input[type="submit"]:hover,
 input[type="submit"]:focus {
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
   color: #fff;
 }
 
@@ -2335,11 +2335,11 @@ input[type="submit"]:focus {
 /* / buttons */
 
 .border-top {
-  border-top: 2px solid var(--kerge-accent);
+  border-top: 2px solid var(--kk-accent);
 }
 
 .border-bottom {
-  border-bottom: 2px solid var(--kerge-accent);
+  border-bottom: 2px solid var(--kk-accent);
 }
 
 /* Footer */
@@ -2481,7 +2481,7 @@ blockquote {
   width: 52px;
   height: 52px;
   margin: 100px auto;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 
   border-radius: 100%;  
   -webkit-animation: sk-scaleout 1.0s infinite ease-in-out;
@@ -2764,7 +2764,7 @@ blockquote {
 }
 
 .site-title span {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .header.sticked .site-title {
@@ -2839,7 +2839,7 @@ blockquote {
 }
 
 .site-main-menu li.active a:after {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 /* /Main menu */
 
@@ -2865,7 +2865,7 @@ blockquote {
 }
 
 .header .social-links a:hover {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 .header .social-links a i {
@@ -2962,7 +2962,7 @@ blockquote {
   width: 100%;
   height: 2px;
   margin-top: -1px;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 
@@ -3143,8 +3143,8 @@ blockquote {
 .clients.owl-carousel .owl-nav .owl-prev:hover,
 .clients.owl-carousel .owl-nav .owl-next:hover {
   color: #fff;
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
 }
 
 
@@ -3200,7 +3200,7 @@ blockquote {
   height: 11px;
   margin-left: -5px;
   border-radius: 5px;
-  border: 2px solid var(--kerge-accent);
+  border: 2px solid var(--kk-accent);
   background-color: #222;
 }
 
@@ -3251,7 +3251,7 @@ blockquote {
 .skills-second-style .skill-container {
   position: relative;
   background-color: transparent;
-  border: 1px solid var(--kerge-accent);
+  border: 1px solid var(--kk-accent);
   -moz-border-radius: 8px;
   -webkit-border-radius: 8px;
   border-radius: 8px;
@@ -3264,7 +3264,7 @@ blockquote {
 }
 
 .skills-second-style .skill-percentage {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
   border: 2px solid #222;
   -moz-border-radius: 9px;
   -webkit-border-radius: 9px;
@@ -3360,7 +3360,7 @@ blockquote {
 .portfolio-filters li.active a,
 .portfolio-filters li.active a:hover {
   background-color: #222;
-  border: 2px solid var(--kerge-accent);
+  border: 2px solid var(--kk-accent);
   color: #f5f5f5;
 }
 
@@ -3481,7 +3481,7 @@ blockquote {
   width: 30px;
   height: 30px;
   background-color: #fff;
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
   text-align: center;
   line-height: 30px;
   -webkit-transition: all 0.3s ease-in-out;
@@ -3834,8 +3834,8 @@ blockquote {
 .testimonials.owl-carousel .owl-nav .owl-next:hover,
 .clients.owl-carousel .owl-nav .owl-prev:hover,
 .clients.owl-carousel .owl-nav .owl-next:hover {
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
   color: #fff;
 }
 
@@ -4019,7 +4019,7 @@ blockquote {
 }
 
 .ajax-page-nav > div.nav-item a:hover {
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
   color: #fff;
 }
 
@@ -4078,7 +4078,7 @@ blockquote {
 }
 
 .project-general-info .fa {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
   margin-right: 5px;
 }
 
@@ -4110,8 +4110,8 @@ blockquote {
 
 .share-buttons a:hover {
   color: #fff;
-  background-color: var(--kerge-accent);
-  border-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
+  border-color: var(--kk-accent);
 }
 
 .share-buttons a:last-child {
@@ -4345,7 +4345,7 @@ blockquote {
 }
 
 .post-comments .media-footer a:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .blog-post-content .divider {
@@ -4419,7 +4419,7 @@ blockquote p {
 }
 
 .entry-meta a:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .entry-meta.entry-meta-top > span:after {
@@ -4460,7 +4460,7 @@ blockquote p {
   font-size: 14px;
   margin: 0 6px 6px 0;
   color: #fff;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
   padding: 2px 5px;
 }
 
@@ -4470,7 +4470,7 @@ blockquote p {
 
 .cat-links li a:hover {
   color: #fff;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 .byline {
@@ -4568,7 +4568,7 @@ blockquote p {
 
 .post-navigation a:hover,
 .image-navigation a:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 /* Posts Navigation & Comments */
@@ -4934,7 +4934,7 @@ blockquote p {
     padding-top: 0;
   }
 
-  .kerge-additional-menu.site-main-menu > li:first-child > a {
+  .kk-additional-menu.site-main-menu > li:first-child > a {
     margin-left: 0;
   }
 
@@ -5288,7 +5288,7 @@ blockquote p {
   font-weight: 400;
   display: block;
   margin: 10px 0;
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .lmpixels-arrows-nav {
@@ -5321,7 +5321,7 @@ blockquote p {
 }
 
 .lmpixels-arrows-nav > div:hover {
-  color: var(--kerge-accent);
+  color: var(--kk-accent);
 }
 
 .info-list {
@@ -5347,7 +5347,7 @@ blockquote p {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: var(--kerge-accent);
+  background-color: var(--kk-accent);
 }
 
 @media only screen and (max-width: 991px) {
@@ -5398,17 +5398,17 @@ blockquote p {
 /* /Header Copyrights */
 /* /v2.2 - 26 October 2018 */
 /* =============================================================================
-   Kerge for Blogger - overrides
-   Appended after main.css inside <b:skin>. Adapts Kerge styles to the markup that
+   Krushnakant Profile - overrides
+   Appended after main.css inside <b:skin>. Adapts theme styles to the markup that
    Blogger generates (section/widget wrappers, ContactForm, comments, pager).
 ============================================================================= */
 
 /* Accent color presets (chosen in the "Theme Options" gadget) */
-:root { --kerge-accent: $(accent.color); }
-html.kerge-color-blue   { --kerge-accent: #0099e5; }
-html.kerge-color-orange { --kerge-accent: #ff7a00; }
-html.kerge-color-purple { --kerge-accent: #8e44ec; }
-html.kerge-color-yellow { --kerge-accent: #f2b600; }
+:root { --kk-accent: $(accent.color); }
+html.kk-color-blue   { --kk-accent: #0099e5; }
+html.kk-color-orange { --kk-accent: #ff7a00; }
+html.kk-color-purple { --kk-accent: #8e44ec; }
+html.kk-color-yellow { --kk-accent: #f2b600; }
 
 /* Wider sidebar so longer names fit */
 @media only screen and (min-width: 991px) {
@@ -5419,15 +5419,15 @@ html.kerge-color-yellow { --kerge-accent: #f2b600; }
 .site-title { overflow-wrap: break-word; word-wrap: break-word; }
 
 /* Dark / light toggle */
-.kerge-mode-switch { text-align: center; margin: 18px 0 0; }
-.kerge-mode-toggle { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; cursor: pointer; color: #aaa; background-color: #444; }
-.kerge-mode-toggle:hover { color: #fff; background-color: var(--kerge-accent); }
-.mobile-header .kerge-mode-toggle { float: right; margin: 11px 0; background: transparent; font-size: 18px; }
-html.kerge-dark .kerge-mode-toggle .fa-moon,
-html.kerge-light .kerge-mode-toggle .fa-sun { display: none; }
-html.kerge-no-toggle .kerge-mode-toggle, html.kerge-no-toggle .kerge-mode-switch { display: none; }
-html.kerge-light .kerge-mode-toggle { background-color: #eee; color: #777; }
-html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; color: #333; }
+.kk-mode-switch { text-align: center; margin: 18px 0 0; }
+.kk-mode-toggle { display: inline-block; width: 28px; height: 28px; line-height: 28px; text-align: center; cursor: pointer; color: #aaa; background-color: #444; }
+.kk-mode-toggle:hover { color: #fff; background-color: var(--kk-accent); }
+.mobile-header .kk-mode-toggle { float: right; margin: 11px 0; background: transparent; font-size: 18px; }
+html.kk-dark .kk-mode-toggle .fa-moon,
+html.kk-light .kk-mode-toggle .fa-sun { display: none; }
+html.kk-no-toggle .kk-mode-toggle, html.kk-no-toggle .kk-mode-switch { display: none; }
+html.kk-light .kk-mode-toggle { background-color: #eee; color: #777; }
+html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #333; }
 #theme-options { display: none; }
 
 /* Blogger chrome */
@@ -5448,11 +5448,11 @@ html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; co
 .site-main-menu { margin: 0; }
 
 /* Portfolio feed states */
-.kerge-feed-status { padding: 30px 0; text-align: center; color: #9e9e9e; }
+.kk-feed-status { padding: 30px 0; text-align: center; color: #9e9e9e; }
 .portfolio-grid figure .portfolio-item-img img { width: 100%; height: auto; }
 .blog-masonry .blog-card .media-block img { width: 100%; height: auto; }
 .blog-masonry .no-image .media-block { min-height: 60px; background: #333; }
-.kerge-view-all { margin-top: 30px; text-align: center; }
+.kk-view-all { margin-top: 30px; text-align: center; }
 
 /* Portfolio detail panel built from the feed */
 .ajax-page-content .project-description .post-text img,
@@ -5471,22 +5471,22 @@ html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; co
 .share-buttons .btn { cursor: pointer; }
 
 /* Listing pages (search, label, archive) */
-.kerge-listing .section-title-block { padding-top: 40px; }
-.kerge-listing .page-content { padding: 0 40px 50px; }
+.kk-listing .section-title-block { padding-top: 40px; }
+.kk-listing .page-content { padding: 0 40px 50px; }
 .blog-pager { display: flex; justify-content: space-between; margin: 30px 0 0; }
 .blog-pager a { display: inline-block; }
-.kerge-empty { padding: 40px 0; color: #9e9e9e; }
+.kk-empty { padding: 40px 0; color: #9e9e9e; }
 
-/* ContactForm widget restyled as the Kerge contact form */
+/* ContactForm widget restyled as the Krushnakant Profile contact form */
 .contact-form .contact-form-error-message,
 .contact-form .contact-form-success-message { margin: 10px 0 0; font-size: 13px; }
 .contact-form .contact-form-error-message { color: #ff6b6b; }
-.contact-form .contact-form-success-message { color: var(--kerge-accent); }
+.contact-form .contact-form-success-message { color: var(--kk-accent); }
 .contact-form .contact-form-cross { cursor: pointer; margin-left: 6px; }
 .contact-form .contact-form-error-message-with-border,
 .contact-form .contact-form-success-message-with-border { display: block; }
 
-/* Blogger native comments, styled to match Kerge */
+/* Blogger native comments, styled to match Krushnakant Profile */
 .comments-area { padding-top: 30px; }
 .comments .comments-content { margin-bottom: 20px; }
 .comments h3.title, .comments .comments-title { font-size: 21px; margin: 0 0 25px; }
@@ -5500,136 +5500,136 @@ html.kerge-light .mobile-header .kerge-mode-toggle { background: transparent; co
 .comments .comment-header .user, .comments .comment-header .user a { color: #fff; font-weight: 600; }
 .comments .comment-header .datetime, .comments .comment-header .datetime a { font-size: 12px; color: #9e9e9e; margin-left: 8px; }
 .comments .comment-content { margin: 8px 0; color: #d5d5d5; }
-.comments .comment-actions a { font-size: 12px; margin-right: 12px; color: var(--kerge-accent); }
-.comments .continue a, .comments .comment-footer a, .comments .loadmore a { color: var(--kerge-accent); }
+.comments .comment-actions a { font-size: 12px; margin-right: 12px; color: var(--kk-accent); }
+.comments .continue a, .comments .comment-footer a, .comments .loadmore a { color: var(--kk-accent); }
 .comments .comment-form, .comments #comment-editor { width: 100%; max-width: 100%; }
 .comments .thread-toggle { display: none; }
 .comments .blog-admin { display: none; }
 
 /* =============================================================================
-   Kerge for Blogger - Light mode
-   Kerge is a dark theme. These rules apply when <html> has the class "kerge-light"
+   Krushnakant Profile - Light mode
+   Krushnakant Profile is a dark theme. These rules apply when <html> has the class "kk-light"
    (set by the Theme Options gadget or the visitor's dark/light toggle).
 ============================================================================= */
 
-html.kerge-light body { background-color: #f0f0f0; }
-html.kerge-light body,
-html.kerge-light p { color: #555; }
-html.kerge-light h1, html.kerge-light h2, html.kerge-light h3,
-html.kerge-light h4, html.kerge-light h5, html.kerge-light h6 { color: #333; }
-html.kerge-light blockquote { border-left-color: #ddd; }
+html.kk-light body { background-color: #f0f0f0; }
+html.kk-light body,
+html.kk-light p { color: #555; }
+html.kk-light h1, html.kk-light h2, html.kk-light h3,
+html.kk-light h4, html.kk-light h5, html.kk-light h6 { color: #333; }
+html.kk-light blockquote { border-left-color: #ddd; }
 
 /* Surfaces */
-html.kerge-light .preloader,
-html.kerge-light .pt-page .section-inner,
-html.kerge-light .page-content,
-html.kerge-light .header,
-html.kerge-light .mobile-header,
-html.kerge-light .ajax-page-content,
-html.kerge-light .single-page-content .content-area .page-content,
-html.kerge-light .single-page-content .post-content { background-color: #fff; }
+html.kk-light .preloader,
+html.kk-light .pt-page .section-inner,
+html.kk-light .page-content,
+html.kk-light .header,
+html.kk-light .mobile-header,
+html.kk-light .ajax-page-content,
+html.kk-light .single-page-content .content-area .page-content,
+html.kk-light .single-page-content .post-content { background-color: #fff; }
 
-html.kerge-light .section-inner.start-page-full-width .hp-text-block,
-html.kerge-light .section-inner.start-page-full-width .inner-content .fill-block,
-html.kerge-light .project-description,
-html.kerge-light .lm-info-block,
-html.kerge-light .site-content .entry-meta.entry-meta-bottom { background-color: #f5f5f5; }
+html.kk-light .section-inner.start-page-full-width .hp-text-block,
+html.kk-light .section-inner.start-page-full-width .inner-content .fill-block,
+html.kk-light .project-description,
+html.kk-light .lm-info-block,
+html.kk-light .site-content .entry-meta.entry-meta-bottom { background-color: #f5f5f5; }
 
-html.kerge-light .lm-info-block,
-html.kerge-light .site-content .entry-meta.entry-meta-bottom { border-color: #e5e5e5; }
-html.kerge-light .header { box-shadow: 0 0 20px rgba(0,0,0,.06); }
-html.kerge-light .mobile-header { border-bottom-color: #e5e5e5; }
+html.kk-light .lm-info-block,
+html.kk-light .site-content .entry-meta.entry-meta-bottom { border-color: #e5e5e5; }
+html.kk-light .header { box-shadow: 0 0 20px rgba(0,0,0,.06); }
+html.kk-light .mobile-header { border-bottom-color: #e5e5e5; }
 
 /* Sidebar */
-html.kerge-light .site-title,
-html.kerge-light .mobile-site-title a,
-html.kerge-light .mobile-site-title a:hover,
-html.kerge-light .mobile-site-title a:focus,
-html.kerge-light .menu-toggle i { color: #333; }
-html.kerge-light .site-main-menu li a,
-html.kerge-light .site-main-menu li a:hover { color: #444; border-bottom-color: #eee; }
-html.kerge-light .site-main-menu:not(.dl-menu) li:first-child a { border-top-color: #eee; }
-html.kerge-light .site-main-menu li a:hover,
-html.kerge-light .site-main-menu li.active a { background-color: #f5f5f5; color: #222; }
-html.kerge-light .site-main-menu li a:hover:after { background-color: #ccc; }
-html.kerge-light .site-main-menu li.active a:after { background-color: var(--kerge-accent); }
-html.kerge-light .header .social-links a { background-color: #eee; color: #777; }
-html.kerge-light .lmpixels-arrows-nav > div { background-color: #fff; border-color: #e5e5e5; color: #888; }
+html.kk-light .site-title,
+html.kk-light .mobile-site-title a,
+html.kk-light .mobile-site-title a:hover,
+html.kk-light .mobile-site-title a:focus,
+html.kk-light .menu-toggle i { color: #333; }
+html.kk-light .site-main-menu li a,
+html.kk-light .site-main-menu li a:hover { color: #444; border-bottom-color: #eee; }
+html.kk-light .site-main-menu:not(.dl-menu) li:first-child a { border-top-color: #eee; }
+html.kk-light .site-main-menu li a:hover,
+html.kk-light .site-main-menu li.active a { background-color: #f5f5f5; color: #222; }
+html.kk-light .site-main-menu li a:hover:after { background-color: #ccc; }
+html.kk-light .site-main-menu li.active a:after { background-color: var(--kk-accent); }
+html.kk-light .header .social-links a { background-color: #eee; color: #777; }
+html.kk-light .lmpixels-arrows-nav > div { background-color: #fff; border-color: #e5e5e5; color: #888; }
 
 /* Buttons & forms */
-html.kerge-light .btn-primary,
-html.kerge-light button,
-html.kerge-light input[type="button"],
-html.kerge-light input[type="submit"] { color: #333; }
-html.kerge-light .btn-primary:hover,
-html.kerge-light .btn-primary:focus,
-html.kerge-light button:hover,
-html.kerge-light input[type="button"]:hover,
-html.kerge-light input[type="submit"]:hover { color: #fff; }
-html.kerge-light .form-control,
-html.kerge-light .form-control:focus,
-html.kerge-light input[type="search"],
-html.kerge-light input[type="password"],
-html.kerge-light input[type="text"] { border-color: #d5d5d5; color: #333; }
+html.kk-light .btn-primary,
+html.kk-light button,
+html.kk-light input[type="button"],
+html.kk-light input[type="submit"] { color: #333; }
+html.kk-light .btn-primary:hover,
+html.kk-light .btn-primary:focus,
+html.kk-light button:hover,
+html.kk-light input[type="button"]:hover,
+html.kk-light input[type="submit"]:hover { color: #fff; }
+html.kk-light .form-control,
+html.kk-light .form-control:focus,
+html.kk-light input[type="search"],
+html.kk-light input[type="password"],
+html.kk-light input[type="text"] { border-color: #d5d5d5; color: #333; }
 
 /* Titles */
-html.kerge-light .section-title-block.second-style .section-title,
-html.kerge-light .section-title-block.first-style .section-title { color: #333; }
-html.kerge-light .section-title-block.second-style .section-title:after { background-color: #e5e5e5; }
-html.kerge-light .section-title-block.second-style .section-description { color: #888; }
+html.kk-light .section-title-block.second-style .section-title,
+html.kk-light .section-title-block.first-style .section-title { color: #333; }
+html.kk-light .section-title-block.second-style .section-title:after { background-color: #e5e5e5; }
+html.kk-light .section-title-block.second-style .section-description { color: #888; }
 
 /* About: testimonials, carousels nav */
-html.kerge-light .testimonial-content .testimonial-text { background-color: #fcfcfc; border-color: #e5e5e5; }
-html.kerge-light .testimonial-picture img { border-color: #e5e5e5; }
-html.kerge-light .testimonial-author { color: #333; }
-html.kerge-light .testimonials.owl-carousel .owl-nav .owl-prev,
-html.kerge-light .testimonials.owl-carousel .owl-nav .owl-next,
-html.kerge-light .clients.owl-carousel .owl-nav .owl-prev,
-html.kerge-light .clients.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
-html.kerge-light .info-block-w-icon i { color: #999; }
+html.kk-light .testimonial-content .testimonial-text { background-color: #fcfcfc; border-color: #e5e5e5; }
+html.kk-light .testimonial-picture img { border-color: #e5e5e5; }
+html.kk-light .testimonial-author { color: #333; }
+html.kk-light .testimonials.owl-carousel .owl-nav .owl-prev,
+html.kk-light .testimonials.owl-carousel .owl-nav .owl-next,
+html.kk-light .clients.owl-carousel .owl-nav .owl-prev,
+html.kk-light .clients.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
+html.kk-light .info-block-w-icon i { color: #999; }
 
 /* Resume */
-html.kerge-light .timeline-second-style .divider { background-color: #e5e5e5; }
-html.kerge-light .timeline-second-style .divider:after { background-color: #fff; }
-html.kerge-light .skills-second-style .skill-percentage { border-color: #fff; }
+html.kk-light .timeline-second-style .divider { background-color: #e5e5e5; }
+html.kk-light .timeline-second-style .divider:after { background-color: #fff; }
+html.kk-light .skills-second-style .skill-percentage { border-color: #fff; }
 
 /* Portfolio */
-html.kerge-light .portfolio-filters li a { background-color: #fff; border-color: #e5e5e5; }
-html.kerge-light .portfolio-filters li a:hover { border-color: #aaa; }
-html.kerge-light .portfolio-filters li.active a,
-html.kerge-light .portfolio-filters li.active a:hover { background-color: #fff; color: #333; }
-html.kerge-light .ajax-page-nav > div.nav-item a { background-color: #eee; color: #777; }
+html.kk-light .portfolio-filters li a { background-color: #fff; border-color: #e5e5e5; }
+html.kk-light .portfolio-filters li a:hover { border-color: #aaa; }
+html.kk-light .portfolio-filters li.active a,
+html.kk-light .portfolio-filters li.active a:hover { background-color: #fff; color: #333; }
+html.kk-light .ajax-page-nav > div.nav-item a { background-color: #eee; color: #777; }
 
 /* Blog cards */
-html.kerge-light .blog-card { background: #fcfcfc; }
-html.kerge-light .blog-card .post-without-f-image { background-color: #f5f5f5; }
-html.kerge-light .blog-card .post-info { border-color: #eee; }
-html.kerge-light .blog-card .category a { background: #fff; color: #333; }
-html.kerge-light .blog-masonry .no-image .media-block { background: #eee; }
+html.kk-light .blog-card { background: #fcfcfc; }
+html.kk-light .blog-card .post-without-f-image { background-color: #f5f5f5; }
+html.kk-light .blog-card .post-info { border-color: #eee; }
+html.kk-light .blog-card .category a { background: #fff; color: #333; }
+html.kk-light .blog-masonry .no-image .media-block { background: #eee; }
 
 /* Single post */
-html.kerge-light .post-thumbnail { background: #eee; }
-html.kerge-light .post-navigation a { color: #333; }
-html.kerge-light .tags a { background-color: #888; }
+html.kk-light .post-thumbnail { background: #eee; }
+html.kk-light .post-navigation a { color: #333; }
+html.kk-light .tags a { background-color: #888; }
 
 /* Comments */
-html.kerge-light .comments .comment-block { background: #fafafa; border-color: #eee; }
-html.kerge-light .comments .comment-header .user,
-html.kerge-light .comments .comment-header .user a { color: #333; }
-html.kerge-light .comments .comment-content { color: #555; }
+html.kk-light .comments .comment-block { background: #fafafa; border-color: #eee; }
+html.kk-light .comments .comment-header .user,
+html.kk-light .comments .comment-header .user a { color: #333; }
+html.kk-light .comments .comment-content { color: #555; }
 
 /* Scrollbars */
-html.kerge-light body::-webkit-scrollbar-thumb,
-html.kerge-light .pt-page::-webkit-scrollbar-thumb,
-html.kerge-light .single-page-content::-webkit-scrollbar-thumb,
-html.kerge-light .header::-webkit-scrollbar-thumb { background-color: #ccc; }
+html.kk-light body::-webkit-scrollbar-thumb,
+html.kk-light .pt-page::-webkit-scrollbar-thumb,
+html.kk-light .single-page-content::-webkit-scrollbar-thumb,
+html.kk-light .header::-webkit-scrollbar-thumb { background-color: #ccc; }
 
 ]]></b:skin>
 
   <b:template-skin><![CDATA[
 body#layout { background: #f5f5f5; overflow: auto; height: auto; }
 body#layout .preloader, body#layout .lmpixels-arrows-nav, body#layout .mobile-header,
-body#layout .kerge-static, body#layout .copyrights { display: none; }
+body#layout .kk-static, body#layout .copyrights { display: none; }
 body#layout .page, body#layout .site-main, body#layout .header { position: static; width: auto; height: auto; transform: none; }
 body#layout .subpages section.pt-page { position: static; visibility: visible; opacity: 1; display: block; margin: 0 0 20px; padding: 10px; border: 1px dashed #bbb; }
 body#layout .subpages section.pt-page:before { content: attr(data-id); display: block; font: bold 13px Arial, sans-serif; color: #666; margin-bottom: 6px; }
@@ -5639,7 +5639,7 @@ body#layout .row > div { flex: 1; }
 ]]></b:template-skin>
 </head>
 
-<body expr:class='data:view.isHomepage ? &quot;kerge-home&quot; : &quot;kerge-inner&quot;' expr:data-home='data:blog.homepageUrl'>
+<body expr:class='data:view.isHomepage ? &quot;kk-home&quot; : &quot;kk-inner&quot;' expr:data-home='data:blog.homepageUrl'>
 
   <b:section class='navbar' id='navbar' maxwidgets='1' name='Navbar' showaddelement='no'>
     <b:widget id='Navbar1' locked='true' title='Navbar' type='Navbar' version='2' visible='false'>
@@ -5657,7 +5657,7 @@ mode = dark
 toggle = yes</b:widget-setting>
       </b:widget-settings>
       <b:includable id='main'>
-        <div id='kerge-theme-options' style='display:none'><data:content/></div>
+        <div id='kk-theme-options' style='display:none'><data:content/></div>
       </b:includable>
     </b:widget>
   </b:section>
@@ -5668,7 +5668,7 @@ toggle = yes</b:widget-setting>
    mode   = dark | light | auto (auto follows the visitor's system setting)
    toggle = yes | no (show the dark/light switch to visitors) */
 (function () {
-  var el = document.getElementById('kerge-theme-options'),
+  var el = document.getElementById('kk-theme-options'),
       opts = { color: 'blue', mode: 'dark', toggle: 'yes' },
       root = document.documentElement,
       saved = null, mode;
@@ -5679,23 +5679,23 @@ toggle = yes</b:widget-setting>
     });
   }
   if (['blue', 'orange', 'purple', 'yellow'].indexOf(opts.color) > -1) {
-    root.className += ' kerge-color-' + opts.color;
+    root.className += ' kk-color-' + opts.color;
   }
   mode = opts.mode;
   if (opts.toggle !== 'no') {
-    try { saved = window.localStorage.getItem('kerge-mode'); } catch (e) {}
+    try { saved = window.localStorage.getItem('kk-mode'); } catch (e) {}
     if (saved === 'dark' || saved === 'light') { mode = saved; }
   }
   if (mode === 'auto') {
     mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
-  root.className += (mode === 'light' ? ' kerge-light' : ' kerge-dark') + (opts.toggle === 'no' ? ' kerge-no-toggle' : '');
+  root.className += (mode === 'light' ? ' kk-light' : ' kk-dark') + (opts.toggle === 'no' ? ' kk-no-toggle' : '');
 
-  window.KergeTheme = {
+  window.KKTheme = {
     toggle: function () {
-      var light = !/\bkerge-light\b/.test(root.className);
-      root.className = root.className.replace(/\s*\bkerge-(light|dark)\b/g, '') + (light ? ' kerge-light' : ' kerge-dark');
-      try { window.localStorage.setItem('kerge-mode', light ? 'light' : 'dark'); } catch (e) {}
+      var light = !/\bkk-light\b/.test(root.className);
+      root.className = root.className.replace(/\s*\bkk-(light|dark)\b/g, '') + (light ? ' kk-light' : ' kk-dark');
+      try { window.localStorage.setItem('kk-mode', light ? 'light' : 'dark'); } catch (e) {}
     }
   };
 })();
@@ -5790,8 +5790,8 @@ toggle = yes</b:widget-setting>
 
         </b:section>
 
-        <div class='kerge-mode-switch'>
-          <a class='kerge-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
+        <div class='kk-mode-switch'>
+          <a class='kk-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
         </div>
 
         <div class='copyrights'>&#169; <span class='js-year'>2026</span> <data:blog.title/>. All rights reserved.</div>
@@ -5807,7 +5807,7 @@ toggle = yes</b:widget-setting>
         <div class='mobile-site-title'><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></div>
       </div>
       <a class='menu-toggle mobile-visible'><i class='fa fa-bars'></i></a>
-      <a class='kerge-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
+      <a class='kk-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
     </div>
 
     <!-- ================= Main Content ================= -->
@@ -5815,7 +5815,7 @@ toggle = yes</b:widget-setting>
 
       <b:if cond='data:view.isHomepage or data:view.isLayoutMode'>
         <!-- Arrows Nav -->
-        <div class='lmpixels-arrows-nav kerge-static'>
+        <div class='lmpixels-arrows-nav kk-static'>
           <div class='lmpixels-arrow-left'><i class='lnr lnr-chevron-left'></i></div>
           <div class='lmpixels-arrow-right'><i class='lnr lnr-chevron-right'></i></div>
         </div>
@@ -5932,9 +5932,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
-                        <b:include name='kergeBlock'/>
+                        <b:include name='kkBlock'/>
                       </b:includable>
-                      <b:includable id='kergeBlock'>
+                      <b:includable id='kkBlock'>
                         <b:if cond='data:title != &quot;&quot;'>
                           <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
                         </b:if>
@@ -5973,9 +5973,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
-                        <b:include name='kergeBlock'/>
+                        <b:include name='kkBlock'/>
                       </b:includable>
-                      <b:includable id='kergeBlock'>
+                      <b:includable id='kkBlock'>
                         <b:if cond='data:title != &quot;&quot;'>
                           <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
                         </b:if>
@@ -5996,9 +5996,9 @@ toggle = yes</b:widget-setting>
 -->]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
-                        <b:include name='kergeBlock'/>
+                        <b:include name='kkBlock'/>
                       </b:includable>
-                      <b:includable id='kergeBlock'>
+                      <b:includable id='kkBlock'>
                         <b:if cond='data:title != &quot;&quot;'>
                           <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
                         </b:if>
@@ -6062,9 +6062,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title'><h3><data:title/></h3></div>
                               </b:if>
@@ -6100,9 +6100,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title'><h3><data:title/></h3></div>
                               </b:if>
@@ -6133,9 +6133,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title ts-10'><h3><data:title/></h3></div>
                               </b:if>
@@ -6157,9 +6157,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title ts-10'><h3><data:title/></h3></div>
                               </b:if>
@@ -6209,13 +6209,13 @@ toggle = yes</b:widget-setting>
                   </b:widget>
                 </b:section>
 
-                <div class='section-content kerge-static'>
+                <div class='section-content kk-static'>
                   <div class='row'>
                     <div class='col-xs-12 col-sm-12'>
                       <div class='portfolio-content'>
                         <ul class='portfolio-filters'></ul>
                         <div class='portfolio-grid three-columns'>
-                          <p class='kerge-feed-status'>Loading projects&#8230;</p>
+                          <p class='kk-feed-status'>Loading projects&#8230;</p>
                         </div>
                       </div>
                     </div>
@@ -6241,13 +6241,13 @@ toggle = yes</b:widget-setting>
                   </b:widget>
                 </b:section>
 
-                <div class='section-content kerge-static'>
+                <div class='section-content kk-static'>
                   <div class='row'>
                     <div class='col-xs-12 col-sm-12'>
                       <div class='blog-masonry two-columns clearfix'>
-                        <p class='kerge-feed-status'>Loading posts&#8230;</p>
+                        <p class='kk-feed-status'>Loading posts&#8230;</p>
                       </div>
-                      <div class='kerge-view-all'>
+                      <div class='kk-view-all'>
                         <a class='btn btn-primary' expr:href='data:blog.homepageUrl + &quot;search&quot;'>View all posts</a>
                       </div>
                     </div>
@@ -6280,7 +6280,7 @@ toggle = yes</b:widget-setting>
                         <b:widget-setting name='content'><![CDATA[<!-- Map: put your address in data-address (leave it empty to hide the map) -->
 <div class="row">
   <div class="col-xs-12 col-sm-12">
-    <div class="lmpixels-map" data-address="San Francisco, California, USA">
+    <div class="lmpixels-map" data-address="Ahmedabad, Gujarat, India">
       <iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
     </div>
   </div>
@@ -6290,7 +6290,7 @@ toggle = yes</b:widget-setting>
     <div class="col-inner bs-30">
       <div class="lm-info-block gray-default">
         <i class="lnr lnr-phone-handset"></i>
-        <h4>+00 000 000 000</h4>
+        <h4>+91 84 69 59 02 01</h4>
       </div>
     </div>
   </div>
@@ -6298,7 +6298,7 @@ toggle = yes</b:widget-setting>
     <div class="col-inner bs-30">
       <div class="lm-info-block gray-default">
         <i class="lnr lnr-map-marker"></i>
-        <h4>Your City</h4>
+        <h4>Ahmedabad, Gujarat, India</h4>
       </div>
     </div>
   </div>
@@ -6306,7 +6306,7 @@ toggle = yes</b:widget-setting>
     <div class="col-inner bs-30">
       <div class="lm-info-block gray-default">
         <i class="lnr lnr-envelope"></i>
-        <h4>you@example.com</h4>
+        <h4>krushnakant.pandya@gmail.com</h4>
       </div>
     </div>
   </div>
@@ -6314,7 +6314,7 @@ toggle = yes</b:widget-setting>
     <div class="col-inner bs-30">
       <div class="lm-info-block gray-default">
         <i class="lnr lnr-checkmark-circle"></i>
-        <h4>Available for work</h4>
+        <h4>Love to brainstorming architecture: from system design to AI solution.</h4>
       </div>
     </div>
   </div>
@@ -6331,7 +6331,7 @@ toggle = yes</b:widget-setting>
                   <div class='col-xs-12 col-sm-8 offset-sm-2'>
                     <div class='col-inner ts-20'>
                       <b:section class='contact-form-section' id='contact-form-section' maxwidgets='1' name='Contact: Form' showaddelement='yes'>
-                        <b:widget id='ContactForm1' locked='false' title='How Can I Help You?' type='ContactForm' version='2' visible='true'>
+                        <b:widget id='ContactForm1' locked='false' title='Let&apos;s talk architecture: from systems design to AI solutions.' type='ContactForm' version='2' visible='true'>
                           <b:includable id='main' var='this'>
                             <b:if cond='data:title != &quot;&quot;'>
                               <div class='block-title'><h3><data:title/></h3></div>
@@ -6388,7 +6388,7 @@ toggle = yes</b:widget-setting>
                     <b:if cond='data:view.isSingleItem'>
                       <!-- ===== Single post / static page ===== -->
                       <b:loop values='data:posts' var='post'>
-                        <b:include data='post' name='kergePost'/>
+                        <b:include data='post' name='kkPost'/>
 
                         <b:if cond='data:view.isPost'>
                           <nav class='navigation post-navigation clearfix'>
@@ -6405,26 +6405,26 @@ toggle = yes</b:widget-setting>
 
                         <b:if cond='data:post.allowComments'>
                           <div class='comments-area'>
-                            <b:include data='post' name='kergeComments'/>
+                            <b:include data='post' name='kkComments'/>
                           </div>
                         </b:if>
                       </b:loop>
 
                     <b:elseif cond='data:view.isError'/>
                       <!-- ===== 404 ===== -->
-                      <div class='kerge-listing'>
+                      <div class='kk-listing'>
                         <div class='section-title-block second-style'>
                           <h2 class='section-title'>404</h2>
                           <h5 class='section-description'>Page not found</h5>
                         </div>
                         <div class='page-content'>
-                          <p class='kerge-empty'>The page you are looking for does not exist. <a expr:href='data:blog.homepageUrl'>Go to the homepage</a>.</p>
+                          <p class='kk-empty'>The page you are looking for does not exist. <a expr:href='data:blog.homepageUrl'>Go to the homepage</a>.</p>
                         </div>
                       </div>
 
                     <b:else/>
                       <!-- ===== Listing: search, label, archive ===== -->
-                      <div class='kerge-listing'>
+                      <div class='kk-listing'>
                         <div class='section-title-block second-style'>
                           <b:if cond='data:view.isLabelSearch'>
                             <h2 class='section-title'><data:view.search.label/></h2>
@@ -6444,7 +6444,7 @@ toggle = yes</b:widget-setting>
                         <div class='page-content'>
                           <div class='blog-masonry two-columns clearfix'>
                             <b:loop index='i' values='data:posts' var='post'>
-                              <b:include data='post' name='kergeCard'/>
+                              <b:include data='post' name='kkCard'/>
                             </b:loop>
                           </div>
 
@@ -6466,7 +6466,7 @@ toggle = yes</b:widget-setting>
                   </b:includable>
 
                   <!-- Single post markup (from blog-post-1.html) -->
-                  <b:includable id='kergePost' var='post'>
+                  <b:includable id='kkPost' var='post'>
                     <article expr:class='data:post.featuredImage ? &quot;post&quot; : &quot;post no-thumbnail&quot;' expr:id='&quot;post-&quot; + data:post.id'>
                       <b:class cond='data:post.labels any (l =&gt; l.name == &quot;Portfolio&quot;)' name='portfolio-post'/>
 
@@ -6536,7 +6536,7 @@ toggle = yes</b:widget-setting>
                   </b:includable>
 
                   <!-- Listing card markup (from the Blog subpage) -->
-                  <b:includable id='kergeCard' var='post'>
+                  <b:includable id='kkCard' var='post'>
                     <div expr:class='data:post.featuredImage ? &quot;item&quot; : &quot;item no-image&quot;'>
                       <div class='blog-card'>
                         <div class='media-block'>
@@ -6564,8 +6564,8 @@ toggle = yes</b:widget-setting>
                     </div>
                   </b:includable>
 
-                  <!-- Comments: Blogger native comments, Kerge styling -->
-                  <b:includable id='kergeComments' var='post'>
+                  <!-- Comments: Blogger native comments, Krushnakant Profile styling -->
+                  <b:includable id='kkComments' var='post'>
                     <section class='comments' id='comments'>
                       <a name='comments'></a>
                       <b:if cond='data:post.numberOfComments &gt; 0'>
@@ -6615,7 +6615,7 @@ window.addEventListener('load', function () {
                           </script>
                         </div>
                       <b:else/>
-                        <p class='kerge-empty'><data:post.noNewCommentsText/></p>
+                        <p class='kk-empty'><data:post.noNewCommentsText/></p>
                       </b:if>
                     </section>
                   </b:includable>
@@ -6654,7 +6654,7 @@ window.addEventListener('load', function () {
   <!-- Theme settings: edit these values -->
   <script type='text/javascript'>
 //<![CDATA[
-var KergeConfig = {
+var KKConfig = {
   portfolioLabel: 'Portfolio', // posts with this label appear in the Portfolio subpage
   blogPosts: 6,                // number of latest posts shown in the Blog subpage
   animation: ''                // subpage transition: '' = random, '1' .. '67', or a list like '1-9-58'
@@ -6666,23 +6666,23 @@ var KergeConfig = {
   <script type='text/javascript'>
 //<![CDATA[
 /*
-* Kerge for Blogger - theme script
-* Based on: Kerge - Resume / CV / vCard Template v2.5 by lmpixels (pages-switcher.js + main.js)
+* Krushnakant Profile - theme script
+* Based on: Resume / CV / vCard Template v2.5 by lmpixels (pages-switcher.js + main.js)
 * Adapted for Blogger:
 *  - hash-based subpage switching runs on the homepage only (where .subpages exists)
 *  - unknown hashes (#comments, #more, ...) fall back to the first subpage instead of throwing
-*  - the portfolio detail panel renders from the Blogger feed (window.KergePortfolio) instead of AJAX .html files
+*  - the portfolio detail panel renders from the Blogger feed (window.KKPortfolio) instead of AJAX .html files
 *  - PHP contact form + validator removed (Blogger ContactForm widget is used)
 *  - menu links, mobile header, map address, share links and copyright year are filled in from the page
 */
 
-var KergeConfig = window.KergeConfig || {};
+var KKConfig = window.KKConfig || {};
 // Values provided by the template: <body data-home="..."> and <link rel="canonical">
-KergeConfig.homeUrl = KergeConfig.homeUrl || (document.body && document.body.getAttribute('data-home')) || '/';
+KKConfig.homeUrl = KKConfig.homeUrl || (document.body && document.body.getAttribute('data-home')) || '/';
 (function () {
     var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical && !KergeConfig.postUrl) {
-        KergeConfig.postUrl = canonical.getAttribute('href');
+    if (canonical && !KKConfig.postUrl) {
+        KKConfig.postUrl = canonical.getAttribute('href');
     }
 })();
 
@@ -6898,8 +6898,8 @@ var PageTransitions = (function ($) {
             return; // not initialised yet; init() calls this again
         }
         var slug = location.hash.split('/')[1];
-        if (slug && window.KergePortfolio && KergePortfolio.has(slug)) {
-            showContent(KergePortfolio.render(slug));
+        if (slug && window.KKPortfolio && KKPortfolio.has(slug)) {
+            showContent(KKPortfolio.render(slug));
         } else if (!slug) {
             hideContent();
         }
@@ -6929,7 +6929,7 @@ var PageTransitions = (function ($) {
     }
 
     function Animate($pageTrigger, gotoPage) {
-        var configured = $pageTrigger && $pageTrigger.attr('data-animation') || KergeConfig.animation,
+        var configured = $pageTrigger && $pageTrigger.attr('data-animation') || KKConfig.animation,
             selectedAnimNumber, list, pair;
 
         if (!gotoPage) {
@@ -7056,7 +7056,7 @@ var PageTransitions = (function ($) {
         }
     }
 
-    window.KergeLayout = {
+    window.KKLayout = {
         initPortfolio: portfolio_init,
         initBlog: blog_masonry_init
     };
@@ -7080,7 +7080,7 @@ var PageTransitions = (function ($) {
     // On the homepage they become "#resume"; elsewhere they point to the homepage section.
     function normalizeMenuLinks() {
         var isHome = $('.subpages').length > 0,
-            home = KergeConfig.homeUrl || '/';
+            home = KKConfig.homeUrl || '/';
 
         $('.site-main-menu a').each(function () {
             var href = $(this).attr('href') || '',
@@ -7103,8 +7103,8 @@ var PageTransitions = (function ($) {
 
     // Share buttons: <a class="btn" data-share="facebook|twitter|linkedin|whatsapp|email">
     function initShareButtons() {
-        var url = encodeURIComponent((KergeConfig.postUrl || location.href.split('#')[0])),
-            title = encodeURIComponent(KergeConfig.postTitle || document.title),
+        var url = encodeURIComponent((KKConfig.postUrl || location.href.split('#')[0])),
+            title = encodeURIComponent(KKConfig.postTitle || document.title),
             targets = {
                 facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + url,
                 twitter: 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title,
@@ -7179,11 +7179,11 @@ var PageTransitions = (function ($) {
         initShareButtons();
         dedupeFeaturedImage();
 
-        // Dark / light switch (KergeTheme is defined inline at the top of <body>)
-        $('.kerge-mode-toggle').on('click', function (e) {
+        // Dark / light switch (KKTheme is defined inline at the top of <body>)
+        $('.kk-mode-toggle').on('click', function (e) {
             e.preventDefault();
-            if (window.KergeTheme) {
-                KergeTheme.toggle();
+            if (window.KKTheme) {
+                KKTheme.toggle();
             }
         });
 
@@ -7312,19 +7312,19 @@ var PageTransitions = (function ($) {
   <script type='text/javascript'>
 //<![CDATA[
 /*
-* Kerge for Blogger - feed renderer
+* Krushnakant Profile - feed renderer
 * Fills the homepage Portfolio and Blog subpages from the blog's own JSON feed.
 *
-*  Portfolio: posts labelled KergeConfig.portfolioLabel (default "Portfolio").
+*  Portfolio: posts labelled KKConfig.portfolioLabel (default "Portfolio").
 *             Every other label on those posts becomes a filter button.
-*  Blog:      latest posts that are NOT portfolio posts (KergeConfig.blogPosts, default 6).
+*  Blog:      latest posts that are NOT portfolio posts (KKConfig.blogPosts, default 6).
 *
-* Exposes window.KergePortfolio = { has(slug), render(slug) } for the detail panel in theme.js.
+* Exposes window.KKPortfolio = { has(slug), render(slug) } for the detail panel in theme.js.
 */
 (function ($) {
 "use strict";
 
-    var cfg = window.KergeConfig || {},
+    var cfg = window.KKConfig || {},
         portfolioLabel = cfg.portfolioLabel || 'Portfolio',
         blogCount = parseInt(cfg.blogPosts, 10) || 6,
         items = {},
@@ -7458,7 +7458,7 @@ var PageTransitions = (function ($) {
         });
 
         if (!entries.length) {
-            $grid.replaceWith('<p class="kerge-feed-status">No projects yet. Publish a post with the label &quot;' + esc(portfolioLabel) + '&quot;.</p>');
+            $grid.replaceWith('<p class="kk-feed-status">No projects yet. Publish a post with the label &quot;' + esc(portfolioLabel) + '&quot;.</p>');
             $filters.remove();
             return;
         }
@@ -7471,8 +7471,8 @@ var PageTransitions = (function ($) {
         $grid.html(html.join(''));
 
         $grid.imagesLoaded(function () {
-            if (window.KergeLayout) {
-                KergeLayout.initPortfolio();
+            if (window.KKLayout) {
+                KKLayout.initPortfolio();
             }
         });
     }
@@ -7483,7 +7483,7 @@ var PageTransitions = (function ($) {
             html = [];
 
         if (!entries.length) {
-            $wrap.replaceWith('<p class="kerge-feed-status">No posts yet.</p>');
+            $wrap.replaceWith('<p class="kk-feed-status">No posts yet.</p>');
             return;
         }
 
@@ -7509,13 +7509,13 @@ var PageTransitions = (function ($) {
         });
 
         $wrap.html(html.join(''));
-        if (window.KergeLayout) {
-            KergeLayout.initBlog();
+        if (window.KKLayout) {
+            KKLayout.initBlog();
         }
     }
 
     /* ---------- Detail panel (used by theme.js) ---------- */
-    window.KergePortfolio = {
+    window.KKPortfolio = {
         has: function (slug) {
             return !!items[slug];
         },
@@ -7588,7 +7588,7 @@ var PageTransitions = (function ($) {
             }
         })
         .fail(function () {
-            $('.portfolio-grid').html('<p class="kerge-feed-status">Projects could not be loaded.</p>');
+            $('.portfolio-grid').html('<p class="kk-feed-status">Projects could not be loaded.</p>');
         });
 
     getFeed('/feeds/posts/default', blogCount + 25)
@@ -7599,7 +7599,7 @@ var PageTransitions = (function ($) {
             renderBlog(posts.slice(0, blogCount));
         })
         .fail(function () {
-            $('.blog-masonry').html('<p class="kerge-feed-status">Posts could not be loaded.</p>');
+            $('.blog-masonry').html('<p class="kk-feed-status">Posts could not be loaded.</p>');
         });
 
 })(jQuery);

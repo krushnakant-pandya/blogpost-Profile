@@ -1,21 +1,21 @@
 /*
-* Kerge for Blogger - theme script
-* Based on: Kerge - Resume / CV / vCard Template v2.5 by lmpixels (pages-switcher.js + main.js)
+* Krushnakant Profile - theme script
+* Based on: Resume / CV / vCard Template v2.5 by lmpixels (pages-switcher.js + main.js)
 * Adapted for Blogger:
 *  - hash-based subpage switching runs on the homepage only (where .subpages exists)
 *  - unknown hashes (#comments, #more, ...) fall back to the first subpage instead of throwing
-*  - the portfolio detail panel renders from the Blogger feed (window.KergePortfolio) instead of AJAX .html files
+*  - the portfolio detail panel renders from the Blogger feed (window.KKPortfolio) instead of AJAX .html files
 *  - PHP contact form + validator removed (Blogger ContactForm widget is used)
 *  - menu links, mobile header, map address, share links and copyright year are filled in from the page
 */
 
-var KergeConfig = window.KergeConfig || {};
+var KKConfig = window.KKConfig || {};
 // Values provided by the template: <body data-home="..."> and <link rel="canonical">
-KergeConfig.homeUrl = KergeConfig.homeUrl || (document.body && document.body.getAttribute('data-home')) || '/';
+KKConfig.homeUrl = KKConfig.homeUrl || (document.body && document.body.getAttribute('data-home')) || '/';
 (function () {
     var canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical && !KergeConfig.postUrl) {
-        KergeConfig.postUrl = canonical.getAttribute('href');
+    if (canonical && !KKConfig.postUrl) {
+        KKConfig.postUrl = canonical.getAttribute('href');
     }
 })();
 
@@ -231,8 +231,8 @@ var PageTransitions = (function ($) {
             return; // not initialised yet; init() calls this again
         }
         var slug = location.hash.split('/')[1];
-        if (slug && window.KergePortfolio && KergePortfolio.has(slug)) {
-            showContent(KergePortfolio.render(slug));
+        if (slug && window.KKPortfolio && KKPortfolio.has(slug)) {
+            showContent(KKPortfolio.render(slug));
         } else if (!slug) {
             hideContent();
         }
@@ -262,7 +262,7 @@ var PageTransitions = (function ($) {
     }
 
     function Animate($pageTrigger, gotoPage) {
-        var configured = $pageTrigger && $pageTrigger.attr('data-animation') || KergeConfig.animation,
+        var configured = $pageTrigger && $pageTrigger.attr('data-animation') || KKConfig.animation,
             selectedAnimNumber, list, pair;
 
         if (!gotoPage) {
@@ -389,7 +389,7 @@ var PageTransitions = (function ($) {
         }
     }
 
-    window.KergeLayout = {
+    window.KKLayout = {
         initPortfolio: portfolio_init,
         initBlog: blog_masonry_init
     };
@@ -413,7 +413,7 @@ var PageTransitions = (function ($) {
     // On the homepage they become "#resume"; elsewhere they point to the homepage section.
     function normalizeMenuLinks() {
         var isHome = $('.subpages').length > 0,
-            home = KergeConfig.homeUrl || '/';
+            home = KKConfig.homeUrl || '/';
 
         $('.site-main-menu a').each(function () {
             var href = $(this).attr('href') || '',
@@ -436,8 +436,8 @@ var PageTransitions = (function ($) {
 
     // Share buttons: <a class="btn" data-share="facebook|twitter|linkedin|whatsapp|email">
     function initShareButtons() {
-        var url = encodeURIComponent((KergeConfig.postUrl || location.href.split('#')[0])),
-            title = encodeURIComponent(KergeConfig.postTitle || document.title),
+        var url = encodeURIComponent((KKConfig.postUrl || location.href.split('#')[0])),
+            title = encodeURIComponent(KKConfig.postTitle || document.title),
             targets = {
                 facebook: 'https://www.facebook.com/sharer/sharer.php?u=' + url,
                 twitter: 'https://twitter.com/intent/tweet?url=' + url + '&text=' + title,
@@ -512,11 +512,11 @@ var PageTransitions = (function ($) {
         initShareButtons();
         dedupeFeaturedImage();
 
-        // Dark / light switch (KergeTheme is defined inline at the top of <body>)
-        $('.kerge-mode-toggle').on('click', function (e) {
+        // Dark / light switch (KKTheme is defined inline at the top of <body>)
+        $('.kk-mode-toggle').on('click', function (e) {
             e.preventDefault();
-            if (window.KergeTheme) {
-                KergeTheme.toggle();
+            if (window.KKTheme) {
+                KKTheme.toggle();
             }
         });
 

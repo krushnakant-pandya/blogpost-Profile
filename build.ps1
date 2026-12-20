@@ -1,4 +1,4 @@
-# Kerge for Blogger - build script
+# Krushnakant Profile - build script
 # Inlines src/*.css and src/*.js into src/template.xml and writes KK-Profile-Blogger.xml,
 # then checks that the result is well-formed XML.
 #

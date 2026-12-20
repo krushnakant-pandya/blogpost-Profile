@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE html>
 <!--
-  Kerge for Blogger
-  Based on "Kerge - Resume / CV / vCard Template" v2.5 by lmpixels.
+  Krushnakant Profile
+  Based on "Resume / CV / vCard Template" v2.5 by lmpixels.
   This is the SOURCE template: run Customized/build.ps1 to inline src/*.css and src/*.js
   and produce Customized/KK-Profile-Blogger.xml (the file you upload to Blogger).
 -->
@@ -39,7 +39,7 @@
   <b:template-skin><![CDATA[
 body#layout { background: #f5f5f5; overflow: auto; height: auto; }
 body#layout .preloader, body#layout .lmpixels-arrows-nav, body#layout .mobile-header,
-body#layout .kerge-static, body#layout .copyrights { display: none; }
+body#layout .kk-static, body#layout .copyrights { display: none; }
 body#layout .page, body#layout .site-main, body#layout .header { position: static; width: auto; height: auto; transform: none; }
 body#layout .subpages section.pt-page { position: static; visibility: visible; opacity: 1; display: block; margin: 0 0 20px; padding: 10px; border: 1px dashed #bbb; }
 body#layout .subpages section.pt-page:before { content: attr(data-id); display: block; font: bold 13px Arial, sans-serif; color: #666; margin-bottom: 6px; }
@@ -49,7 +49,7 @@ body#layout .row > div { flex: 1; }
 ]]></b:template-skin>
 </head>
 
-<body expr:class='data:view.isHomepage ? &quot;kerge-home&quot; : &quot;kerge-inner&quot;' expr:data-home='data:blog.homepageUrl'>
+<body expr:class='data:view.isHomepage ? &quot;kk-home&quot; : &quot;kk-inner&quot;' expr:data-home='data:blog.homepageUrl'>
 
   <b:section class='navbar' id='navbar' maxwidgets='1' name='Navbar' showaddelement='no'>
     <b:widget id='Navbar1' locked='true' title='Navbar' type='Navbar' version='2' visible='false'>
@@ -67,7 +67,7 @@ mode = dark
 toggle = yes</b:widget-setting>
       </b:widget-settings>
       <b:includable id='main'>
-        <div id='kerge-theme-options' style='display:none'><data:content/></div>
+        <div id='kk-theme-options' style='display:none'><data:content/></div>
       </b:includable>
     </b:widget>
   </b:section>
@@ -78,7 +78,7 @@ toggle = yes</b:widget-setting>
    mode   = dark | light | auto (auto follows the visitor's system setting)
    toggle = yes | no (show the dark/light switch to visitors) */
 (function () {
-  var el = document.getElementById('kerge-theme-options'),
+  var el = document.getElementById('kk-theme-options'),
       opts = { color: 'blue', mode: 'dark', toggle: 'yes' },
       root = document.documentElement,
       saved = null, mode;
@@ -89,23 +89,23 @@ toggle = yes</b:widget-setting>
     });
   }
   if (['blue', 'orange', 'purple', 'yellow'].indexOf(opts.color) > -1) {
-    root.className += ' kerge-color-' + opts.color;
+    root.className += ' kk-color-' + opts.color;
   }
   mode = opts.mode;
   if (opts.toggle !== 'no') {
-    try { saved = window.localStorage.getItem('kerge-mode'); } catch (e) {}
+    try { saved = window.localStorage.getItem('kk-mode'); } catch (e) {}
     if (saved === 'dark' || saved === 'light') { mode = saved; }
   }
   if (mode === 'auto') {
     mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
-  root.className += (mode === 'light' ? ' kerge-light' : ' kerge-dark') + (opts.toggle === 'no' ? ' kerge-no-toggle' : '');
+  root.className += (mode === 'light' ? ' kk-light' : ' kk-dark') + (opts.toggle === 'no' ? ' kk-no-toggle' : '');
 
-  window.KergeTheme = {
+  window.KKTheme = {
     toggle: function () {
-      var light = !/\bkerge-light\b/.test(root.className);
-      root.className = root.className.replace(/\s*\bkerge-(light|dark)\b/g, '') + (light ? ' kerge-light' : ' kerge-dark');
-      try { window.localStorage.setItem('kerge-mode', light ? 'light' : 'dark'); } catch (e) {}
+      var light = !/\bkk-light\b/.test(root.className);
+      root.className = root.className.replace(/\s*\bkk-(light|dark)\b/g, '') + (light ? ' kk-light' : ' kk-dark');
+      try { window.localStorage.setItem('kk-mode', light ? 'light' : 'dark'); } catch (e) {}
     }
   };
 })();
@@ -200,8 +200,8 @@ toggle = yes</b:widget-setting>
 
         </b:section>
 
-        <div class='kerge-mode-switch'>
-          <a class='kerge-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
+        <div class='kk-mode-switch'>
+          <a class='kk-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
         </div>
 
         <div class='copyrights'>&#169; <span class='js-year'>2026</span> <data:blog.title/>. All rights reserved.</div>
@@ -217,7 +217,7 @@ toggle = yes</b:widget-setting>
         <div class='mobile-site-title'><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></div>
       </div>
       <a class='menu-toggle mobile-visible'><i class='fa fa-bars'></i></a>
-      <a class='kerge-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
+      <a class='kk-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
     </div>
 
     <!-- ================= Main Content ================= -->
@@ -225,7 +225,7 @@ toggle = yes</b:widget-setting>
 
       <b:if cond='data:view.isHomepage or data:view.isLayoutMode'>
         <!-- Arrows Nav -->
-        <div class='lmpixels-arrows-nav kerge-static'>
+        <div class='lmpixels-arrows-nav kk-static'>
           <div class='lmpixels-arrow-left'><i class='lnr lnr-chevron-left'></i></div>
           <div class='lmpixels-arrow-right'><i class='lnr lnr-chevron-right'></i></div>
         </div>
@@ -342,9 +342,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
-                        <b:include name='kergeBlock'/>
+                        <b:include name='kkBlock'/>
                       </b:includable>
-                      <b:includable id='kergeBlock'>
+                      <b:includable id='kkBlock'>
                         <b:if cond='data:title != &quot;&quot;'>
                           <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
                         </b:if>
@@ -383,9 +383,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
-                        <b:include name='kergeBlock'/>
+                        <b:include name='kkBlock'/>
                       </b:includable>
-                      <b:includable id='kergeBlock'>
+                      <b:includable id='kkBlock'>
                         <b:if cond='data:title != &quot;&quot;'>
                           <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
                         </b:if>
@@ -406,9 +406,9 @@ toggle = yes</b:widget-setting>
 -->]]></b:widget-setting>
                       </b:widget-settings>
                       <b:includable id='main'>
-                        <b:include name='kergeBlock'/>
+                        <b:include name='kkBlock'/>
                       </b:includable>
-                      <b:includable id='kergeBlock'>
+                      <b:includable id='kkBlock'>
                         <b:if cond='data:title != &quot;&quot;'>
                           <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
                         </b:if>
@@ -472,9 +472,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title'><h3><data:title/></h3></div>
                               </b:if>
@@ -510,9 +510,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title'><h3><data:title/></h3></div>
                               </b:if>
@@ -543,9 +543,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title ts-10'><h3><data:title/></h3></div>
                               </b:if>
@@ -567,9 +567,9 @@ toggle = yes</b:widget-setting>
 </div>]]></b:widget-setting>
                             </b:widget-settings>
                             <b:includable id='main'>
-                              <b:include name='kergeBlock'/>
+                              <b:include name='kkBlock'/>
                             </b:includable>
-                            <b:includable id='kergeBlock'>
+                            <b:includable id='kkBlock'>
                               <b:if cond='data:title != &quot;&quot;'>
                                 <div class='block-title ts-10'><h3><data:title/></h3></div>
                               </b:if>
@@ -619,13 +619,13 @@ toggle = yes</b:widget-setting>
                   </b:widget>
                 </b:section>
 
-                <div class='section-content kerge-static'>
+                <div class='section-content kk-static'>
                   <div class='row'>
                     <div class='col-xs-12 col-sm-12'>
                       <div class='portfolio-content'>
                         <ul class='portfolio-filters'></ul>
                         <div class='portfolio-grid three-columns'>
-                          <p class='kerge-feed-status'>Loading projects&#8230;</p>
+                          <p class='kk-feed-status'>Loading projects&#8230;</p>
                         </div>
                       </div>
                     </div>
@@ -651,13 +651,13 @@ toggle = yes</b:widget-setting>
                   </b:widget>
                 </b:section>
 
-                <div class='section-content kerge-static'>
+                <div class='section-content kk-static'>
                   <div class='row'>
                     <div class='col-xs-12 col-sm-12'>
                       <div class='blog-masonry two-columns clearfix'>
-                        <p class='kerge-feed-status'>Loading posts&#8230;</p>
+                        <p class='kk-feed-status'>Loading posts&#8230;</p>
                       </div>
-                      <div class='kerge-view-all'>
+                      <div class='kk-view-all'>
                         <a class='btn btn-primary' expr:href='data:blog.homepageUrl + &quot;search&quot;'>View all posts</a>
                       </div>
                     </div>
@@ -798,7 +798,7 @@ toggle = yes</b:widget-setting>
                     <b:if cond='data:view.isSingleItem'>
                       <!-- ===== Single post / static page ===== -->
                       <b:loop values='data:posts' var='post'>
-                        <b:include data='post' name='kergePost'/>
+                        <b:include data='post' name='kkPost'/>
 
                         <b:if cond='data:view.isPost'>
                           <nav class='navigation post-navigation clearfix'>
@@ -815,26 +815,26 @@ toggle = yes</b:widget-setting>
 
                         <b:if cond='data:post.allowComments'>
                           <div class='comments-area'>
-                            <b:include data='post' name='kergeComments'/>
+                            <b:include data='post' name='kkComments'/>
                           </div>
                         </b:if>
                       </b:loop>
 
                     <b:elseif cond='data:view.isError'/>
                       <!-- ===== 404 ===== -->
-                      <div class='kerge-listing'>
+                      <div class='kk-listing'>
                         <div class='section-title-block second-style'>
                           <h2 class='section-title'>404</h2>
                           <h5 class='section-description'>Page not found</h5>
                         </div>
                         <div class='page-content'>
-                          <p class='kerge-empty'>The page you are looking for does not exist. <a expr:href='data:blog.homepageUrl'>Go to the homepage</a>.</p>
+                          <p class='kk-empty'>The page you are looking for does not exist. <a expr:href='data:blog.homepageUrl'>Go to the homepage</a>.</p>
                         </div>
                       </div>
 
                     <b:else/>
                       <!-- ===== Listing: search, label, archive ===== -->
-                      <div class='kerge-listing'>
+                      <div class='kk-listing'>
                         <div class='section-title-block second-style'>
                           <b:if cond='data:view.isLabelSearch'>
                             <h2 class='section-title'><data:view.search.label/></h2>
@@ -854,7 +854,7 @@ toggle = yes</b:widget-setting>
                         <div class='page-content'>
                           <div class='blog-masonry two-columns clearfix'>
                             <b:loop index='i' values='data:posts' var='post'>
-                              <b:include data='post' name='kergeCard'/>
+                              <b:include data='post' name='kkCard'/>
                             </b:loop>
                           </div>
 
@@ -876,7 +876,7 @@ toggle = yes</b:widget-setting>
                   </b:includable>
 
                   <!-- Single post markup (from blog-post-1.html) -->
-                  <b:includable id='kergePost' var='post'>
+                  <b:includable id='kkPost' var='post'>
                     <article expr:class='data:post.featuredImage ? &quot;post&quot; : &quot;post no-thumbnail&quot;' expr:id='&quot;post-&quot; + data:post.id'>
                       <b:class cond='data:post.labels any (l =&gt; l.name == &quot;Portfolio&quot;)' name='portfolio-post'/>
 
@@ -946,7 +946,7 @@ toggle = yes</b:widget-setting>
                   </b:includable>
 
                   <!-- Listing card markup (from the Blog subpage) -->
-                  <b:includable id='kergeCard' var='post'>
+                  <b:includable id='kkCard' var='post'>
                     <div expr:class='data:post.featuredImage ? &quot;item&quot; : &quot;item no-image&quot;'>
                       <div class='blog-card'>
                         <div class='media-block'>
@@ -974,8 +974,8 @@ toggle = yes</b:widget-setting>
                     </div>
                   </b:includable>
 
-                  <!-- Comments: Blogger native comments, Kerge styling -->
-                  <b:includable id='kergeComments' var='post'>
+                  <!-- Comments: Blogger native comments, Krushnakant Profile styling -->
+                  <b:includable id='kkComments' var='post'>
                     <section class='comments' id='comments'>
                       <a name='comments'></a>
                       <b:if cond='data:post.numberOfComments &gt; 0'>
@@ -1025,7 +1025,7 @@ window.addEventListener('load', function () {
                           </script>
                         </div>
                       <b:else/>
-                        <p class='kerge-empty'><data:post.noNewCommentsText/></p>
+                        <p class='kk-empty'><data:post.noNewCommentsText/></p>
                       </b:if>
                     </section>
                   </b:includable>
@@ -1057,7 +1057,7 @@ window.addEventListener('load', function () {
   <!-- Theme settings: edit these values -->
   <script type='text/javascript'>
 //<![CDATA[
-var KergeConfig = {
+var KKConfig = {
   portfolioLabel: 'Portfolio', // posts with this label appear in the Portfolio subpage
   blogPosts: 6,                // number of latest posts shown in the Blog subpage
   animation: ''                // subpage transition: '' = random, '1' .. '67', or a list like '1-9-58'

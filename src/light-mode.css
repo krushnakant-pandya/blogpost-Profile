@@ -1,0 +1,117 @@
+/* =============================================================================
+   Kerge for Blogger - Light mode
+   Kerge is a dark theme. These rules apply when <html> has the class "kerge-light"
+   (set by the Theme Options gadget or the visitor's dark/light toggle).
+============================================================================= */
+
+html.kerge-light body { background-color: #f0f0f0; }
+html.kerge-light body,
+html.kerge-light p { color: #555; }
+html.kerge-light h1, html.kerge-light h2, html.kerge-light h3,
+html.kerge-light h4, html.kerge-light h5, html.kerge-light h6 { color: #333; }
+html.kerge-light blockquote { border-left-color: #ddd; }
+
+/* Surfaces */
+html.kerge-light .preloader,
+html.kerge-light .pt-page .section-inner,
+html.kerge-light .page-content,
+html.kerge-light .header,
+html.kerge-light .mobile-header,
+html.kerge-light .ajax-page-content,
+html.kerge-light .single-page-content .content-area .page-content,
+html.kerge-light .single-page-content .post-content { background-color: #fff; }
+
+html.kerge-light .section-inner.start-page-full-width .hp-text-block,
+html.kerge-light .section-inner.start-page-full-width .inner-content .fill-block,
+html.kerge-light .project-description,
+html.kerge-light .lm-info-block,
+html.kerge-light .site-content .entry-meta.entry-meta-bottom { background-color: #f5f5f5; }
+
+html.kerge-light .lm-info-block,
+html.kerge-light .site-content .entry-meta.entry-meta-bottom { border-color: #e5e5e5; }
+html.kerge-light .header { box-shadow: 0 0 20px rgba(0,0,0,.06); }
+html.kerge-light .mobile-header { border-bottom-color: #e5e5e5; }
+
+/* Sidebar */
+html.kerge-light .site-title,
+html.kerge-light .mobile-site-title a,
+html.kerge-light .mobile-site-title a:hover,
+html.kerge-light .mobile-site-title a:focus,
+html.kerge-light .menu-toggle i { color: #333; }
+html.kerge-light .site-main-menu li a,
+html.kerge-light .site-main-menu li a:hover { color: #444; border-bottom-color: #eee; }
+html.kerge-light .site-main-menu:not(.dl-menu) li:first-child a { border-top-color: #eee; }
+html.kerge-light .site-main-menu li a:hover,
+html.kerge-light .site-main-menu li.active a { background-color: #f5f5f5; color: #222; }
+html.kerge-light .site-main-menu li a:hover:after { background-color: #ccc; }
+html.kerge-light .site-main-menu li.active a:after { background-color: var(--kerge-accent); }
+html.kerge-light .header .social-links a { background-color: #eee; color: #777; }
+html.kerge-light .lmpixels-arrows-nav > div { background-color: #fff; border-color: #e5e5e5; color: #888; }
+
+/* Buttons & forms */
+html.kerge-light .btn-primary,
+html.kerge-light button,
+html.kerge-light input[type="button"],
+html.kerge-light input[type="submit"] { color: #333; }
+html.kerge-light .btn-primary:hover,
+html.kerge-light .btn-primary:focus,
+html.kerge-light button:hover,
+html.kerge-light input[type="button"]:hover,
+html.kerge-light input[type="submit"]:hover { color: #fff; }
+html.kerge-light .form-control,
+html.kerge-light .form-control:focus,
+html.kerge-light input[type="search"],
+html.kerge-light input[type="password"],
+html.kerge-light input[type="text"] { border-color: #d5d5d5; color: #333; }
+
+/* Titles */
+html.kerge-light .section-title-block.second-style .section-title,
+html.kerge-light .section-title-block.first-style .section-title { color: #333; }
+html.kerge-light .section-title-block.second-style .section-title:after { background-color: #e5e5e5; }
+html.kerge-light .section-title-block.second-style .section-description { color: #888; }
+
+/* About: testimonials, carousels nav */
+html.kerge-light .testimonial-content .testimonial-text { background-color: #fcfcfc; border-color: #e5e5e5; }
+html.kerge-light .testimonial-picture img { border-color: #e5e5e5; }
+html.kerge-light .testimonial-author { color: #333; }
+html.kerge-light .testimonials.owl-carousel .owl-nav .owl-prev,
+html.kerge-light .testimonials.owl-carousel .owl-nav .owl-next,
+html.kerge-light .clients.owl-carousel .owl-nav .owl-prev,
+html.kerge-light .clients.owl-carousel .owl-nav .owl-next { background-color: #fff; border-color: #ddd; color: #888; }
+html.kerge-light .info-block-w-icon i { color: #999; }
+
+/* Resume */
+html.kerge-light .timeline-second-style .divider { background-color: #e5e5e5; }
+html.kerge-light .timeline-second-style .divider:after { background-color: #fff; }
+html.kerge-light .skills-second-style .skill-percentage { border-color: #fff; }
+
+/* Portfolio */
+html.kerge-light .portfolio-filters li a { background-color: #fff; border-color: #e5e5e5; }
+html.kerge-light .portfolio-filters li a:hover { border-color: #aaa; }
+html.kerge-light .portfolio-filters li.active a,
+html.kerge-light .portfolio-filters li.active a:hover { background-color: #fff; color: #333; }
+html.kerge-light .ajax-page-nav > div.nav-item a { background-color: #eee; color: #777; }
+
+/* Blog cards */
+html.kerge-light .blog-card { background: #fcfcfc; }
+html.kerge-light .blog-card .post-without-f-image { background-color: #f5f5f5; }
+html.kerge-light .blog-card .post-info { border-color: #eee; }
+html.kerge-light .blog-card .category a { background: #fff; color: #333; }
+html.kerge-light .blog-masonry .no-image .media-block { background: #eee; }
+
+/* Single post */
+html.kerge-light .post-thumbnail { background: #eee; }
+html.kerge-light .post-navigation a { color: #333; }
+html.kerge-light .tags a { background-color: #888; }
+
+/* Comments */
+html.kerge-light .comments .comment-block { background: #fafafa; border-color: #eee; }
+html.kerge-light .comments .comment-header .user,
+html.kerge-light .comments .comment-header .user a { color: #333; }
+html.kerge-light .comments .comment-content { color: #555; }
+
+/* Scrollbars */
+html.kerge-light body::-webkit-scrollbar-thumb,
+html.kerge-light .pt-page::-webkit-scrollbar-thumb,
+html.kerge-light .single-page-content::-webkit-scrollbar-thumb,
+html.kerge-light .header::-webkit-scrollbar-thumb { background-color: #ccc; }

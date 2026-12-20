@@ -1,0 +1,1080 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<!--
+  Kerge for Blogger
+  Based on "Kerge - Resume / CV / vCard Template" v2.5 by lmpixels.
+  This is the SOURCE template: run Customized/build.ps1 to inline src/*.css and src/*.js
+  and produce Customized/KK-Profile-Blogger.xml (the file you upload to Blogger).
+-->
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' class='no-js' expr:dir='data:blog.languageDirection' expr:lang='data:blog.localeUnderscoreDelimited' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='IE=edge' http-equiv='X-UA-Compatible'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+
+  <b:if cond='data:view.isHomepage'>
+    <title><data:blog.title/></title>
+  <b:else/>
+    <title><data:view.title.escaped/> | <data:blog.title/></title>
+  </b:if>
+
+  <!-- Third-party libraries (CDN) -->
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css' rel='stylesheet' type='text/css'/>
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.5.1/animate.min.css' rel='stylesheet' type='text/css'/>
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css' rel='stylesheet' type='text/css'/>
+  <link href='https://cdn.linearicons.com/free/1.0.0/icon-font.min.css' rel='stylesheet' type='text/css'/>
+  <link href='https://fonts.googleapis.com/css?family=Poppins:200,200i,300,300i,400,400i,500,500i,600,600i,700,700i&amp;display=swap' rel='stylesheet' type='text/css'/>
+
+  <!-- Modernizr 2.8.3 custom build from the original theme (needed by page transitions) -->
+  <script type='text/javascript'>
+//<![CDATA[
+/*@@MODERNIZR@@*/
+//]]>
+  </script>
+
+  <b:skin version='1.0.0'><![CDATA[
+/*@@SKIN@@*/
+]]></b:skin>
+
+  <b:template-skin><![CDATA[
+body#layout { background: #f5f5f5; overflow: auto; height: auto; }
+body#layout .preloader, body#layout .lmpixels-arrows-nav, body#layout .mobile-header,
+body#layout .kerge-static, body#layout .copyrights { display: none; }
+body#layout .page, body#layout .site-main, body#layout .header { position: static; width: auto; height: auto; transform: none; }
+body#layout .subpages section.pt-page { position: static; visibility: visible; opacity: 1; display: block; margin: 0 0 20px; padding: 10px; border: 1px dashed #bbb; }
+body#layout .subpages section.pt-page:before { content: attr(data-id); display: block; font: bold 13px Arial, sans-serif; color: #666; margin-bottom: 6px; }
+body#layout #theme-options { display: block; }
+body#layout .row { display: flex; }
+body#layout .row > div { flex: 1; }
+]]></b:template-skin>
+</head>
+
+<body expr:class='data:view.isHomepage ? &quot;kerge-home&quot; : &quot;kerge-inner&quot;' expr:data-home='data:blog.homepageUrl'>
+
+  <b:section class='navbar' id='navbar' maxwidgets='1' name='Navbar' showaddelement='no'>
+    <b:widget id='Navbar1' locked='true' title='Navbar' type='Navbar' version='2' visible='false'>
+      <b:includable id='main'>
+      </b:includable>
+    </b:widget>
+  </b:section>
+
+  <!-- ================= Theme Options (edit in Layout) ================= -->
+  <b:section class='theme-options' id='theme-options' maxwidgets='1' name='Theme Options' showaddelement='no'>
+    <b:widget id='HTML15' locked='true' title='Theme Options' type='HTML' version='2' visible='true'>
+      <b:widget-settings>
+        <b:widget-setting name='content'>color = blue
+mode = dark
+toggle = yes</b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <div id='kerge-theme-options' style='display:none'><data:content/></div>
+      </b:includable>
+    </b:widget>
+  </b:section>
+  <script type='text/javascript'>
+//<![CDATA[
+/* Applies Theme Options before the page is drawn.
+   color  = blue | orange | purple | yellow | custom (custom = Theme Designer accent color)
+   mode   = dark | light | auto (auto follows the visitor's system setting)
+   toggle = yes | no (show the dark/light switch to visitors) */
+(function () {
+  var el = document.getElementById('kerge-theme-options'),
+      opts = { color: 'blue', mode: 'dark', toggle: 'yes' },
+      root = document.documentElement,
+      saved = null, mode;
+  if (el) {
+    (el.textContent || '').split(/[\r\n;,]+/).forEach(function (line) {
+      var m = line.match(/^\s*([a-z-]+)\s*[:=]\s*([a-z-]+)\s*$/i);
+      if (m) { opts[m[1].toLowerCase()] = m[2].toLowerCase(); }
+    });
+  }
+  if (['blue', 'orange', 'purple', 'yellow'].indexOf(opts.color) > -1) {
+    root.className += ' kerge-color-' + opts.color;
+  }
+  mode = opts.mode;
+  if (opts.toggle !== 'no') {
+    try { saved = window.localStorage.getItem('kerge-mode'); } catch (e) {}
+    if (saved === 'dark' || saved === 'light') { mode = saved; }
+  }
+  if (mode === 'auto') {
+    mode = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  }
+  root.className += (mode === 'light' ? ' kerge-light' : ' kerge-dark') + (opts.toggle === 'no' ? ' kerge-no-toggle' : '');
+
+  window.KergeTheme = {
+    toggle: function () {
+      var light = !/\bkerge-light\b/.test(root.className);
+      root.className = root.className.replace(/\s*\bkerge-(light|dark)\b/g, '') + (light ? ' kerge-light' : ' kerge-dark');
+      try { window.localStorage.setItem('kerge-mode', light ? 'light' : 'dark'); } catch (e) {}
+    }
+  };
+})();
+//]]>
+  </script>
+
+  <!-- Loading animation -->
+  <div class='preloader'>
+    <div class='preloader-animation'>
+      <div class='preloader-spinner'></div>
+    </div>
+  </div>
+
+  <div class='page' id='page'>
+
+    <!-- ================= Header (sidebar) ================= -->
+    <header class='header mobile-menu-hide' id='site_header'>
+      <div class='header-content clearfix'>
+        <b:section class='sidebar-header' id='sidebar-header' maxwidgets='6' name='Sidebar' showaddelement='yes'>
+
+          <b:widget id='Image1' locked='false' title='Profile Photo' type='Image' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='displayUrl'>https://resources.blogblog.com/img/blank.gif</b:widget-setting>
+              <b:widget-setting name='displayHeight'>160</b:widget-setting>
+              <b:widget-setting name='sectionWidth'>160</b:widget-setting>
+              <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+              <b:widget-setting name='displayWidth'>160</b:widget-setting>
+              <b:widget-setting name='link'/>
+              <b:widget-setting name='caption'/>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='my-photo'>
+                <b:if cond='data:sourceUrl and data:sourceUrl != &quot;https://resources.blogblog.com/img/blank.gif&quot;'>
+                  <img expr:alt='data:blog.title' expr:src='data:sourceUrl'/>
+                </b:if>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='Header1' locked='true' title='Site Title' type='Header' version='2' visible='true'>
+            <b:includable id='main'>
+              <div class='site-title-block'>
+                <div class='site-title'><a expr:href='data:blog.homepageUrl'><data:title/></a></div>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='LinkList1' locked='false' title='Main Menu' type='LinkList' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='link-0'>#about-me</b:widget-setting>
+              <b:widget-setting name='text-0'>About Me</b:widget-setting>
+              <b:widget-setting name='link-1'>#resume</b:widget-setting>
+              <b:widget-setting name='text-1'>Resume</b:widget-setting>
+              <b:widget-setting name='link-2'>#portfolio</b:widget-setting>
+              <b:widget-setting name='text-2'>Portfolio</b:widget-setting>
+              <b:widget-setting name='link-3'>#blog</b:widget-setting>
+              <b:widget-setting name='text-3'>Blog</b:widget-setting>
+              <b:widget-setting name='link-4'>#contact</b:widget-setting>
+              <b:widget-setting name='text-4'>Contact</b:widget-setting>
+              <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <div class='site-nav'>
+                <ul class='site-main-menu' id='nav'>
+                  <b:loop values='data:links' var='link'>
+                    <li><a class='pt-trigger' expr:href='data:link.target'><data:link.name/></a></li>
+                  </b:loop>
+                </ul>
+              </div>
+            </b:includable>
+          </b:widget>
+
+          <b:widget id='LinkList2' locked='false' title='Social Links' type='LinkList' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='link-0'>https://www.linkedin.com/</b:widget-setting>
+              <b:widget-setting name='text-0'>linkedin</b:widget-setting>
+              <b:widget-setting name='link-1'>https://github.com/</b:widget-setting>
+              <b:widget-setting name='text-1'>github</b:widget-setting>
+              <b:widget-setting name='link-2'>https://twitter.com/</b:widget-setting>
+              <b:widget-setting name='text-2'>twitter</b:widget-setting>
+              <b:widget-setting name='sorting'>NONE</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+              <!-- Link "name" = Font Awesome 5 brand icon name: linkedin, github, twitter, facebook-f, instagram, youtube, dribbble, behance, medium ... -->
+              <div class='social-links'>
+                <b:loop values='data:links' var='link'>
+                  <a expr:href='data:link.target' expr:title='data:link.name' rel='noopener' target='_blank'><i expr:class='&quot;fab fa-&quot; + data:link.name'></i></a>
+                </b:loop>
+              </div>
+            </b:includable>
+          </b:widget>
+
+        </b:section>
+
+        <div class='kerge-mode-switch'>
+          <a class='kerge-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
+        </div>
+
+        <div class='copyrights'>&#169; <span class='js-year'>2026</span> <data:blog.title/>. All rights reserved.</div>
+      </div>
+    </header>
+
+    <!-- Mobile Header -->
+    <div class='mobile-header mobile-visible'>
+      <div class='mobile-logo-container'>
+        <div class='mobile-header-image'>
+          <a expr:href='data:blog.homepageUrl'><img alt='' style='display:none'/></a>
+        </div>
+        <div class='mobile-site-title'><a expr:href='data:blog.homepageUrl'><data:blog.title/></a></div>
+      </div>
+      <a class='menu-toggle mobile-visible'><i class='fa fa-bars'></i></a>
+      <a class='kerge-mode-toggle' title='Switch dark / light mode'><i class='fas fa-sun'></i><i class='fas fa-moon'></i></a>
+    </div>
+
+    <!-- ================= Main Content ================= -->
+    <div class='site-main' id='main'>
+
+      <b:if cond='data:view.isHomepage or data:view.isLayoutMode'>
+        <!-- Arrows Nav -->
+        <div class='lmpixels-arrows-nav kerge-static'>
+          <div class='lmpixels-arrow-left'><i class='lnr lnr-chevron-left'></i></div>
+          <div class='lmpixels-arrow-right'><i class='lnr lnr-chevron-right'></i></div>
+        </div>
+
+        <div class='pt-wrapper'>
+          <div class='subpages'>
+
+            <!-- ===== About Me ===== -->
+            <section class='pt-page' data-id='about-me'>
+              <div class='section-inner start-page-full-width'>
+                <div class='start-page-full-width'>
+                  <div class='row'>
+                    <div class='col-sm-12 col-md-6 col-lg-6'>
+                      <div class='inner-content'>
+                        <b:section class='about-photo' id='about-photo' maxwidgets='1' name='About Me: Photo' showaddelement='no'>
+                          <b:widget id='Image2' locked='false' title='About Me Photo' type='Image' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='displayUrl'>https://resources.blogblog.com/img/blank.gif</b:widget-setting>
+                              <b:widget-setting name='displayHeight'>800</b:widget-setting>
+                              <b:widget-setting name='sectionWidth'>800</b:widget-setting>
+                              <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+                              <b:widget-setting name='displayWidth'>800</b:widget-setting>
+                              <b:widget-setting name='link'/>
+                              <b:widget-setting name='caption'/>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:if cond='data:sourceUrl and data:sourceUrl != &quot;https://resources.blogblog.com/img/blank.gif&quot;'>
+                                <div class='fill-block' expr:style='&quot;background-image: url(&quot; + data:sourceUrl + &quot;)&quot;'></div>
+                              <b:else/>
+                                <div class='fill-block'></div>
+                              </b:if>
+                            </b:includable>
+                          </b:widget>
+                        </b:section>
+                      </div>
+                    </div>
+                    <div class='col-sm-12 col-md-6 col-lg-6'>
+                      <div class='inner-content'>
+                        <b:section class='about-intro' id='about-intro' maxwidgets='1' name='About Me: Intro' showaddelement='no'>
+                          <b:widget id='HTML1' locked='false' title='' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<div class="hp-text-block">
+  <!-- Rotating subtitles: add/remove <div class="item"> blocks -->
+  <div class="owl-carousel text-rotation">
+    <div class="item"><div class="sp-subtitle">Web Designer</div></div>
+    <div class="item"><div class="sp-subtitle">Frontend Developer</div></div>
+  </div>
+  <h2 class="hp-main-title">Your Name</h2>
+  <p>Write a short introduction about yourself here: who you are, what you do and what you are passionate about.</p>
+  <p>Add a second paragraph about your experience, the kind of projects you enjoy, or what you are looking for next.</p>
+  <div class="hp-buttons">
+    <a href="#" target="_blank" class="btn btn-primary">Download CV</a>
+  </div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+                        </b:section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class='section-inner custom-page-content'>
+                <div class='page-content'>
+                  <b:section class='about-blocks' id='about-blocks' name='About Me: Blocks' showaddelement='yes'>
+
+                    <b:widget id='HTML2' locked='false' title='What I Do' type='HTML' version='2' visible='true'>
+                      <b:widget-settings>
+                        <b:widget-setting name='content'><![CDATA[<div class="row">
+  <div class="col-xs-12 col-sm-6">
+    <div class="col-inner">
+      <div class="info-list-w-icon">
+        <div class="info-block-w-icon">
+          <div class="ci-icon"><i class="lnr lnr-laptop-phone"></i></div>
+          <div class="ci-text">
+            <h4>Web Design</h4>
+            <p>Describe this service in one or two sentences.</p>
+          </div>
+        </div>
+        <div class="info-block-w-icon">
+          <div class="ci-icon"><i class="lnr lnr-code"></i></div>
+          <div class="ci-text">
+            <h4>Development</h4>
+            <p>Describe this service in one or two sentences.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-6">
+    <div class="col-inner">
+      <div class="info-list-w-icon">
+        <div class="info-block-w-icon">
+          <div class="ci-icon"><i class="lnr lnr-pencil"></i></div>
+          <div class="ci-text">
+            <h4>Writing</h4>
+            <p>Describe this service in one or two sentences.</p>
+          </div>
+        </div>
+        <div class="info-block-w-icon">
+          <div class="ci-icon"><i class="lnr lnr-flag"></i></div>
+          <div class="ci-text">
+            <h4>Management</h4>
+            <p>Describe this service in one or two sentences.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                      </b:widget-settings>
+                      <b:includable id='main'>
+                        <b:include name='kergeBlock'/>
+                      </b:includable>
+                      <b:includable id='kergeBlock'>
+                        <b:if cond='data:title != &quot;&quot;'>
+                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
+                        </b:if>
+                        <data:content/>
+                      </b:includable>
+                    </b:widget>
+
+                    <b:widget id='HTML3' locked='false' title='Testimonials' type='HTML' version='2' visible='true'>
+                      <b:widget-settings>
+                        <b:widget-setting name='content'><![CDATA[<div class="col-inner ts-0 bs-50">
+  <div class="testimonials owl-carousel">
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>A short quote from a client or colleague about working with you.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <!-- Optional picture: <div class="testimonial-picture"><img src="IMAGE-URL" alt="Name"/></div> -->
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Client Name</p>
+          <p class="testimonial-firm">Company</p>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-item">
+      <div class="testimonial-content">
+        <div class="testimonial-text"><p>Another short quote from a client or colleague.</p></div>
+      </div>
+      <div class="testimonial-credits">
+        <div class="testimonial-author-info">
+          <p class="testimonial-author">Client Name</p>
+          <p class="testimonial-firm">Company</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                      </b:widget-settings>
+                      <b:includable id='main'>
+                        <b:include name='kergeBlock'/>
+                      </b:includable>
+                      <b:includable id='kergeBlock'>
+                        <b:if cond='data:title != &quot;&quot;'>
+                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
+                        </b:if>
+                        <data:content/>
+                      </b:includable>
+                    </b:widget>
+
+                    <b:widget id='HTML4' locked='false' title='' type='HTML' version='2' visible='true'>
+                      <b:widget-settings>
+                        <b:widget-setting name='content'><![CDATA[<!--
+  Clients block: set this gadget's title to "Clients" and replace this comment with:
+  <div class="col-inner">
+    <div class="clients owl-carousel">
+      <div class="client-block"><a href="https://client-site.com" target="_blank" title="Client"><img src="LOGO-URL" alt="Client"/></a></div>
+      <div class="client-block"><a href="https://client-site.com" target="_blank" title="Client"><img src="LOGO-URL" alt="Client"/></a></div>
+    </div>
+  </div>
+-->]]></b:widget-setting>
+                      </b:widget-settings>
+                      <b:includable id='main'>
+                        <b:include name='kergeBlock'/>
+                      </b:includable>
+                      <b:includable id='kergeBlock'>
+                        <b:if cond='data:title != &quot;&quot;'>
+                          <div class='col-inner'><div class='block-title'><h3><data:title/></h3></div></div>
+                        </b:if>
+                        <data:content/>
+                      </b:includable>
+                    </b:widget>
+
+                  </b:section>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Resume ===== -->
+            <section class='pt-page' data-id='resume'>
+              <div class='section-inner custom-page-content'>
+                <b:section class='page-title' id='resume-title' maxwidgets='1' name='Resume: Title' showaddelement='no'>
+                  <b:widget id='HTML10' locked='false' title='Resume' type='HTML' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='content'>7 Years of Experience</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <div class='section-title-block second-style'>
+                        <h2 class='section-title'><data:title/></h2>
+                        <h5 class='section-description'><data:content/></h5>
+                      </div>
+                    </b:includable>
+                  </b:widget>
+                </b:section>
+
+                <div class='section-content'>
+                  <div class='row'>
+                    <div class='col-xs-12 col-sm-8'>
+                      <div class='col-inner bs-30'>
+                        <b:section class='resume-left' id='resume-left' name='Resume: Timeline' showaddelement='yes'>
+
+                          <b:widget id='HTML5' locked='false' title='Education' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<div class="timeline timeline-second-style bs-30 clearfix">
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2012 - 2016</h5>
+      <span class="item-company">University Name</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Degree / Course</h4>
+      <p>What you studied and anything notable.</p>
+    </div>
+  </div>
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2010 - 2012</h5>
+      <span class="item-company">College Name</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Course</h4>
+      <p>What you studied and anything notable.</p>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kergeBlock'/>
+                            </b:includable>
+                            <b:includable id='kergeBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                          <b:widget id='HTML6' locked='false' title='Experience' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<div class="timeline timeline-second-style clearfix">
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2020 - Current</h5>
+      <span class="item-company">Company Name</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Job Title</h4>
+      <p>Key responsibilities and achievements.</p>
+    </div>
+  </div>
+  <div class="timeline-item clearfix">
+    <div class="left-part">
+      <h5 class="item-period">2016 - 2020</h5>
+      <span class="item-company">Company Name</span>
+    </div>
+    <div class="divider"></div>
+    <div class="right-part">
+      <h4 class="item-title">Job Title</h4>
+      <p>Key responsibilities and achievements.</p>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kergeBlock'/>
+                            </b:includable>
+                            <b:includable id='kergeBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                        </b:section>
+                      </div>
+                    </div>
+
+                    <div class='col-xs-12 col-sm-4'>
+                      <div class='col-inner'>
+                        <b:section class='resume-right' id='resume-right' name='Resume: Skills' showaddelement='yes'>
+
+                          <b:widget id='HTML7' locked='false' title='Design Skills' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<!-- Each skill: name, value and the same value as the bar width -->
+<div class="skills-info skills-second-style">
+  <div class="clearfix"><h4>Web Design</h4><div class="skill-value">95%</div></div>
+  <div class="skill-container"><div class="skill-percentage" style="width: 95%;"></div></div>
+
+  <div class="clearfix"><h4>UI / UX</h4><div class="skill-value">80%</div></div>
+  <div class="skill-container"><div class="skill-percentage" style="width: 80%;"></div></div>
+
+  <div class="clearfix"><h4>Graphic Design</h4><div class="skill-value">70%</div></div>
+  <div class="skill-container"><div class="skill-percentage" style="width: 70%;"></div></div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kergeBlock'/>
+                            </b:includable>
+                            <b:includable id='kergeBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title ts-10'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                          <b:widget id='HTML8' locked='false' title='Coding Skills' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<div class="skills-info skills-second-style">
+  <div class="clearfix"><h4>JavaScript</h4><div class="skill-value">85%</div></div>
+  <div class="skill-container"><div class="skill-percentage" style="width: 85%;"></div></div>
+
+  <div class="clearfix"><h4>HTML / CSS</h4><div class="skill-value">95%</div></div>
+  <div class="skill-container"><div class="skill-percentage" style="width: 95%;"></div></div>
+
+  <div class="clearfix"><h4>Python</h4><div class="skill-value">60%</div></div>
+  <div class="skill-container"><div class="skill-percentage" style="width: 60%;"></div></div>
+</div>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <b:include name='kergeBlock'/>
+                            </b:includable>
+                            <b:includable id='kergeBlock'>
+                              <b:if cond='data:title != &quot;&quot;'>
+                                <div class='block-title ts-10'><h3><data:title/></h3></div>
+                              </b:if>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+
+                        </b:section>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class='row'>
+                    <div class='col-xs-12 col-sm-12'>
+                      <div class='col-inner ts-30'>
+                        <b:section class='resume-bottom' id='resume-bottom' name='Resume: Bottom' showaddelement='yes'>
+                          <b:widget id='HTML9' locked='false' title='' type='HTML' version='2' visible='true'>
+                            <b:widget-settings>
+                              <b:widget-setting name='content'><![CDATA[<a href="#" target="_blank" class="btn btn-primary">Download CV</a>]]></b:widget-setting>
+                            </b:widget-settings>
+                            <b:includable id='main'>
+                              <data:content/>
+                            </b:includable>
+                          </b:widget>
+                        </b:section>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Portfolio (posts labelled "Portfolio") ===== -->
+            <section class='pt-page' data-id='portfolio'>
+              <div class='section-inner custom-page-content'>
+                <b:section class='page-title' id='portfolio-title' maxwidgets='1' name='Portfolio: Title' showaddelement='no'>
+                  <b:widget id='HTML11' locked='false' title='Portfolio' type='HTML' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='content'>My Works</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <div class='section-title-block second-style'>
+                        <h2 class='section-title'><data:title/></h2>
+                        <h5 class='section-description'><data:content/></h5>
+                      </div>
+                    </b:includable>
+                  </b:widget>
+                </b:section>
+
+                <div class='section-content kerge-static'>
+                  <div class='row'>
+                    <div class='col-xs-12 col-sm-12'>
+                      <div class='portfolio-content'>
+                        <ul class='portfolio-filters'></ul>
+                        <div class='portfolio-grid three-columns'>
+                          <p class='kerge-feed-status'>Loading projects&#8230;</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Blog (latest posts) ===== -->
+            <section class='pt-page' data-id='blog'>
+              <div class='section-inner custom-page-content'>
+                <b:section class='page-title' id='blog-title' maxwidgets='1' name='Blog: Title' showaddelement='no'>
+                  <b:widget id='HTML12' locked='false' title='Blog' type='HTML' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='content'>My Diary</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <div class='section-title-block second-style'>
+                        <h2 class='section-title'><data:title/></h2>
+                        <h5 class='section-description'><data:content/></h5>
+                      </div>
+                    </b:includable>
+                  </b:widget>
+                </b:section>
+
+                <div class='section-content kerge-static'>
+                  <div class='row'>
+                    <div class='col-xs-12 col-sm-12'>
+                      <div class='blog-masonry two-columns clearfix'>
+                        <p class='kerge-feed-status'>Loading posts&#8230;</p>
+                      </div>
+                      <div class='kerge-view-all'>
+                        <a class='btn btn-primary' expr:href='data:blog.homepageUrl + &quot;search&quot;'>View all posts</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ===== Contact ===== -->
+            <section class='pt-page' data-id='contact'>
+              <div class='section-inner custom-page-content'>
+                <b:section class='page-title' id='contact-title' maxwidgets='1' name='Contact: Title' showaddelement='no'>
+                  <b:widget id='HTML13' locked='false' title='Contact' type='HTML' version='2' visible='true'>
+                    <b:widget-settings>
+                      <b:widget-setting name='content'>Get in Touch</b:widget-setting>
+                    </b:widget-settings>
+                    <b:includable id='main'>
+                      <div class='section-title-block second-style'>
+                        <h2 class='section-title'><data:title/></h2>
+                        <h5 class='section-description'><data:content/></h5>
+                      </div>
+                    </b:includable>
+                  </b:widget>
+                </b:section>
+
+                <div class='section-content'>
+                  <b:section class='contact-info' id='contact-info' maxwidgets='2' name='Contact: Info' showaddelement='yes'>
+                    <b:widget id='HTML14' locked='false' title='' type='HTML' version='2' visible='true'>
+                      <b:widget-settings>
+                        <b:widget-setting name='content'><![CDATA[<!-- Map: put your address in data-address (leave it empty to hide the map) -->
+<div class="row">
+  <div class="col-xs-12 col-sm-12">
+    <div class="lmpixels-map" data-address="San Francisco, California, USA">
+      <iframe frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col-xs-12 col-sm-3">
+    <div class="col-inner bs-30">
+      <div class="lm-info-block gray-default">
+        <i class="lnr lnr-phone-handset"></i>
+        <h4>+00 000 000 000</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-3">
+    <div class="col-inner bs-30">
+      <div class="lm-info-block gray-default">
+        <i class="lnr lnr-map-marker"></i>
+        <h4>Your City</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-3">
+    <div class="col-inner bs-30">
+      <div class="lm-info-block gray-default">
+        <i class="lnr lnr-envelope"></i>
+        <h4>you@example.com</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-xs-12 col-sm-3">
+    <div class="col-inner bs-30">
+      <div class="lm-info-block gray-default">
+        <i class="lnr lnr-checkmark-circle"></i>
+        <h4>Available for work</h4>
+      </div>
+    </div>
+  </div>
+</div>]]></b:widget-setting>
+                      </b:widget-settings>
+                      <b:includable id='main'>
+                        <data:content/>
+                      </b:includable>
+                    </b:widget>
+                  </b:section>
+                </div>
+
+                <div class='row'>
+                  <div class='col-xs-12 col-sm-8 offset-sm-2'>
+                    <div class='col-inner ts-20'>
+                      <b:section class='contact-form-section' id='contact-form-section' maxwidgets='1' name='Contact: Form' showaddelement='yes'>
+                        <b:widget id='ContactForm1' locked='false' title='How Can I Help You?' type='ContactForm' version='2' visible='true'>
+                          <b:includable id='main' var='this'>
+                            <b:if cond='data:title != &quot;&quot;'>
+                              <div class='block-title'><h3><data:title/></h3></div>
+                            </b:if>
+                            <!-- Field ids/classes below are required by Blogger's contact form script -->
+                            <form class='contact-form' name='contact-form'>
+                              <div class='controls two-columns'>
+                                <div class='fields clearfix'>
+                                  <div class='left-column'>
+                                    <div class='form-group form-group-with-icon'>
+                                      <input class='form-control contact-form-name' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' placeholder='Full Name' size='30' type='text' value=''/>
+                                      <div class='form-control-border'></div>
+                                    </div>
+                                    <div class='form-group form-group-with-icon'>
+                                      <input class='form-control contact-form-email' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' placeholder='Email Address *' size='30' type='text' value=''/>
+                                      <div class='form-control-border'></div>
+                                    </div>
+                                  </div>
+                                  <div class='right-column'>
+                                    <div class='form-group form-group-with-icon'>
+                                      <textarea class='form-control contact-form-email-message' cols='25' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' placeholder='Message *' rows='7'></textarea>
+                                      <div class='form-control-border'></div>
+                                    </div>
+                                  </div>
+                                </div>
+                                <input class='button btn-send contact-form-button contact-form-button-submit' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' type='button' value='Send message'/>
+                                <div class='messages'>
+                                  <p class='contact-form-error-message' expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;'></p>
+                                  <p class='contact-form-success-message' expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;'></p>
+                                </div>
+                              </div>
+                            </form>
+                          </b:includable>
+                        </b:widget>
+                      </b:section>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </b:if>
+
+      <!-- ================= Posts, pages, search, labels, archive ================= -->
+      <b:if cond='!data:view.isHomepage or data:view.isLayoutMode'>
+        <div class='single-page-content' id='main-content'>
+          <div class='content-area' id='primary'>
+            <div class='page-content site-content' id='content' role='main'>
+              <b:section class='blog-main' id='blog-main' maxwidgets='1' name='Blog Posts' showaddelement='no'>
+                <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+                  <b:includable id='main' var='this'>
+                    <b:if cond='data:view.isSingleItem'>
+                      <!-- ===== Single post / static page ===== -->
+                      <b:loop values='data:posts' var='post'>
+                        <b:include data='post' name='kergePost'/>
+
+                        <b:if cond='data:view.isPost'>
+                          <nav class='navigation post-navigation clearfix'>
+                            <div class='nav-links'>
+                              <b:if cond='data:olderPageUrl'>
+                                <a expr:href='data:olderPageUrl' rel='prev'><span class='meta-nav'>Older Post</span></a>
+                              </b:if>
+                              <b:if cond='data:newerPageUrl'>
+                                <a expr:href='data:newerPageUrl' rel='next'><span class='meta-nav'>Newer Post</span></a>
+                              </b:if>
+                            </div>
+                          </nav>
+                        </b:if>
+
+                        <b:if cond='data:post.allowComments'>
+                          <div class='comments-area'>
+                            <b:include data='post' name='kergeComments'/>
+                          </div>
+                        </b:if>
+                      </b:loop>
+
+                    <b:elseif cond='data:view.isError'/>
+                      <!-- ===== 404 ===== -->
+                      <div class='kerge-listing'>
+                        <div class='section-title-block second-style'>
+                          <h2 class='section-title'>404</h2>
+                          <h5 class='section-description'>Page not found</h5>
+                        </div>
+                        <div class='page-content'>
+                          <p class='kerge-empty'>The page you are looking for does not exist. <a expr:href='data:blog.homepageUrl'>Go to the homepage</a>.</p>
+                        </div>
+                      </div>
+
+                    <b:else/>
+                      <!-- ===== Listing: search, label, archive ===== -->
+                      <div class='kerge-listing'>
+                        <div class='section-title-block second-style'>
+                          <b:if cond='data:view.isLabelSearch'>
+                            <h2 class='section-title'><data:view.search.label/></h2>
+                            <h5 class='section-description'>Posts labelled</h5>
+                          <b:elseif cond='data:view.search.query'/>
+                            <h2 class='section-title'><data:view.search.query/></h2>
+                            <h5 class='section-description'>Search results</h5>
+                          <b:elseif cond='data:view.isArchive'/>
+                            <h2 class='section-title'><data:view.title/></h2>
+                            <h5 class='section-description'>Archive</h5>
+                          <b:else/>
+                            <h2 class='section-title'>Blog</h2>
+                            <h5 class='section-description'>All posts</h5>
+                          </b:if>
+                        </div>
+
+                        <div class='page-content'>
+                          <div class='blog-masonry two-columns clearfix'>
+                            <b:loop index='i' values='data:posts' var='post'>
+                              <b:include data='post' name='kergeCard'/>
+                            </b:loop>
+                          </div>
+
+                          <div class='blog-pager'>
+                            <span>
+                              <b:if cond='data:newerPageUrl'>
+                                <a class='btn btn-secondary' expr:href='data:newerPageUrl'>&#8592; Newer</a>
+                              </b:if>
+                            </span>
+                            <span>
+                              <b:if cond='data:olderPageUrl'>
+                                <a class='btn btn-secondary' expr:href='data:olderPageUrl'>Older &#8594;</a>
+                              </b:if>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </b:if>
+                  </b:includable>
+
+                  <!-- Single post markup (from blog-post-1.html) -->
+                  <b:includable id='kergePost' var='post'>
+                    <article expr:class='data:post.featuredImage ? &quot;post&quot; : &quot;post no-thumbnail&quot;' expr:id='&quot;post-&quot; + data:post.id'>
+                      <b:class cond='data:post.labels any (l =&gt; l.name == &quot;Portfolio&quot;)' name='portfolio-post'/>
+
+                      <b:if cond='data:post.featuredImage'>
+                        <div class='post-thumbnail'>
+                          <img expr:alt='data:post.title' expr:data-original='data:post.featuredImage' expr:src='resizeImage(data:post.featuredImage, 1600)'/>
+                        </div>
+                      </b:if>
+
+                      <div class='post-content'>
+                        <header class='entry-header'>
+                          <b:if cond='data:post.labels'>
+                            <div class='entry-meta entry-meta-top'>
+                              <b:loop index='i' values='data:post.labels' var='label'>
+                                <b:if cond='data:i == 0'>
+                                  <span><a expr:href='data:label.url' rel='category tag'><data:label.name/></a></span>
+                                </b:if>
+                              </b:loop>
+                            </div>
+                          </b:if>
+                          <h1 class='entry-title'><data:post.title/></h1>
+                        </header>
+
+                        <div class='entry-content post-body' expr:id='&quot;post-body-&quot; + data:post.id'>
+                          <div class='row'>
+                            <div class='col-xs-12 col-sm-12'>
+                              <div class='col-inner'>
+                                <data:post.body/>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class='entry-meta entry-meta-bottom'>
+                          <div class='date-author'>
+                            <b:if cond='!data:view.isPage'>
+                              <span class='entry-date'>
+                                <a expr:href='data:post.url' rel='bookmark'><i class='far fa-clock'></i> <span class='entry-date'><data:post.date/></span></a>
+                              </span>
+                            </b:if>
+                            <span class='author vcard'>
+                              <a class='url fn n' expr:href='data:post.author.profileUrl' rel='author'><i class='fas fa-user'></i> <data:post.author.name/></a>
+                            </span>
+                          </div>
+
+                          <!-- Share Buttons (links filled in by theme.js) -->
+                          <div class='entry-share btn-group share-buttons'>
+                            <a class='btn' data-share='facebook' href='#' title='Share on Facebook'><i class='fab fa-facebook'></i></a>
+                            <a class='btn' data-share='twitter' href='#' title='Share on X / Twitter'><i class='fab fa-twitter'></i></a>
+                            <a class='btn' data-share='linkedin' href='#' title='Share on LinkedIn'><i class='fab fa-linkedin'></i></a>
+                            <a class='btn' data-share='whatsapp' href='#' title='Share on WhatsApp'><i class='fab fa-whatsapp'></i></a>
+                            <a class='btn' data-share='email' href='#' title='Share by email'><i class='fas fa-envelope'></i></a>
+                          </div>
+                        </div>
+
+                        <b:if cond='data:post.labels'>
+                          <div class='post-tags'>
+                            <div class='tags'>
+                              <b:loop values='data:post.labels' var='label'>
+                                <a expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                              </b:loop>
+                            </div>
+                          </div>
+                        </b:if>
+                      </div>
+                    </article>
+                  </b:includable>
+
+                  <!-- Listing card markup (from the Blog subpage) -->
+                  <b:includable id='kergeCard' var='post'>
+                    <div expr:class='data:post.featuredImage ? &quot;item&quot; : &quot;item no-image&quot;'>
+                      <div class='blog-card'>
+                        <div class='media-block'>
+                          <b:if cond='data:post.labels'>
+                            <b:loop index='j' values='data:post.labels' var='label'>
+                              <b:if cond='data:j == 0'>
+                                <div class='category'>
+                                  <a expr:href='data:label.url' expr:title='&quot;View all posts in &quot; + data:label.name'><data:label.name/></a>
+                                </div>
+                              </b:if>
+                            </b:loop>
+                          </b:if>
+                          <a expr:href='data:post.url'>
+                            <b:if cond='data:post.featuredImage'>
+                              <img class='size-blog-masonry-image-two-c' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640)'/>
+                            </b:if>
+                            <div class='mask'></div>
+                          </a>
+                        </div>
+                        <div class='post-info'>
+                          <div class='post-date'><data:post.date/></div>
+                          <a expr:href='data:post.url'><h4 class='blog-item-title'><data:post.title/></h4></a>
+                        </div>
+                      </div>
+                    </div>
+                  </b:includable>
+
+                  <!-- Comments: Blogger native comments, Kerge styling -->
+                  <b:includable id='kergeComments' var='post'>
+                    <section class='comments' id='comments'>
+                      <a name='comments'></a>
+                      <b:if cond='data:post.numberOfComments &gt; 0'>
+                        <h3 class='comment-reply-title'><data:post.numberOfComments/> Comments</h3>
+                        <ol class='comment-thread'>
+                          <b:loop values='data:post.comments' var='comment'>
+                            <li class='comment' expr:id='data:comment.anchorName'>
+                              <div class='avatar-image-container'>
+                                <img alt='' expr:src='data:comment.authorAvatarSrc'/>
+                              </div>
+                              <div class='comment-block'>
+                                <div class='comment-header'>
+                                  <cite class='user'>
+                                    <b:if cond='data:comment.authorUrl'>
+                                      <a expr:href='data:comment.authorUrl' rel='nofollow'><data:comment.author/></a>
+                                    <b:else/>
+                                      <data:comment.author/>
+                                    </b:if>
+                                  </cite>
+                                  <span class='datetime'><a expr:href='data:comment.url'><data:comment.timestamp/></a></span>
+                                </div>
+                                <div class='comment-content'><data:comment.body/></div>
+                              </div>
+                            </li>
+                          </b:loop>
+                        </ol>
+                      </b:if>
+
+                      <b:if cond='data:post.allowNewComments'>
+                        <div class='comment-respond' id='respond'>
+                          <h3 class='comment-reply-title' id='reply-title'>Leave a Comment</h3>
+                          <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src' style='display:none'></a>
+                          <iframe allowtransparency='true' class='blogger-iframe-colorize blogger-comment-from-post' frameborder='0' height='410px' id='comment-editor' name='comment-editor' src='' width='100%'></iframe>
+                          <data:post.cmtfpIframe/>
+                          <script type='text/javascript'>
+//<![CDATA[
+window.addEventListener('load', function () {
+  if (typeof BLOG_CMT_createIframe === 'function') {
+    BLOG_CMT_createIframe('https://www.blogger.com/rpc_relay.html');
+  } else {
+    var src = document.getElementById('comment-editor-src'),
+        frame = document.getElementById('comment-editor');
+    if (src && frame) { frame.src = src.href; }
+  }
+});
+//]]>
+                          </script>
+                        </div>
+                      <b:else/>
+                        <p class='kerge-empty'><data:post.noNewCommentsText/></p>
+                      </b:if>
+                    </section>
+                  </b:includable>
+                </b:widget>
+              </b:section>
+            </div>
+          </div>
+        </div>
+      </b:if>
+
+    </div>
+  </div>
+
+  <!-- ================= Scripts ================= -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js' type='text/javascript'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js' type='text/javascript'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js' type='text/javascript'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/masonry/4.2.2/masonry.pkgd.min.js' type='text/javascript'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.2.1/owl.carousel.min.js' type='text/javascript'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/jquery.magnific-popup.min.js' type='text/javascript'></script>
+
+  <!-- Shuffle 3.1.1 (jQuery plugin) from the original theme -->
+  <script type='text/javascript'>
+//<![CDATA[
+/*@@SHUFFLE@@*/
+//]]>
+  </script>
+
+  <!-- Theme settings: edit these values -->
+  <script type='text/javascript'>
+//<![CDATA[
+var KergeConfig = {
+  portfolioLabel: 'Portfolio', // posts with this label appear in the Portfolio subpage
+  blogPosts: 6,                // number of latest posts shown in the Blog subpage
+  animation: ''                // subpage transition: '' = random, '1' .. '67', or a list like '1-9-58'
+};
+//]]>
+  </script>
+
+  <!-- Theme scripts: src/theme.js + src/portfolio-feed.js -->
+  <script type='text/javascript'>
+//<![CDATA[
+/*@@THEME_JS@@*/
+//]]>
+  </script>
+  <script type='text/javascript'>
+//<![CDATA[
+/*@@FEED_JS@@*/
+//]]>
+  </script>
+</body>
+</html>

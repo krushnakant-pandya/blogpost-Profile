@@ -146,3 +146,43 @@ html.kk-light body::-webkit-scrollbar-thumb,
 html.kk-light .pt-page::-webkit-scrollbar-thumb,
 html.kk-light .single-page-content::-webkit-scrollbar-thumb,
 html.kk-light .header::-webkit-scrollbar-thumb { background-color: #ccc; }
+
+/* Blog subpage: magazine layout */
+html.kk-light .kk-mag-heading,
+html.kk-light .kk-mag-tabnav,
+html.kk-light .kk-mag-tabnav a { color: #333; }
+html.kk-light .kk-mag-tabnav li.active a,
+html.kk-light .kk-mag-tabnav a:hover,
+html.kk-light .kk-mag-heading a:hover { color: var(--kk-accent); }
+html.kk-light .kk-mag-heading::after,
+html.kk-light .kk-mag-tabnav::after { background-image: radial-gradient(rgba(0,0,0,.2) 1px, transparent 1.3px); }
+html.kk-light .kk-mag-box,
+html.kk-light .kk-mag-item,
+html.kk-light .kk-mag-post,
+html.kk-light .kk-mag-post .kk-mag-title,
+html.kk-light .kk-mag-side .widget,
+html.kk-light .kk-side-title,
+html.kk-light .kk-pop-item,
+html.kk-light .kk-side-list li { border-color: #e5e5e5; }
+html.kk-light .kk-mag-thumb { background-color: #eee; }
+html.kk-light .kk-mag-noimg { color: #bbb; }
+html.kk-light .kk-mag-title a,
+html.kk-light .kk-pop-title a,
+html.kk-light .kk-side-list a { color: #333; }
+html.kk-light .kk-mag-title a:hover,
+html.kk-light .kk-pop-title a:hover,
+html.kk-light .kk-side-list a:hover { color: var(--kk-accent); }
+html.kk-light .kk-mag-date { color: #888; }
+html.kk-light .kk-mag-snippet,
+html.kk-light .kk-pop-snippet { color: #666; }
+html.kk-light .kk-mag-cat { background-color: #222; }
+html.kk-light .kk-side-nav a { background-color: #222; }
+html.kk-light .kk-side-nav a:hover { background-color: #444; }
+html.kk-light .kk-side-nav li.active a { background-color: var(--kk-accent); }
+html.kk-light .kk-side-count { color: #777; background-color: #f0f0f0; }
+html.kk-light .kk-blog-bar { background-color: #fff; }
+html.kk-light .kk-crumbs ol { color: #888; }
+html.kk-light .kk-crumbs a { color: #666; }
+html.kk-light .kk-crumbs a:hover { color: var(--kk-accent); }
+html.kk-light .kk-crumbs li + li::before { color: #bbb; }
+html.kk-light .kk-crumbs [aria-current] span { color: #333; }

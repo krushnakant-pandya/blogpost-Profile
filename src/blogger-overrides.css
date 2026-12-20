@@ -237,3 +237,131 @@ html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #
 .mfp-title .certi-caption-date { font-size: 12px; color: #aaa; }
 .mfp-title .certi-caption-link { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--kk-accent); }
 .mfp-title .certi-caption-link:hover { text-decoration: underline; }
+
+/* =============================================================================
+   Blog subpage: label tabs + Recent Post | Popular / Recent / Category
+   (posts filled by portfolio-feed.js; the side tabs are moved in by theme.js)
+============================================================================= */
+.kk-mag { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "recent" "side"; gap: 35px 30px; }
+.kk-mag > * { min-width: 0; }
+.kk-mag-tabs { grid-area: tabs; }
+.kk-mag-recent { grid-area: recent; }
+.kk-mag-side { grid-area: side; align-self: start; }
+.kk-mag .kk-feed-status { padding: 20px 0; }
+.kk-mag .kk-view-all { margin-top: 25px; }
+@media (min-width: 720px) and (max-width: 990px), (min-width: 1100px) {
+  .kk-mag { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); grid-template-areas: "tabs side" "recent side"; grid-template-rows: auto 1fr; }
+  .kk-mag.kk-mag-no-side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "recent"; }
+  /* Side tabs stay in view below the pinned label menu (own scrollbar if taller than the screen) */
+  .kk-mag > .kk-mag-side { position: sticky; top: 70px; max-height: calc(100vh - 130px); overflow-y: auto; }
+}
+.kk-mag-side { scrollbar-width: thin; }
+
+/* Listing and post pages: the same side tabs beside the posts */
+.kk-side-holder { display: none; } /* until theme.js moves the section */
+.kk-inner-side .kk-mag-side { padding: 0 40px 50px; }
+@media (min-width: 1200px) {
+  .kk-inner-cols.kk-has-side { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+  .kk-inner-cols.kk-has-side > * { min-width: 0; }
+  .kk-inner-side .kk-mag-side { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 40px 40px 40px 0; }
+}
+@media (max-width: 991px) {
+  .kk-inner-side .kk-mag-side { padding: 0 15px 40px; }
+}
+
+/* Headings with a dotted rule: "RECENT POST ::::::" */
+.kk-mag-heading,
+.kk-mag-tabnav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 15px; padding: 0; list-style: none; font-family: Poppins, Helvetica, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: .3px; color: #f5f5f5; }
+.kk-mag-heading::after,
+.kk-mag-tabnav::after { content: ''; flex: 1 1 40px; height: 10px; background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.3px); background-size: 4px 4px; }
+.kk-mag-heading a { color: inherit; }
+.kk-mag-heading a:hover { color: var(--kk-accent); }
+.kk-mag-tabnav li { margin: 0; padding: 0; }
+.kk-mag-tabnav a { color: #f5f5f5; }
+.kk-mag-tabnav li.active a,
+.kk-mag-tabnav a:hover { color: var(--kk-accent); }
+
+/* Shared post bits */
+.kk-mag-thumb { display: block; flex: none; overflow: hidden; background-color: #333; }
+.kk-mag-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.kk-mag-thumb:hover img { transform: scale(1.06); }
+.kk-mag-noimg { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 24px; color: #666; }
+.kk-mag-info { min-width: 0; }
+.kk-mag-title { margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.kk-mag-title a { color: #e5e5e5; }
+.kk-mag-title a:hover { color: var(--kk-accent); }
+.kk-mag-date { display: block; font-size: 12px; color: #9e9e9e; }
+.kk-mag-date .fa-clock { margin-right: 4px; }
+
+/* Label tabs box */
+.kk-mag-box { border: 1px solid #333; padding: 0 12px; }
+.kk-mag-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #333; }
+.kk-mag-item:last-child { border-bottom: 0; }
+.kk-mag-item .kk-mag-thumb { width: 70px; height: 70px; }
+
+/* Recent Post */
+.kk-mag-post { display: flex; gap: 18px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid #333; }
+.kk-mag-post:last-child { margin-bottom: 0; }
+.kk-mag-post .kk-mag-thumb { align-self: flex-start; width: 40%; max-width: 220px; aspect-ratio: 4 / 3; }
+.kk-mag-post .kk-mag-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #333; }
+.kk-mag-cat { display: inline-block; margin-bottom: 8px; padding: 2px 7px; font-size: 11px; line-height: 1.5; color: #fff; background-color: #444; }
+.kk-mag-cat:hover { color: #fff; background-color: var(--kk-accent); }
+.kk-mag-snippet { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #aaa; }
+@media (max-width: 479px) {
+  .kk-mag-post { display: block; }
+  .kk-mag-post .kk-mag-thumb { width: 100%; max-width: none; margin-bottom: 12px; }
+}
+
+/* Side tabs: Popular / Recent / Category (gadgets in "Blog: Sidebar Tabs") */
+.kk-mag-side .widget { border: 1px solid #333; }
+.kk-mag-side .widget + .widget { margin-top: 20px; }
+.kk-side-title { margin: 0; padding: 10px 15px; font-size: 14px; text-transform: uppercase; border-bottom: 1px solid #333; }
+.kk-mag-side.kk-tabbed .widget { display: none; border-top: 0; margin-top: 0; }
+.kk-mag-side.kk-tabbed .widget.kk-side-active { display: block; }
+.kk-mag-side.kk-tabbed .kk-side-title { display: none; }
+.kk-side-nav { display: flex; margin: 0; padding: 0; list-style: none; }
+.kk-side-nav li { flex: 1 1 0; min-width: 0; }
+.kk-side-nav a { display: block; padding: 11px 6px; font-family: Poppins, Helvetica, sans-serif; font-size: 13px; font-weight: 500; text-align: center; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; background-color: #333; }
+.kk-side-nav a:hover { color: #fff; background-color: #444; }
+.kk-side-nav li.active a { color: #fff; background-color: var(--kk-accent); }
+.kk-side-body { padding: 5px 15px; }
+.kk-pop-item { display: flow-root; padding: 12px 0; border-bottom: 1px solid #333; }
+.kk-pop-item:last-child { border-bottom: 0; }
+.kk-pop-thumb { float: left; width: 80px; height: 80px; margin: 0 12px 6px 0; overflow: hidden; }
+.kk-pop-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kk-pop-title { margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.kk-pop-title a { color: #e5e5e5; }
+.kk-pop-title a:hover { color: var(--kk-accent); }
+.kk-pop-snippet { margin: 0; font-size: 13px; line-height: 1.6; color: #aaa; }
+.kk-side-list { margin: 0; padding: 0; list-style: none; }
+.kk-side-list li { border-bottom: 1px solid #333; }
+.kk-side-list li:last-child { border-bottom: 0; }
+.kk-side-list a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; font-size: 14px; color: #e5e5e5; }
+.kk-side-list a:hover { color: var(--kk-accent); }
+.kk-side-count { flex: none; min-width: 26px; padding: 0 6px; font-size: 12px; line-height: 20px; text-align: center; color: #aaa; background-color: #333; }
+
+/* Label menu bar: pinned to the top of the Blog subpage and of listing/post pages while scrolling */
+.kk-blog-bar { position: sticky; top: 0; z-index: 20; margin: 0 0 20px; padding: 12px 0; background-color: #222; }
+.kk-blog-bar .kk-mag-tabnav { margin: 0; }
+.kk-inner-main .kk-blog-bar { margin: 0; padding: 14px 40px; }
+
+/* Breadcrumb: Home > Blog > Label > Post */
+.kk-crumbs { padding: 6px 40px 0; }
+.kk-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.6; color: #9e9e9e; }
+.kk-crumbs li { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.kk-crumbs li + li::before { content: "\f105"; font-family: "Font Awesome 5 Free"; font-weight: 900; font-size: 11px; margin: 0 10px; color: #666; }
+.kk-crumbs a { color: #bbb; }
+.kk-crumbs a:hover { color: var(--kk-accent); }
+.kk-crumbs .fa-home { margin-right: 3px; }
+.kk-crumbs [aria-current] span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #f5f5f5; }
+.single-page-content .kk-crumbs + .post { margin-top: 18px; }
+.kk-listing .section-title-block { padding-top: 25px; }
+
+/* Listing pages: side padding (the theme's .page-content rule was overriding it) */
+.kk-listing { padding: 0 40px; }
+.single-page-content .content-area .kk-listing .page-content { padding: 0 0 50px; }
+@media (max-width: 991px) {
+  .kk-inner-main .kk-blog-bar { padding: 12px 15px; }
+  .kk-crumbs { padding: 6px 15px 0; }
+  .kk-listing { padding: 0 15px; }
+}

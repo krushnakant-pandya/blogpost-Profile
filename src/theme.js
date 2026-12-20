@@ -389,6 +389,155 @@ var PageTransitions = (function ($) {
         }
     }
 
+    // Blog sidebar tabs (Popular / Recent / Category). The "Blog: Sidebar Tabs" section is
+    // rendered once at the end of the page: move it into the Blog subpage (homepage) or beside
+    // the posts (listing and post pages), then turn each of its gadgets into a tab.
+    function sideTabs_init() {
+        var $side = $('#blog-side'),
+            $mag = $('.kk-mag'),
+            $slot = $mag.length ? $mag : $('.kk-inner-side'),
+            $panes = $side.children('.widget'),
+            $nav = $('<ul class="kk-side-nav"></ul>');
+
+        if (!$side.length || !$slot.length || !$panes.length) {
+            $mag.addClass('kk-mag-no-side');
+            $('.kk-inner-side').remove();
+            $side.closest('.kk-side-holder').remove();
+            return;
+        }
+        $side.appendTo($slot);
+        $('.kk-side-holder').remove();
+        $('.kk-inner-cols').addClass('kk-has-side');
+
+        $panes.each(function (i) {
+            var title = $.trim($(this).find('.kk-side-title').first().text()) || ('Tab ' + (i + 1));
+            $nav.append($('<li><a href="#"></a></li>').toggleClass('active', i === 0).children('a').text(title).end());
+            $(this).toggleClass('kk-side-active', i === 0);
+        });
+        $side.addClass('kk-tabbed').prepend($nav);
+        $nav.on('click', 'a', function (e) {
+            e.preventDefault();
+            var i = $(this).parent().index();
+            $nav.children().removeClass('active').eq(i).addClass('active');
+            $panes.removeClass('kk-side-active').eq(i).addClass('kk-side-active');
+        });
+    }
+
+    // Latest posts from the blog's own feed, fetched once for the "Recent" tab and the label menu
+    var blogFeed = null;
+    function getBlogFeed() {
+        if (!blogFeed) {
+            blogFeed = $.ajax({
+                url: '/feeds/posts/default?alt=json&max-results=50',
+                dataType: 'json',
+                cache: true
+            });
+        }
+        return blogFeed;
+    }
+    function feedLabels(e) {
+        return $.map(e.category || [], function (c) { return c.term; });
+    }
+
+    // "Recent" side tab: latest posts (not portfolio posts)
+    function sideRecent_init() {
+        var $box = $('.kk-side-recent'),
+            count = parseInt(KKConfig.sideRecentPosts, 10) || 5,
+            skip = KKConfig.portfolioLabel || 'Portfolio',
+            months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        if (!$box.length) {
+            return;
+        }
+        getBlogFeed().done(function (data) {
+            var $list = $('<div></div>');
+            $.each((data.feed && data.feed.entry) || [], function (_, e) {
+                var url = '', thumb, d, $item, i;
+                if ($.inArray(skip, feedLabels(e)) !== -1 || $list.children().length >= count) {
+                    return;
+                }
+                for (i = 0; i < (e.link || []).length; i++) {
+                    if (e.link[i].rel === 'alternate') { url = e.link[i].href; }
+                }
+                thumb = (e.media$thumbnail && e.media$thumbnail.url ||
+                        (((e.content && e.content.$t) || (e.summary && e.summary.$t) || '').match(/<img[^>]+src=(["'])(.*?)\1/i) || [])[2] || '').replace(/\/s\d+(-c)?\//, '/s160-c/').replace(/=s\d+(-c)?$/, '=s160-c');
+                d = new Date(e.published && e.published.$t);
+                $item = $('<div class="kk-pop-item"></div>');
+                if (thumb) {
+                    $item.append($('<a class="kk-pop-thumb"></a>').attr('href', url).append($('<img alt="" loading="lazy"/>').attr('src', thumb)));
+                }
+                $item.append($('<h4 class="kk-pop-title"></h4>').append($('<a></a>').attr('href', url).text((e.title && e.title.$t) || '')));
+                if (!isNaN(d.getTime())) {
+                    $item.append($('<span class="kk-mag-date"></span>').text(' ' + months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear()).prepend('<i class="far fa-clock"></i>'));
+                }
+                $list.append($item);
+            });
+            $box.html($list.children().length ? $list.children() : '<p class="kk-feed-status">No posts yet.</p>');
+        }).fail(function () {
+            $box.html('<p class="kk-feed-status">Posts could not be loaded.</p>');
+        });
+    }
+
+    // Label menu on listing and post pages: the same labels as the Blog subpage tabs
+    // (KKConfig.blogTabs, or the 4 most-used labels), linking to each label's page.
+    // The current label (label page, or the post's label) is highlighted.
+    function blogMenu_init() {
+        var $menu = $('.kk-blog-menu'),
+            skip = KKConfig.portfolioLabel || 'Portfolio',
+            current = '';
+
+        if (!$menu.length) {
+            return;
+        }
+        var m = location.pathname.match(/\/search\/label\/([^\/?#]+)/);
+        if (m) {
+            current = decodeURIComponent(m[1].replace(/\+/g, ' '));
+        } else {
+            current = $('.kk-crumb-label').attr('data-label') || '';
+        }
+
+        function draw(labels) {
+            if (current && current !== skip && $.inArray(current, labels) === -1) {
+                labels = labels.concat([current]);
+            }
+            if (!labels.length) {
+                $menu.closest('.kk-blog-bar').remove();
+                return;
+            }
+            $menu.html('');
+            $.each(labels, function (_, l) {
+                $menu.append($('<li></li>').toggleClass('active', l === current)
+                    .append($('<a></a>').attr('href', '/search/label/' + encodeURIComponent(l)).text(l)));
+            });
+        }
+
+        if ($.isArray(KKConfig.blogTabs) && KKConfig.blogTabs.length) {
+            draw(KKConfig.blogTabs.slice());
+            return;
+        }
+        getBlogFeed().done(function (data) {
+            var count = {}, list = [];
+            $.each((data.feed && data.feed.entry) || [], function (_, e) {
+                var labels = feedLabels(e);
+                if ($.inArray(skip, labels) !== -1) {
+                    return;
+                }
+                $.each(labels, function (_, l) {
+                    if (!count[l]) {
+                        count[l] = 0;
+                        list.push(l);
+                    }
+                    count[l]++;
+                });
+            });
+            draw(list.sort(function (a, b) {
+                return count[b] - count[a] || a.localeCompare(b);
+            }).slice(0, 4));
+        }).fail(function () {
+            draw([]);
+        });
+    }
+
     window.KKLayout = {
         initPortfolio: portfolio_init,
         initBlog: blog_masonry_init
@@ -628,6 +777,10 @@ var PageTransitions = (function ($) {
 
         // Copyright year
         $('.js-year').text(new Date().getFullYear());
+
+        sideTabs_init();
+        sideRecent_init();
+        blogMenu_init();
 
         // Listing pages render masonry server-side
         if (!$('.subpages').length) {

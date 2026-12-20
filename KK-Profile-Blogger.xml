@@ -5638,6 +5638,134 @@ html.kk-light .mobile-header .kk-mode-toggle { background: transparent; color: #
 .mfp-title .certi-caption-link:hover { text-decoration: underline; }
 
 /* =============================================================================
+   Blog subpage: label tabs + Recent Post | Popular / Recent / Category
+   (posts filled by portfolio-feed.js; the side tabs are moved in by theme.js)
+============================================================================= */
+.kk-mag { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "recent" "side"; gap: 35px 30px; }
+.kk-mag > * { min-width: 0; }
+.kk-mag-tabs { grid-area: tabs; }
+.kk-mag-recent { grid-area: recent; }
+.kk-mag-side { grid-area: side; align-self: start; }
+.kk-mag .kk-feed-status { padding: 20px 0; }
+.kk-mag .kk-view-all { margin-top: 25px; }
+@media (min-width: 720px) and (max-width: 990px), (min-width: 1100px) {
+  .kk-mag { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); grid-template-areas: "tabs side" "recent side"; grid-template-rows: auto 1fr; }
+  .kk-mag.kk-mag-no-side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabs" "recent"; }
+  /* Side tabs stay in view below the pinned label menu (own scrollbar if taller than the screen) */
+  .kk-mag > .kk-mag-side { position: sticky; top: 70px; max-height: calc(100vh - 130px); overflow-y: auto; }
+}
+.kk-mag-side { scrollbar-width: thin; }
+
+/* Listing and post pages: the same side tabs beside the posts */
+.kk-side-holder { display: none; } /* until theme.js moves the section */
+.kk-inner-side .kk-mag-side { padding: 0 40px 50px; }
+@media (min-width: 1200px) {
+  .kk-inner-cols.kk-has-side { display: grid; grid-template-columns: minmax(0, 1fr) 340px; }
+  .kk-inner-cols.kk-has-side > * { min-width: 0; }
+  .kk-inner-side .kk-mag-side { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; padding: 40px 40px 40px 0; }
+}
+@media (max-width: 991px) {
+  .kk-inner-side .kk-mag-side { padding: 0 15px 40px; }
+}
+
+/* Headings with a dotted rule: "RECENT POST ::::::" */
+.kk-mag-heading,
+.kk-mag-tabnav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 15px; padding: 0; list-style: none; font-family: Poppins, Helvetica, sans-serif; font-size: 15px; font-weight: 600; line-height: 1.4; text-transform: uppercase; letter-spacing: .3px; color: #f5f5f5; }
+.kk-mag-heading::after,
+.kk-mag-tabnav::after { content: ''; flex: 1 1 40px; height: 10px; background-image: radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.3px); background-size: 4px 4px; }
+.kk-mag-heading a { color: inherit; }
+.kk-mag-heading a:hover { color: var(--kk-accent); }
+.kk-mag-tabnav li { margin: 0; padding: 0; }
+.kk-mag-tabnav a { color: #f5f5f5; }
+.kk-mag-tabnav li.active a,
+.kk-mag-tabnav a:hover { color: var(--kk-accent); }
+
+/* Shared post bits */
+.kk-mag-thumb { display: block; flex: none; overflow: hidden; background-color: #333; }
+.kk-mag-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.kk-mag-thumb:hover img { transform: scale(1.06); }
+.kk-mag-noimg { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; font-size: 24px; color: #666; }
+.kk-mag-info { min-width: 0; }
+.kk-mag-title { margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.kk-mag-title a { color: #e5e5e5; }
+.kk-mag-title a:hover { color: var(--kk-accent); }
+.kk-mag-date { display: block; font-size: 12px; color: #9e9e9e; }
+.kk-mag-date .fa-clock { margin-right: 4px; }
+
+/* Label tabs box */
+.kk-mag-box { border: 1px solid #333; padding: 0 12px; }
+.kk-mag-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #333; }
+.kk-mag-item:last-child { border-bottom: 0; }
+.kk-mag-item .kk-mag-thumb { width: 70px; height: 70px; }
+
+/* Recent Post */
+.kk-mag-post { display: flex; gap: 18px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid #333; }
+.kk-mag-post:last-child { margin-bottom: 0; }
+.kk-mag-post .kk-mag-thumb { align-self: flex-start; width: 40%; max-width: 220px; aspect-ratio: 4 / 3; }
+.kk-mag-post .kk-mag-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid #333; }
+.kk-mag-cat { display: inline-block; margin-bottom: 8px; padding: 2px 7px; font-size: 11px; line-height: 1.5; color: #fff; background-color: #444; }
+.kk-mag-cat:hover { color: #fff; background-color: var(--kk-accent); }
+.kk-mag-snippet { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #aaa; }
+@media (max-width: 479px) {
+  .kk-mag-post { display: block; }
+  .kk-mag-post .kk-mag-thumb { width: 100%; max-width: none; margin-bottom: 12px; }
+}
+
+/* Side tabs: Popular / Recent / Category (gadgets in "Blog: Sidebar Tabs") */
+.kk-mag-side .widget { border: 1px solid #333; }
+.kk-mag-side .widget + .widget { margin-top: 20px; }
+.kk-side-title { margin: 0; padding: 10px 15px; font-size: 14px; text-transform: uppercase; border-bottom: 1px solid #333; }
+.kk-mag-side.kk-tabbed .widget { display: none; border-top: 0; margin-top: 0; }
+.kk-mag-side.kk-tabbed .widget.kk-side-active { display: block; }
+.kk-mag-side.kk-tabbed .kk-side-title { display: none; }
+.kk-side-nav { display: flex; margin: 0; padding: 0; list-style: none; }
+.kk-side-nav li { flex: 1 1 0; min-width: 0; }
+.kk-side-nav a { display: block; padding: 11px 6px; font-family: Poppins, Helvetica, sans-serif; font-size: 13px; font-weight: 500; text-align: center; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; background-color: #333; }
+.kk-side-nav a:hover { color: #fff; background-color: #444; }
+.kk-side-nav li.active a { color: #fff; background-color: var(--kk-accent); }
+.kk-side-body { padding: 5px 15px; }
+.kk-pop-item { display: flow-root; padding: 12px 0; border-bottom: 1px solid #333; }
+.kk-pop-item:last-child { border-bottom: 0; }
+.kk-pop-thumb { float: left; width: 80px; height: 80px; margin: 0 12px 6px 0; overflow: hidden; }
+.kk-pop-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.kk-pop-title { margin: 0 0 6px; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.kk-pop-title a { color: #e5e5e5; }
+.kk-pop-title a:hover { color: var(--kk-accent); }
+.kk-pop-snippet { margin: 0; font-size: 13px; line-height: 1.6; color: #aaa; }
+.kk-side-list { margin: 0; padding: 0; list-style: none; }
+.kk-side-list li { border-bottom: 1px solid #333; }
+.kk-side-list li:last-child { border-bottom: 0; }
+.kk-side-list a { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; font-size: 14px; color: #e5e5e5; }
+.kk-side-list a:hover { color: var(--kk-accent); }
+.kk-side-count { flex: none; min-width: 26px; padding: 0 6px; font-size: 12px; line-height: 20px; text-align: center; color: #aaa; background-color: #333; }
+
+/* Label menu bar: pinned to the top of the Blog subpage and of listing/post pages while scrolling */
+.kk-blog-bar { position: sticky; top: 0; z-index: 20; margin: 0 0 20px; padding: 12px 0; background-color: #222; }
+.kk-blog-bar .kk-mag-tabnav { margin: 0; }
+.kk-inner-main .kk-blog-bar { margin: 0; padding: 14px 40px; }
+
+/* Breadcrumb: Home > Blog > Label > Post */
+.kk-crumbs { padding: 6px 40px 0; }
+.kk-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.6; color: #9e9e9e; }
+.kk-crumbs li { display: flex; align-items: center; min-width: 0; max-width: 100%; }
+.kk-crumbs li + li::before { content: "\f105"; font-family: "Font Awesome 5 Free"; font-weight: 900; font-size: 11px; margin: 0 10px; color: #666; }
+.kk-crumbs a { color: #bbb; }
+.kk-crumbs a:hover { color: var(--kk-accent); }
+.kk-crumbs .fa-home { margin-right: 3px; }
+.kk-crumbs [aria-current] span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #f5f5f5; }
+.single-page-content .kk-crumbs + .post { margin-top: 18px; }
+.kk-listing .section-title-block { padding-top: 25px; }
+
+/* Listing pages: side padding (the theme's .page-content rule was overriding it) */
+.kk-listing { padding: 0 40px; }
+.single-page-content .content-area .kk-listing .page-content { padding: 0 0 50px; }
+@media (max-width: 991px) {
+  .kk-inner-main .kk-blog-bar { padding: 12px 15px; }
+  .kk-crumbs { padding: 6px 15px 0; }
+  .kk-listing { padding: 0 15px; }
+}
+
+/* =============================================================================
    Krushnakant Profile - Light mode
    Krushnakant Profile is a dark theme. These rules apply when <html> has the class "kk-light"
    (set by the Theme Options gadget or the visitor's dark/light toggle).
@@ -5785,6 +5913,46 @@ html.kk-light body::-webkit-scrollbar-thumb,
 html.kk-light .pt-page::-webkit-scrollbar-thumb,
 html.kk-light .single-page-content::-webkit-scrollbar-thumb,
 html.kk-light .header::-webkit-scrollbar-thumb { background-color: #ccc; }
+
+/* Blog subpage: magazine layout */
+html.kk-light .kk-mag-heading,
+html.kk-light .kk-mag-tabnav,
+html.kk-light .kk-mag-tabnav a { color: #333; }
+html.kk-light .kk-mag-tabnav li.active a,
+html.kk-light .kk-mag-tabnav a:hover,
+html.kk-light .kk-mag-heading a:hover { color: var(--kk-accent); }
+html.kk-light .kk-mag-heading::after,
+html.kk-light .kk-mag-tabnav::after { background-image: radial-gradient(rgba(0,0,0,.2) 1px, transparent 1.3px); }
+html.kk-light .kk-mag-box,
+html.kk-light .kk-mag-item,
+html.kk-light .kk-mag-post,
+html.kk-light .kk-mag-post .kk-mag-title,
+html.kk-light .kk-mag-side .widget,
+html.kk-light .kk-side-title,
+html.kk-light .kk-pop-item,
+html.kk-light .kk-side-list li { border-color: #e5e5e5; }
+html.kk-light .kk-mag-thumb { background-color: #eee; }
+html.kk-light .kk-mag-noimg { color: #bbb; }
+html.kk-light .kk-mag-title a,
+html.kk-light .kk-pop-title a,
+html.kk-light .kk-side-list a { color: #333; }
+html.kk-light .kk-mag-title a:hover,
+html.kk-light .kk-pop-title a:hover,
+html.kk-light .kk-side-list a:hover { color: var(--kk-accent); }
+html.kk-light .kk-mag-date { color: #888; }
+html.kk-light .kk-mag-snippet,
+html.kk-light .kk-pop-snippet { color: #666; }
+html.kk-light .kk-mag-cat { background-color: #222; }
+html.kk-light .kk-side-nav a { background-color: #222; }
+html.kk-light .kk-side-nav a:hover { background-color: #444; }
+html.kk-light .kk-side-nav li.active a { background-color: var(--kk-accent); }
+html.kk-light .kk-side-count { color: #777; background-color: #f0f0f0; }
+html.kk-light .kk-blog-bar { background-color: #fff; }
+html.kk-light .kk-crumbs ol { color: #888; }
+html.kk-light .kk-crumbs a { color: #666; }
+html.kk-light .kk-crumbs a:hover { color: var(--kk-accent); }
+html.kk-light .kk-crumbs li + li::before { color: #bbb; }
+html.kk-light .kk-crumbs [aria-current] span { color: #333; }
 
 ]]></b:skin>
 
@@ -6577,16 +6745,25 @@ Built modules, resolved bugs, and extended existing applications.</p>
                   </b:widget>
                 </b:section>
 
-                <div class='section-content kk-static'>
-                  <div class='row'>
-                    <div class='col-xs-12 col-sm-12'>
-                      <div class='blog-masonry two-columns clearfix'>
-                        <p class='kk-feed-status'>Loading posts&#8230;</p>
-                      </div>
+                <!-- Label tabs + Recent Post, filled from the blog feed by portfolio-feed.js (labels: see KKConfig
+                     at the bottom). The "Blog: Sidebar Tabs" section is moved in here by theme.js. -->
+                <div class='section-content kk-static kk-mag-wrap'>
+                  <!-- Label menu: stays pinned at the top while scrolling -->
+                  <div class='kk-blog-bar'><ul class='kk-mag-tabnav'></ul></div>
+                  <div class='kk-mag'>
+
+                    <div class='kk-mag-tabs'>
+                      <div class='kk-mag-box kk-mag-tabbody'><p class='kk-feed-status'>Loading posts&#8230;</p></div>
+                    </div>
+
+                    <div class='kk-mag-recent'>
+                      <h3 class='kk-mag-heading'><span>Recent Post</span></h3>
+                      <div class='kk-mag-recent-list'><p class='kk-feed-status'>Loading posts&#8230;</p></div>
                       <div class='kk-view-all'>
                         <a class='btn btn-primary' expr:href='data:blog.homepageUrl + &quot;search&quot;'>View all posts</a>
                       </div>
                     </div>
+
                   </div>
                 </div>
               </div>
@@ -6718,9 +6895,16 @@ Built modules, resolved bugs, and extended existing applications.</p>
         <div class='single-page-content' id='main-content'>
           <div class='content-area' id='primary'>
             <div class='page-content site-content' id='content' role='main'>
+             <div class='kk-inner-cols'>
+              <div class='kk-inner-main'>
+              <b:if cond='data:view.isMultipleItems or data:view.isPost'>
+                <!-- Label menu (filled by theme.js), pinned at the top while scrolling -->
+                <div class='kk-blog-bar'><ul class='kk-mag-tabnav kk-blog-menu'></ul></div>
+              </b:if>
               <b:section class='blog-main' id='blog-main' maxwidgets='1' name='Blog Posts' showaddelement='no'>
                 <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
                   <b:includable id='main' var='this'>
+                    <b:include name='kkCrumbs'/>
                     <b:if cond='data:view.isSingleItem'>
                       <!-- ===== Single post / static page ===== -->
                       <b:loop values='data:posts' var='post'>
@@ -6799,6 +6983,58 @@ Built modules, resolved bugs, and extended existing applications.</p>
                         </div>
                       </div>
                     </b:if>
+                  </b:includable>
+
+                  <!-- Breadcrumb: Home > Blog > Label > Post (with schema.org BreadcrumbList data) -->
+                  <b:includable id='kkCrumbs'>
+                    <nav aria-label='Breadcrumb' class='kk-crumbs'>
+                      <ol itemscope='itemscope' itemtype='https://schema.org/BreadcrumbList'>
+                        <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                          <a expr:href='data:blog.homepageUrl' itemprop='item'><i class='fas fa-home'></i> <span itemprop='name'>Home</span></a>
+                          <meta content='1' itemprop='position'/>
+                        </li>
+                        <b:if cond='data:view.isPage or data:view.isError'>
+                          <li aria-current='page'><span><b:if cond='data:view.isError'>Page not found<b:else/><data:view.title/></b:if></span></li>
+                        <b:elseif cond='data:view.isPost'/>
+                          <b:loop values='data:posts' var='post'>
+                            <b:if cond='data:post.labels any (l =&gt; l.name == &quot;Portfolio&quot;)'>
+                              <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                                <a expr:href='data:blog.homepageUrl + &quot;#portfolio&quot;' itemprop='item'><span itemprop='name'>Project Portfolio</span></a>
+                                <meta content='2' itemprop='position'/>
+                              </li>
+                            <b:else/>
+                              <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                                <a expr:href='data:blog.homepageUrl + &quot;#blog&quot;' itemprop='item'><span itemprop='name'>Blog</span></a>
+                                <meta content='2' itemprop='position'/>
+                              </li>
+                              <b:loop index='i' values='data:post.labels' var='label'>
+                                <b:if cond='data:i == 0'>
+                                  <li class='kk-crumb-label' expr:data-label='data:label.name' itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                                    <a expr:href='data:label.url' itemprop='item'><span itemprop='name'><data:label.name/></span></a>
+                                    <meta content='3' itemprop='position'/>
+                                  </li>
+                                </b:if>
+                              </b:loop>
+                            </b:if>
+                            <li aria-current='page'><span><data:post.title/></span></li>
+                          </b:loop>
+                        <b:else/>
+                          <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                            <a expr:href='data:blog.homepageUrl + &quot;#blog&quot;' itemprop='item'><span itemprop='name'>Blog</span></a>
+                            <meta content='2' itemprop='position'/>
+                          </li>
+                          <b:if cond='data:view.isLabelSearch'>
+                            <li aria-current='page'><span><data:view.search.label/></span></li>
+                          <b:elseif cond='data:view.search.query'/>
+                            <li aria-current='page'><span>Search: <data:view.search.query/></span></li>
+                          <b:elseif cond='data:view.isArchive'/>
+                            <li aria-current='page'><span><data:view.title/></span></li>
+                          <b:else/>
+                            <li aria-current='page'><span>All posts</span></li>
+                          </b:if>
+                        </b:if>
+                      </ol>
+                    </nav>
                   </b:includable>
 
                   <!-- Single post markup (from blog-post-1.html) -->
@@ -6957,8 +7193,79 @@ window.addEventListener('load', function () {
                   </b:includable>
                 </b:widget>
               </b:section>
+              </div>
+              <b:if cond='data:view.isMultipleItems or data:view.isPost'>
+                <aside class='kk-inner-side'></aside>
+              </b:if>
+             </div>
             </div>
           </div>
+        </div>
+      </b:if>
+
+      <!-- ================= Blog sidebar tabs ================= -->
+      <b:if cond='data:view.isMultipleItems or data:view.isPost or data:view.isLayoutMode'>
+        <div class='kk-side-holder'>
+          <!-- Popular / Recent / Category: each gadget here becomes a tab (title = tab name).
+             Rendered once; theme.js moves it into the Blog subpage (homepage) or beside the
+             posts (listing and post pages). Not shown on static pages or the 404 page. -->
+          <b:section class='kk-mag-side' id='blog-side' name='Blog: Sidebar Tabs' showaddelement='yes'>
+
+            <b:widget id='PopularPosts1' locked='false' title='Popular' type='PopularPosts' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='numItemsToShow'>4</b:widget-setting>
+                <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+                <b:widget-setting name='showSnippets'>true</b:widget-setting>
+                <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <h3 class='kk-side-title'><data:title/></h3>
+                <div class='widget-content kk-side-body'>
+                  <b:loop values='data:posts' var='post'>
+                    <div class='kk-pop-item'>
+                      <b:if cond='data:post.featuredImage'>
+                        <a class='kk-pop-thumb' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 160, &quot;1:1&quot;)' loading='lazy'/></a>
+                      </b:if>
+                      <h4 class='kk-pop-title'><a expr:href='data:post.url'><data:post.title/></a></h4>
+                      <p class='kk-pop-snippet'><data:post.snippets.short/></p>
+                    </div>
+                  </b:loop>
+                </div>
+              </b:includable>
+            </b:widget>
+
+            <!-- Recent: your latest posts, filled from the blog feed by theme.js (how many: KKConfig.sideRecentPosts) -->
+            <b:widget id='HTML19' locked='false' title='Recent' type='HTML' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='content'/>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <h3 class='kk-side-title'><data:title/></h3>
+                <div class='widget-content kk-side-body kk-side-recent'><p class='kk-feed-status'>Loading posts&#8230;</p></div>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='Label1' locked='false' title='Category' type='Label' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+                <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'/>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <h3 class='kk-side-title'><data:title/></h3>
+                <div class='widget-content kk-side-body'>
+                  <ul class='kk-side-list'>
+                    <b:loop values='data:labels' var='label'>
+                      <li><a expr:href='data:label.url'><data:label.name/><span class='kk-side-count'><data:label.count/></span></a></li>
+                    </b:loop>
+                  </ul>
+                </div>
+              </b:includable>
+            </b:widget>
+
+          </b:section>
         </div>
       </b:if>
 
@@ -6992,7 +7299,10 @@ window.addEventListener('load', function () {
 //<![CDATA[
 var KKConfig = {
   portfolioLabel: 'Portfolio', // posts with this label appear in the Portfolio subpage
-  blogPosts: 6,                // number of latest posts shown in the Blog subpage
+  blogPosts: 6,                // number of latest posts in the Blog subpage's "Recent Post" list
+  blogTabs: [],                // labels shown as tabs on the Blog subpage, e.g. ['Agile', 'Azure']; [] = your 4 most-used labels
+  blogTabPosts: 4,             // posts listed under each tab
+  sideRecentPosts: 5,          // posts in the "Recent" tab beside the blog posts
   animation: ''                // subpage transition: '' = random, '1' .. '67', or a list like '1-9-58'
 };
 //]]>
@@ -7392,6 +7702,155 @@ var PageTransitions = (function ($) {
         }
     }
 
+    // Blog sidebar tabs (Popular / Recent / Category). The "Blog: Sidebar Tabs" section is
+    // rendered once at the end of the page: move it into the Blog subpage (homepage) or beside
+    // the posts (listing and post pages), then turn each of its gadgets into a tab.
+    function sideTabs_init() {
+        var $side = $('#blog-side'),
+            $mag = $('.kk-mag'),
+            $slot = $mag.length ? $mag : $('.kk-inner-side'),
+            $panes = $side.children('.widget'),
+            $nav = $('<ul class="kk-side-nav"></ul>');
+
+        if (!$side.length || !$slot.length || !$panes.length) {
+            $mag.addClass('kk-mag-no-side');
+            $('.kk-inner-side').remove();
+            $side.closest('.kk-side-holder').remove();
+            return;
+        }
+        $side.appendTo($slot);
+        $('.kk-side-holder').remove();
+        $('.kk-inner-cols').addClass('kk-has-side');
+
+        $panes.each(function (i) {
+            var title = $.trim($(this).find('.kk-side-title').first().text()) || ('Tab ' + (i + 1));
+            $nav.append($('<li><a href="#"></a></li>').toggleClass('active', i === 0).children('a').text(title).end());
+            $(this).toggleClass('kk-side-active', i === 0);
+        });
+        $side.addClass('kk-tabbed').prepend($nav);
+        $nav.on('click', 'a', function (e) {
+            e.preventDefault();
+            var i = $(this).parent().index();
+            $nav.children().removeClass('active').eq(i).addClass('active');
+            $panes.removeClass('kk-side-active').eq(i).addClass('kk-side-active');
+        });
+    }
+
+    // Latest posts from the blog's own feed, fetched once for the "Recent" tab and the label menu
+    var blogFeed = null;
+    function getBlogFeed() {
+        if (!blogFeed) {
+            blogFeed = $.ajax({
+                url: '/feeds/posts/default?alt=json&max-results=50',
+                dataType: 'json',
+                cache: true
+            });
+        }
+        return blogFeed;
+    }
+    function feedLabels(e) {
+        return $.map(e.category || [], function (c) { return c.term; });
+    }
+
+    // "Recent" side tab: latest posts (not portfolio posts)
+    function sideRecent_init() {
+        var $box = $('.kk-side-recent'),
+            count = parseInt(KKConfig.sideRecentPosts, 10) || 5,
+            skip = KKConfig.portfolioLabel || 'Portfolio',
+            months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+        if (!$box.length) {
+            return;
+        }
+        getBlogFeed().done(function (data) {
+            var $list = $('<div></div>');
+            $.each((data.feed && data.feed.entry) || [], function (_, e) {
+                var url = '', thumb, d, $item, i;
+                if ($.inArray(skip, feedLabels(e)) !== -1 || $list.children().length >= count) {
+                    return;
+                }
+                for (i = 0; i < (e.link || []).length; i++) {
+                    if (e.link[i].rel === 'alternate') { url = e.link[i].href; }
+                }
+                thumb = (e.media$thumbnail && e.media$thumbnail.url ||
+                        (((e.content && e.content.$t) || (e.summary && e.summary.$t) || '').match(/<img[^>]+src=(["'])(.*?)\1/i) || [])[2] || '').replace(/\/s\d+(-c)?\//, '/s160-c/').replace(/=s\d+(-c)?$/, '=s160-c');
+                d = new Date(e.published && e.published.$t);
+                $item = $('<div class="kk-pop-item"></div>');
+                if (thumb) {
+                    $item.append($('<a class="kk-pop-thumb"></a>').attr('href', url).append($('<img alt="" loading="lazy"/>').attr('src', thumb)));
+                }
+                $item.append($('<h4 class="kk-pop-title"></h4>').append($('<a></a>').attr('href', url).text((e.title && e.title.$t) || '')));
+                if (!isNaN(d.getTime())) {
+                    $item.append($('<span class="kk-mag-date"></span>').text(' ' + months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear()).prepend('<i class="far fa-clock"></i>'));
+                }
+                $list.append($item);
+            });
+            $box.html($list.children().length ? $list.children() : '<p class="kk-feed-status">No posts yet.</p>');
+        }).fail(function () {
+            $box.html('<p class="kk-feed-status">Posts could not be loaded.</p>');
+        });
+    }
+
+    // Label menu on listing and post pages: the same labels as the Blog subpage tabs
+    // (KKConfig.blogTabs, or the 4 most-used labels), linking to each label's page.
+    // The current label (label page, or the post's label) is highlighted.
+    function blogMenu_init() {
+        var $menu = $('.kk-blog-menu'),
+            skip = KKConfig.portfolioLabel || 'Portfolio',
+            current = '';
+
+        if (!$menu.length) {
+            return;
+        }
+        var m = location.pathname.match(/\/search\/label\/([^\/?#]+)/);
+        if (m) {
+            current = decodeURIComponent(m[1].replace(/\+/g, ' '));
+        } else {
+            current = $('.kk-crumb-label').attr('data-label') || '';
+        }
+
+        function draw(labels) {
+            if (current && current !== skip && $.inArray(current, labels) === -1) {
+                labels = labels.concat([current]);
+            }
+            if (!labels.length) {
+                $menu.closest('.kk-blog-bar').remove();
+                return;
+            }
+            $menu.html('');
+            $.each(labels, function (_, l) {
+                $menu.append($('<li></li>').toggleClass('active', l === current)
+                    .append($('<a></a>').attr('href', '/search/label/' + encodeURIComponent(l)).text(l)));
+            });
+        }
+
+        if ($.isArray(KKConfig.blogTabs) && KKConfig.blogTabs.length) {
+            draw(KKConfig.blogTabs.slice());
+            return;
+        }
+        getBlogFeed().done(function (data) {
+            var count = {}, list = [];
+            $.each((data.feed && data.feed.entry) || [], function (_, e) {
+                var labels = feedLabels(e);
+                if ($.inArray(skip, labels) !== -1) {
+                    return;
+                }
+                $.each(labels, function (_, l) {
+                    if (!count[l]) {
+                        count[l] = 0;
+                        list.push(l);
+                    }
+                    count[l]++;
+                });
+            });
+            draw(list.sort(function (a, b) {
+                return count[b] - count[a] || a.localeCompare(b);
+            }).slice(0, 4));
+        }).fail(function () {
+            draw([]);
+        });
+    }
+
     window.KKLayout = {
         initPortfolio: portfolio_init,
         initBlog: blog_masonry_init
@@ -7631,6 +8090,10 @@ var PageTransitions = (function ($) {
 
         // Copyright year
         $('.js-year').text(new Date().getFullYear());
+
+        sideTabs_init();
+        sideRecent_init();
+        blogMenu_init();
 
         // Listing pages render masonry server-side
         if (!$('.subpages').length) {
@@ -7903,7 +8366,9 @@ var PageTransitions = (function ($) {
 *
 *  Portfolio: posts labelled KKConfig.portfolioLabel (default "Portfolio").
 *             Every other label on those posts becomes a filter button.
-*  Blog:      latest posts that are NOT portfolio posts (KKConfig.blogPosts, default 6).
+*  Blog:      label tabs (KKConfig.blogTabs) and a "Recent Post" list of the latest
+*             non-portfolio posts (KKConfig.blogPosts). The Popular / Recent / Category
+*             tabs beside them are Blogger gadgets, set up by theme.js.
 *
 * Exposes window.KKPortfolio = { has(slug), render(slug) } for the detail panel in theme.js.
 */
@@ -7913,6 +8378,7 @@ var PageTransitions = (function ($) {
     var cfg = window.KKConfig || {},
         portfolioLabel = cfg.portfolioLabel || 'Portfolio',
         blogCount = parseInt(cfg.blogPosts, 10) || 6,
+        tabCount = parseInt(cfg.blogTabPosts, 10) || 4,
         items = {},
         order = [];
 
@@ -7995,6 +8461,7 @@ var PageTransitions = (function ($) {
             video: video,
             thumb: thumb,
             date: formatDate(e.published && e.published.$t),
+            iso: (e.published && e.published.$t) || '',
             author: (e.author && e.author[0] && e.author[0].name && e.author[0].name.$t) || ''
         };
     }
@@ -8063,41 +8530,147 @@ var PageTransitions = (function ($) {
         });
     }
 
-    /* ---------- Blog cards ---------- */
-    function renderBlog(entries) {
-        var $wrap = $('.blog-masonry'),
-            html = [];
+    /* ---------- Blog (magazine layout) ---------- */
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+                  'August', 'September', 'October', 'November', 'December'],
+        DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
-        if (!entries.length) {
-            $wrap.replaceWith('<p class="kk-feed-status">No posts yet.</p>');
+    function dateParts(iso) {
+        var d = new Date(iso);
+        return isNaN(d.getTime()) ? null : d;
+    }
+    function shortDate(iso) { // Nov 21, 2013
+        var d = dateParts(iso);
+        return d ? MONTHS[d.getMonth()].substr(0, 3) + ' ' + d.getDate() + ', ' + d.getFullYear() : '';
+    }
+    function longDate(iso) { // Friday, November 22, 2013
+        var d = dateParts(iso);
+        return d ? DAYS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() : '';
+    }
+    function labelUrl(l) {
+        return '/search/label/' + encodeURIComponent(l);
+    }
+    function snippet(text, n) {
+        return text.length > n ? esc(text.substr(0, n).replace(/\s+\S*$/, '')) + ' &#8230;' : esc(text);
+    }
+    function thumb(p, size) {
+        return '<a class="kk-mag-thumb" href="' + esc(p.url) + '" tabindex="-1" aria-hidden="true">' +
+            (p.thumb ?
+                '<img src="' + esc(resize(p.thumb, size)) + '" alt="" loading="lazy" />' :
+                '<span class="kk-mag-noimg"><i class="far fa-file-alt"></i></span>') +
+            '</a>';
+    }
+    function dateLine(text, cls) {
+        return text ? '<span class="' + cls + '"><i class="far fa-clock"></i> ' + esc(text) + '</span>' : '';
+    }
+
+    // Small list: thumbnail + title + date (label tabs)
+    function listHtml(posts) {
+        if (!posts.length) {
+            return '<p class="kk-feed-status">No posts yet.</p>';
+        }
+        return $.map(posts, function (p) {
+            return '<div class="kk-mag-item">' + thumb(p, 's160-c') +
+                '<div class="kk-mag-info">' +
+                    '<h4 class="kk-mag-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h4>' +
+                    dateLine(shortDate(p.iso), 'kk-mag-date') +
+                '</div></div>';
+        }).join('');
+    }
+
+    function renderTabs(labels) {
+        var $box = $('.kk-mag-tabs'),
+            $body = $box.find('.kk-mag-tabbody'),
+            cache = {},
+            current;
+
+        if (!labels.length) {
+            $box.remove();
+            $('.kk-mag-wrap .kk-blog-bar').remove();
             return;
         }
 
-        $.each(entries, function (i, p) {
-            var cat = p.labels[0] || '';
-            html.push(
-                '<div class="item post-' + (i + 1) + (p.thumb ? '' : ' no-image') + '">' +
-                    '<div class="blog-card">' +
-                        '<div class="media-block">' +
-                            (cat ? '<div class="category"><a href="/search/label/' + encodeURIComponent(cat) + '" title="View all posts in ' + esc(cat) + '">' + esc(cat) + '</a></div>' : '') +
-                            '<a href="' + esc(p.url) + '">' +
-                                (p.thumb ? '<img src="' + esc(resize(p.thumb, 'w640')) + '" class="size-blog-masonry-image-two-c" alt="' + esc(p.title) + '" title="" />' : '') +
-                                '<div class="mask"></div>' +
-                            '</a>' +
-                        '</div>' +
-                        '<div class="post-info">' +
-                            '<div class="post-date">' + esc(p.date) + '</div>' +
-                            '<a href="' + esc(p.url) + '"><h4 class="blog-item-title">' + esc(p.title) + '</h4></a>' +
-                        '</div>' +
-                    '</div>' +
-                '</div>'
-            );
-        });
-
-        $wrap.html(html.join(''));
-        if (window.KKLayout) {
-            KKLayout.initBlog();
+        function show(label) {
+            current = label;
+            if (cache[label]) {
+                $body.html(cache[label]);
+                return;
+            }
+            $body.html('<p class="kk-feed-status">Loading posts&#8230;</p>');
+            getFeed('/feeds/posts/default/-/' + encodeURIComponent(label), tabCount)
+                .done(function (data) {
+                    cache[label] = listHtml($.map((data.feed && data.feed.entry) || [], parseEntry));
+                    if (current === label) {
+                        $body.html(cache[label]);
+                    }
+                })
+                .fail(function () {
+                    if (current === label) {
+                        $body.html('<p class="kk-feed-status">Posts could not be loaded.</p>');
+                    }
+                });
         }
+
+        // The menu sits in the pinned bar above the grid: a click also scrolls back to the list
+        $('.kk-mag-wrap .kk-blog-bar .kk-mag-tabnav').html($.map(labels, function (l, i) {
+            return '<li' + (i ? '' : ' class="active"') + '><a href="' + esc(labelUrl(l)) + '" data-label="' + esc(l) + '">' + esc(l) + '</a></li>';
+        }).join('')).on('click', 'a', function (e) {
+            e.preventDefault();
+            $(this).parent().addClass('active').siblings().removeClass('active');
+            show($(this).attr('data-label'));
+            var $page = $box.closest('.pt-page'),
+                $bar = $('.kk-mag-wrap .kk-blog-bar'),
+                top = $box.offset().top - $page.offset().top + $page.scrollTop() - $bar.outerHeight() - 10;
+            if ($page.length && $page.scrollTop() > top) {
+                $page.stop().animate({ scrollTop: top }, 300);
+            }
+        });
+        show(labels[0]);
+    }
+
+    function renderRecent(posts) {
+        var $list = $('.kk-mag-recent-list');
+        if (!posts.length) {
+            $list.html('<p class="kk-feed-status">No posts yet.</p>');
+            return;
+        }
+        $list.html($.map(posts, function (p) {
+            var cat = p.labels[0] || '';
+            return '<article class="kk-mag-post">' + thumb(p, 'w480-h360-c') +
+                '<div class="kk-mag-info">' +
+                    (cat ? '<a class="kk-mag-cat" href="' + esc(labelUrl(cat)) + '">' + esc(cat) + '</a>' : '') +
+                    '<h4 class="kk-mag-title"><a href="' + esc(p.url) + '">' + esc(p.title) + '</a></h4>' +
+                    dateLine(longDate(p.iso), 'kk-mag-date') +
+                    '<p class="kk-mag-snippet">' + snippet(p.text, 150) + '</p>' +
+                '</div></article>';
+        }).join(''));
+    }
+
+    // Labels by number of (non-portfolio) posts, most used first
+    function topLabels(posts) {
+        var count = {}, list = [];
+        $.each(posts, function (_, p) {
+            $.each(p.labels, function (_, l) {
+                if (l !== portfolioLabel) {
+                    if (!count[l]) {
+                        count[l] = 0;
+                        list.push(l);
+                    }
+                    count[l]++;
+                }
+            });
+        });
+        return list.sort(function (a, b) {
+            return count[b] - count[a] || a.localeCompare(b);
+        });
+    }
+
+    function renderBlog(posts) {
+        var ranked = topLabels(posts),
+            tabs = $.isArray(cfg.blogTabs) && cfg.blogTabs.length ? cfg.blogTabs : ranked.slice(0, 4);
+
+        renderTabs(tabs);
+        renderRecent(posts.slice(0, blogCount));
     }
 
     /* ---------- Detail panel (used by theme.js) ---------- */
@@ -8177,15 +8750,15 @@ var PageTransitions = (function ($) {
             $('.portfolio-grid').html('<p class="kk-feed-status">Projects could not be loaded.</p>');
         });
 
-    getFeed('/feeds/posts/default', blogCount + 25)
+    getFeed('/feeds/posts/default', Math.max(blogCount + 25, 50))
         .done(function (data) {
-            var posts = $.grep($.map((data.feed && data.feed.entry) || [], parseEntry), function (p) {
+            renderBlog($.grep($.map((data.feed && data.feed.entry) || [], parseEntry), function (p) {
                 return $.inArray(portfolioLabel, p.labels) === -1;
-            });
-            renderBlog(posts.slice(0, blogCount));
+            }));
         })
         .fail(function () {
-            $('.blog-masonry').html('<p class="kk-feed-status">Posts could not be loaded.</p>');
+            $('.kk-mag-tabs, .kk-mag-wrap .kk-blog-bar').remove();
+            $('.kk-mag-recent-list').html('<p class="kk-feed-status">Posts could not be loaded.</p>');
         });
 
 })(jQuery);

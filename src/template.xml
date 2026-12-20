@@ -825,16 +825,25 @@ Built modules, resolved bugs, and extended existing applications.</p>
                   </b:widget>
                 </b:section>
 
-                <div class='section-content kk-static'>
-                  <div class='row'>
-                    <div class='col-xs-12 col-sm-12'>
-                      <div class='blog-masonry two-columns clearfix'>
-                        <p class='kk-feed-status'>Loading posts&#8230;</p>
-                      </div>
+                <!-- Label tabs + Recent Post, filled from the blog feed by portfolio-feed.js (labels: see KKConfig
+                     at the bottom). The "Blog: Sidebar Tabs" section is moved in here by theme.js. -->
+                <div class='section-content kk-static kk-mag-wrap'>
+                  <!-- Label menu: stays pinned at the top while scrolling -->
+                  <div class='kk-blog-bar'><ul class='kk-mag-tabnav'></ul></div>
+                  <div class='kk-mag'>
+
+                    <div class='kk-mag-tabs'>
+                      <div class='kk-mag-box kk-mag-tabbody'><p class='kk-feed-status'>Loading posts&#8230;</p></div>
+                    </div>
+
+                    <div class='kk-mag-recent'>
+                      <h3 class='kk-mag-heading'><span>Recent Post</span></h3>
+                      <div class='kk-mag-recent-list'><p class='kk-feed-status'>Loading posts&#8230;</p></div>
                       <div class='kk-view-all'>
                         <a class='btn btn-primary' expr:href='data:blog.homepageUrl + &quot;search&quot;'>View all posts</a>
                       </div>
                     </div>
+
                   </div>
                 </div>
               </div>
@@ -966,9 +975,16 @@ Built modules, resolved bugs, and extended existing applications.</p>
         <div class='single-page-content' id='main-content'>
           <div class='content-area' id='primary'>
             <div class='page-content site-content' id='content' role='main'>
+             <div class='kk-inner-cols'>
+              <div class='kk-inner-main'>
+              <b:if cond='data:view.isMultipleItems or data:view.isPost'>
+                <!-- Label menu (filled by theme.js), pinned at the top while scrolling -->
+                <div class='kk-blog-bar'><ul class='kk-mag-tabnav kk-blog-menu'></ul></div>
+              </b:if>
               <b:section class='blog-main' id='blog-main' maxwidgets='1' name='Blog Posts' showaddelement='no'>
                 <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
                   <b:includable id='main' var='this'>
+                    <b:include name='kkCrumbs'/>
                     <b:if cond='data:view.isSingleItem'>
                       <!-- ===== Single post / static page ===== -->
                       <b:loop values='data:posts' var='post'>
@@ -1047,6 +1063,58 @@ Built modules, resolved bugs, and extended existing applications.</p>
                         </div>
                       </div>
                     </b:if>
+                  </b:includable>
+
+                  <!-- Breadcrumb: Home > Blog > Label > Post (with schema.org BreadcrumbList data) -->
+                  <b:includable id='kkCrumbs'>
+                    <nav aria-label='Breadcrumb' class='kk-crumbs'>
+                      <ol itemscope='itemscope' itemtype='https://schema.org/BreadcrumbList'>
+                        <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                          <a expr:href='data:blog.homepageUrl' itemprop='item'><i class='fas fa-home'></i> <span itemprop='name'>Home</span></a>
+                          <meta content='1' itemprop='position'/>
+                        </li>
+                        <b:if cond='data:view.isPage or data:view.isError'>
+                          <li aria-current='page'><span><b:if cond='data:view.isError'>Page not found<b:else/><data:view.title/></b:if></span></li>
+                        <b:elseif cond='data:view.isPost'/>
+                          <b:loop values='data:posts' var='post'>
+                            <b:if cond='data:post.labels any (l =&gt; l.name == &quot;Portfolio&quot;)'>
+                              <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                                <a expr:href='data:blog.homepageUrl + &quot;#portfolio&quot;' itemprop='item'><span itemprop='name'>Project Portfolio</span></a>
+                                <meta content='2' itemprop='position'/>
+                              </li>
+                            <b:else/>
+                              <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                                <a expr:href='data:blog.homepageUrl + &quot;#blog&quot;' itemprop='item'><span itemprop='name'>Blog</span></a>
+                                <meta content='2' itemprop='position'/>
+                              </li>
+                              <b:loop index='i' values='data:post.labels' var='label'>
+                                <b:if cond='data:i == 0'>
+                                  <li class='kk-crumb-label' expr:data-label='data:label.name' itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                                    <a expr:href='data:label.url' itemprop='item'><span itemprop='name'><data:label.name/></span></a>
+                                    <meta content='3' itemprop='position'/>
+                                  </li>
+                                </b:if>
+                              </b:loop>
+                            </b:if>
+                            <li aria-current='page'><span><data:post.title/></span></li>
+                          </b:loop>
+                        <b:else/>
+                          <li itemprop='itemListElement' itemscope='itemscope' itemtype='https://schema.org/ListItem'>
+                            <a expr:href='data:blog.homepageUrl + &quot;#blog&quot;' itemprop='item'><span itemprop='name'>Blog</span></a>
+                            <meta content='2' itemprop='position'/>
+                          </li>
+                          <b:if cond='data:view.isLabelSearch'>
+                            <li aria-current='page'><span><data:view.search.label/></span></li>
+                          <b:elseif cond='data:view.search.query'/>
+                            <li aria-current='page'><span>Search: <data:view.search.query/></span></li>
+                          <b:elseif cond='data:view.isArchive'/>
+                            <li aria-current='page'><span><data:view.title/></span></li>
+                          <b:else/>
+                            <li aria-current='page'><span>All posts</span></li>
+                          </b:if>
+                        </b:if>
+                      </ol>
+                    </nav>
                   </b:includable>
 
                   <!-- Single post markup (from blog-post-1.html) -->
@@ -1205,8 +1273,79 @@ window.addEventListener('load', function () {
                   </b:includable>
                 </b:widget>
               </b:section>
+              </div>
+              <b:if cond='data:view.isMultipleItems or data:view.isPost'>
+                <aside class='kk-inner-side'></aside>
+              </b:if>
+             </div>
             </div>
           </div>
+        </div>
+      </b:if>
+
+      <!-- ================= Blog sidebar tabs ================= -->
+      <b:if cond='data:view.isMultipleItems or data:view.isPost or data:view.isLayoutMode'>
+        <div class='kk-side-holder'>
+          <!-- Popular / Recent / Category: each gadget here becomes a tab (title = tab name).
+             Rendered once; theme.js moves it into the Blog subpage (homepage) or beside the
+             posts (listing and post pages). Not shown on static pages or the 404 page. -->
+          <b:section class='kk-mag-side' id='blog-side' name='Blog: Sidebar Tabs' showaddelement='yes'>
+
+            <b:widget id='PopularPosts1' locked='false' title='Popular' type='PopularPosts' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='numItemsToShow'>4</b:widget-setting>
+                <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+                <b:widget-setting name='showSnippets'>true</b:widget-setting>
+                <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <h3 class='kk-side-title'><data:title/></h3>
+                <div class='widget-content kk-side-body'>
+                  <b:loop values='data:posts' var='post'>
+                    <div class='kk-pop-item'>
+                      <b:if cond='data:post.featuredImage'>
+                        <a class='kk-pop-thumb' expr:href='data:post.url'><img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 160, &quot;1:1&quot;)' loading='lazy'/></a>
+                      </b:if>
+                      <h4 class='kk-pop-title'><a expr:href='data:post.url'><data:post.title/></a></h4>
+                      <p class='kk-pop-snippet'><data:post.snippets.short/></p>
+                    </div>
+                  </b:loop>
+                </div>
+              </b:includable>
+            </b:widget>
+
+            <!-- Recent: your latest posts, filled from the blog feed by theme.js (how many: KKConfig.sideRecentPosts) -->
+            <b:widget id='HTML19' locked='false' title='Recent' type='HTML' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='content'/>
+              </b:widget-settings>
+              <b:includable id='main'>
+                <h3 class='kk-side-title'><data:title/></h3>
+                <div class='widget-content kk-side-body kk-side-recent'><p class='kk-feed-status'>Loading posts&#8230;</p></div>
+              </b:includable>
+            </b:widget>
+
+            <b:widget id='Label1' locked='false' title='Category' type='Label' version='2' visible='true'>
+              <b:widget-settings>
+                <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+                <b:widget-setting name='display'>LIST</b:widget-setting>
+                <b:widget-setting name='selectedLabelsList'/>
+                <b:widget-setting name='showType'>ALL</b:widget-setting>
+                <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+              </b:widget-settings>
+              <b:includable id='main' var='this'>
+                <h3 class='kk-side-title'><data:title/></h3>
+                <div class='widget-content kk-side-body'>
+                  <ul class='kk-side-list'>
+                    <b:loop values='data:labels' var='label'>
+                      <li><a expr:href='data:label.url'><data:label.name/><span class='kk-side-count'><data:label.count/></span></a></li>
+                    </b:loop>
+                  </ul>
+                </div>
+              </b:includable>
+            </b:widget>
+
+          </b:section>
         </div>
       </b:if>
 
@@ -1233,7 +1372,10 @@ window.addEventListener('load', function () {
 //<![CDATA[
 var KKConfig = {
   portfolioLabel: 'Portfolio', // posts with this label appear in the Portfolio subpage
-  blogPosts: 6,                // number of latest posts shown in the Blog subpage
+  blogPosts: 6,                // number of latest posts in the Blog subpage's "Recent Post" list
+  blogTabs: [],                // labels shown as tabs on the Blog subpage, e.g. ['Agile', 'Azure']; [] = your 4 most-used labels
+  blogTabPosts: 4,             // posts listed under each tab
+  sideRecentPosts: 5,          // posts in the "Recent" tab beside the blog posts
   animation: ''                // subpage transition: '' = random, '1' .. '67', or a list like '1-9-58'
 };
 //]]>

@@ -1,0 +1,1042 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:if cond='data:view.isHomepage'>
+    <title>Krushnakant Pandya | Solution Architect, .NET and AI</title>
+    <b:if cond='!data:blog.metaDescription'><meta content='Krushnakant Pandya, Solution Architect with 19+ years in software and Microsoft .NET. I turn ideas into complete, working systems.' name='description'/></b:if>
+  <b:elseif cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/profile.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Profile&quot; or data:blog.pageName == &quot;profile&quot;))'/>
+    <title>Profile | Krushnakant Pandya, Solution Architect</title>
+    <b:if cond='!data:blog.metaDescription'><meta content='Career, certifications and skills of Krushnakant Pandya, from software developer to Solution Architect.' name='description'/></b:if>
+  <b:elseif cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/architecture.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Architecture&quot; or data:blog.pageName == &quot;architecture&quot;))'/>
+    <title>Architecture | Krushnakant Pandya, Solution Architect</title>
+    <b:if cond='!data:blog.metaDescription'><meta content='How Krushnakant Pandya designs whole systems: services, data, AI, cloud, security and delivery.' name='description'/></b:if>
+  <b:elseif cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;))'/>
+    <title>Contact | Krushnakant Pandya, Solution Architect</title>
+    <b:if cond='!data:blog.metaDescription'><meta content='Get in touch with Krushnakant Pandya: architecture, from system design to AI solutions.' name='description'/></b:if>
+  <b:elseif cond='data:blog.searchLabel == &quot;News&quot;'/>
+    <title>News for .NET and AI architecture | Krushnakant Pandya</title>
+  <b:elseif cond='data:view.isSingleItem'/>
+    <title><data:blog.pageName.escaped/> | Krushnakant Pandya</title>
+  <b:elseif cond='data:view.isError'/>
+    <title>Page not found | Krushnakant Pandya</title>
+  <b:else/>
+    <title>Blog | Krushnakant Pandya</title>
+  </b:if>
+  <b:include data='blog' name='all-head-content'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+  <b:skin><![CDATA[
+/* Krushnakant Pandya: Blogger theme. Font: Open Sans (free, SIL Open Font License). */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#ffffff;color:#242424;font-family:'Open Sans',sans-serif;font-size:17px;line-height:1.55;overflow-x:clip}
+/* footer stays at the bottom of the window on short pages */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>header,body>main,body>footer{flex-shrink:0}
+main{flex:1 0 auto}
+a{color:#005a9e;text-underline-offset:4px}
+a:hover{color:#004578}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #FFB900;outline-offset:3px}
+img{max-width:100%}
+.widget,.section{margin:0;padding:0;min-width:0}
+.in{max-width:1200px;margin:0 auto}
+.gut{padding-left:max(5vw,20px);padding-right:max(5vw,20px)}
+h1,h2,h3{font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:20px;top:8px;background:#ffffff;padding:10px;z-index:9}
+.photo{position:relative;overflow:hidden;font-size:44px;font-weight:600;color:#004578!important;letter-spacing:.02em}
+.photo::after{content:"";position:absolute;inset:0;background:var(--photo) center top/cover no-repeat}
+.photo[style*="border-radius: 50%"]::after{background-size:88% auto;background-position:center bottom}
+/* menu */
+.bar{padding-top:12px;padding-bottom:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px}
+.bar a{display:inline-flex;align-items:center;min-height:44px;color:#242424;text-decoration:none}
+.bar .name{font-weight:600;letter-spacing:-.015em;font-size:21px;color:#004578}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 26px;font-size:16px}
+nav a.on{font-weight:600}
+.bar a:hover,footer nav a:hover{text-decoration:underline}
+/* Knowledge Base mega menu */
+header#top{position:relative;z-index:40;background:#ffffff}
+.kb{display:flex;align-items:center}
+.bar .kb-top{gap:6px}
+.kb-top::after{content:"";width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.kb.open .kb-top::after{transform:translateY(1px) rotate(-135deg)}
+.kb-panel{position:absolute;left:0;right:0;top:100%;background:#004578;color:#ffffff;padding:24px max(5vw,20px) 28px;box-shadow:0 18px 40px rgba(0,30,60,.3);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility .2s;max-height:calc(100vh - 80px);overflow-y:auto}
+.kb.open .kb-panel{opacity:1;visibility:visible;transform:none}
+@media (hover:hover){.kb:hover .kb-panel{opacity:1;visibility:visible;transform:none}}
+.kb-in{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:210px 200px minmax(0,1fr);gap:28px}
+.kb-links,.kb-subcol ul{list-style:none;margin:0;padding:0}
+.kb-links{padding-right:20px;border-right:1px solid rgba(255,255,255,.18)}
+.kb-subcol{padding-right:20px;border-right:1px solid rgba(255,255,255,.18);min-width:0}
+.kb-links .kb-sub{display:none}
+.bar .kb-in a[data-all],.bar .kb-in a[data-label],.bar .kb-in a[data-q]{display:flex;justify-content:space-between;gap:8px;min-height:40px;padding:0 12px;color:#ffffff;font-size:16px}
+.bar .kb-subcol a[data-q],.bar .kb-subcol a[data-label],.bar .kb-subcol a[data-all]{font-size:15px;color:#deecf9}
+.kb-links a.has-sub::after{content:"\203A";font-size:20px;line-height:1;opacity:.7}
+.bar .kb-in a.on-main{background:rgba(255,255,255,.12)}
+.bar .kb-in a:hover,.bar .kb-in a.cur{background:rgba(255,255,255,.12);text-decoration:none}
+.bar .kb-in a.cur{box-shadow:inset 3px 0 0 #FFB900;color:#ffffff}
+.kb-subcol h3{margin:8px 12px 10px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8cc0ec}
+.kb-right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.kb-posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.bar .kb-post{display:flex;flex-direction:column;align-items:stretch;gap:10px;color:#ffffff;font-size:15px;font-weight:600;line-height:1.4}
+.bar .kb-post:hover{text-decoration:none}
+.bar .kb-post:hover .t{text-decoration:underline}
+.kb-post .pic{transition:transform .2s}
+.kb-post:hover .pic{transform:translateY(-3px)}
+.kb-post .t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kb-sk .pic{background:rgba(255,255,255,.12)!important;animation:kbPulse 1.2s ease-in-out infinite}
+.kb-sk .t{height:14px;width:80%;background:rgba(255,255,255,.12);animation:kbPulse 1.2s ease-in-out infinite}
+@keyframes kbPulse{50%{opacity:.5}}
+.kb-msg{grid-column:1/-1;margin:0;color:#c7e0f4}
+.bar .kb-msg a{display:inline;min-height:0;color:#ffffff;text-decoration:underline}
+.bar .kb-all{align-self:flex-start;min-height:40px;color:#ffffff;font-weight:600;text-decoration:underline}
+@media (max-width:900px){.kb-in{grid-template-columns:1fr 1fr;gap:20px}.kb-subcol{border-right:0;padding-right:0}.kb-right{grid-column:1/-1;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}.kb-posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (prefers-reduced-motion:reduce){.kb-panel,.kb-top::after,.kb-post .pic{transition:none}.kb-sk .pic,.kb-sk .t{animation:none}}
+@media print{.kb-panel{display:none!important}}
+/* phones and small screens: menu button and slide-in menu panel */
+.nav-btn,.nav-dim{display:none}
+@media (max-width:960px){
+header#top{position:sticky;top:0;transition:box-shadow .2s}
+header#top.scrolled{box-shadow:0 4px 16px rgba(0,40,80,.12)}
+.bar{flex-wrap:nowrap;padding-top:8px;padding-bottom:8px}
+.nav-btn{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;position:relative;z-index:3;width:46px;height:46px;flex:0 0 46px;margin-right:-8px;padding:0;border:0;border-radius:0;background:transparent;color:#004578;cursor:pointer}
+.nav-btn span{display:block;width:24px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,opacity .2s}
+.nav-open .nav-btn{color:#ffffff}
+.nav-open .nav-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-open .nav-btn span:nth-child(2){opacity:0}
+.nav-open .nav-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.bar nav{position:fixed;top:0;right:0;bottom:0;z-index:2;width:min(86vw,380px);display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;padding:68px 0 24px;background:#004578;box-shadow:-12px 0 32px rgba(0,20,40,.35);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.3,1),visibility .3s}
+.nav-open .bar nav{transform:none;visibility:visible}
+.nav-dim{display:block;position:fixed;inset:0;z-index:1;background:rgba(0,20,40,.5);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.nav-open .nav-dim{opacity:1;visibility:visible}
+.nav-open,.nav-open body{overflow:hidden}
+.nav-open header#top{z-index:70}
+.bar nav>a,.bar .kb-top{display:flex;justify-content:space-between;min-height:54px;padding:0 24px;color:#ffffff;font-size:17px;border-bottom:1px solid rgba(255,255,255,.14)}
+.bar nav>a:hover,.bar .kb-top:hover{background:rgba(255,255,255,.08);text-decoration:none}
+.bar nav>a.on{box-shadow:inset 4px 0 0 #FFB900;background:rgba(255,255,255,.08)}
+.kb{display:block}
+.kb .kb-panel,.kb:hover .kb-panel{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;max-height:none;overflow:visible;padding:8px 0 16px;background:rgba(0,0,0,.18);border-bottom:1px solid rgba(255,255,255,.14);transition:none}
+.kb.open .kb-panel{display:block}
+.kb .kb-in{grid-template-columns:1fr;gap:12px}
+.kb .kb-links{padding:0;border:0}
+.kb .kb-links .kb-sub{display:block;list-style:none;margin:0;padding:0}
+.bar .kb-links .kb-sub a{padding-left:36px;font-size:15px;color:#c7e0f4}
+.bar .kb-in a[data-all],.bar .kb-in a[data-label],.bar .kb-in a[data-q]{min-height:44px;padding-left:24px;padding-right:24px}
+.bar .kb-links .kb-sub a[data-q]{padding-left:40px}
+.kb-links a.has-sub::after{content:none}
+.bar .kb-in a.on-main{background:transparent}
+.kb .kb-subcol{display:none}
+.kb .kb-right{padding:12px 24px 0;border-top:1px solid rgba(255,255,255,.14)}
+.kb .kb-posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bar .kb .kb-post{font-size:14px}
+}
+@media (max-width:960px) and (prefers-reduced-motion:reduce){.bar nav,.nav-dim,.nav-btn span{transition:none}}
+/* blog lists */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font-weight:600;text-decoration:none;border:2px solid #0078D4;color:#005a9e}
+.listhead{padding-top:56px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+.listhead h1{margin:0;font-size:clamp(34px,4vw,50px);text-wrap:balance;overflow-wrap:anywhere}
+.find{display:flex;flex:1 1 280px;min-width:0;max-width:min(420px,100%)}
+.find input{flex:1 1 0;min-width:0;height:48px;border:1px solid #5c5c5c;border-radius:0;padding:0 12px;font:inherit;font-size:16px;background:#ffffff;color:#242424}
+.find button{height:48px;border:0;border-radius:0;padding:0 20px;background:#0078D4;color:#ffffff;font:inherit;font-weight:600;cursor:pointer}
+.v-land #topics{padding-top:32px}
+/* blog topics under "From the blog": icon chips, the current one is a white card */
+.tp{display:flex;flex-wrap:wrap;gap:8px}
+.tp .tp-i{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 16px;border-radius:10px;background:#f5f5f5;color:#424242;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,box-shadow .2s}
+.tp-i svg{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tp .tp-i:hover{background:#e8eef5;color:#005a9e}
+.tp .tp-i[aria-current]{background:#ffffff;color:#0078D4;font-weight:600;box-shadow:0 2px 10px rgba(0,40,80,.12)}
+@media (max-width:600px){.tp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(5vw,20px));padding:6px max(5vw,20px) 10px}.tp::-webkit-scrollbar{display:none}}
+@media (prefers-reduced-motion:reduce){.tp .tp-i{transition:none}}
+/* Latest / Trending tabs in the right column (blog landing and News pages) */
+.v-land #side,.v-news #side{display:flex;flex-direction:column;gap:40px;padding-bottom:56px}
+@media (min-width:960px){
+.v-land .cols,.v-news .cols{display:grid;grid-template-columns:minmax(max(5vw,20px),1fr) minmax(0,880px) 320px minmax(max(5vw,20px),1fr)}
+.v-land #main,.v-news #main{grid-column:2;min-width:0}
+.v-land #main .gut,.v-news #main .gut{padding-left:0;padding-right:48px}
+.v-land #side,.v-news #side{grid-column:3;padding:48px 0 48px}
+.v-news #side{padding-top:0}
+.v-land #side .tw,.v-news #side .tw{position:sticky;top:24px}
+}
+.tw{display:flex;flex-direction:column;gap:12px}
+.tw-tabs{display:flex;gap:4px;padding:4px;background:#f5f5f5;border-radius:12px}
+.tw-tabs button{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#424242;font:inherit;font-size:16px;cursor:pointer;transition:background-color .2s,color .2s,box-shadow .2s}
+.tw-tabs svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tw-tabs button:hover{color:#005a9e}
+.tw-tabs button[aria-selected="true"]{background:#ffffff;color:#0078D4;font-weight:600;box-shadow:0 2px 10px rgba(0,40,80,.12)}
+.tw-list{list-style:none;margin:0;padding:0;counter-reset:tw}
+.tw-list li+li{border-top:1px solid #e6e6e6}
+.tw-i{display:flex;align-items:flex-start;gap:14px;padding:12px 0;color:#242424;text-decoration:none}
+.tw-i .pic{flex:0 0 96px;width:96px;border-radius:6px;position:relative}
+.tw-x{min-width:0}
+.tw-t{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.35}
+.tw-i:hover .tw-t{color:#005a9e;text-decoration:underline}
+.tw-m{display:block;margin-top:4px;font-size:13px;color:#5c5c5c}
+.tw-rank .pic::before{counter-increment:tw;content:counter(tw);position:absolute;left:0;top:0;z-index:1;width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:#FFB900;color:#242424;font-size:13px;font-weight:700}
+.tw-sk .pic{background:#ececec!important;animation:kbPulse 1.2s ease-in-out infinite}
+.tw-sk .tw-t{height:12px;width:150px;max-width:100%;background:#ececec;animation:kbPulse 1.2s ease-in-out infinite}
+.tw-msg{margin:12px 0;color:#5c5c5c}
+.tw-more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.tw-tabs button{transition:none}.tw-sk .pic,.tw-sk .tw-t{animation:none}}
+.cards{padding-top:48px;padding-bottom:80px}
+.v-land .cards{padding-bottom:48px}
+.v-land #next{padding-bottom:80px}
+.v-news .cards{padding-top:0}
+.v-news .cards h2.more{margin:0 0 28px;font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px}
+.card{min-width:0;display:flex;flex-direction:column;gap:10px}
+.pic{display:block;aspect-ratio:16/9;background-size:cover;background-position:center;overflow:hidden}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.meta{font-size:15px;color:#5c5c5c;margin-top:4px}
+.card h2{margin:6px 0 8px;font-size:21px;overflow-wrap:anywhere}
+.card h2 a{color:#242424;text-decoration:none}
+.card h2 a:hover{text-decoration:underline}
+.card p{margin:0;color:#424242;overflow-wrap:anywhere}
+.v-land .card:first-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px 48px;align-items:center;margin-bottom:8px}
+.v-land .card:first-child h2{margin:6px 0 0;font-size:clamp(30px,3.4vw,42px)}
+.v-land .card:first-child p{margin:12px 0 8px;font-size:19px}
+.read{display:none;align-items:center;min-height:44px;font-weight:600}
+.v-land .card:first-child .read{display:inline-flex}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px}
+.empty{font-size:19px;max-width:60ch}
+/* posts and pages */
+.band{background:#0078D4;color:#ffffff;padding-top:40px;padding-bottom:48px}
+.band a{display:inline-flex;align-items:center;min-height:44px;color:#ffffff;margin-right:16px}
+.band h1{margin:4px 0 14px;font-size:clamp(34px,5vw,58px);overflow-wrap:break-word}
+.body{padding-top:48px;padding-bottom:80px}
+.hero{display:none;aspect-ratio:16/9;background-size:cover;background-position:center;margin-bottom:32px}
+#side{display:none}
+.v-post .cols{display:grid;grid-template-columns:minmax(0,1fr)}
+.v-post #main,.v-post #main .widget{display:contents}
+.v-post #side{display:flex;flex-direction:column;gap:40px;padding-bottom:80px}
+.v-post .body{padding-bottom:56px;min-width:0}
+@media (min-width:960px){
+.v-post .cols{grid-template-columns:minmax(max(5vw,20px),1fr) minmax(0,900px) minmax(280px,300px) minmax(max(5vw,20px),1fr);column-gap:0}
+.v-post .band{grid-column:1/-1}
+.v-post .body{grid-column:2;padding-left:0;padding-right:56px;padding-bottom:80px}
+.v-post #side{grid-column:3;padding:48px 0 80px}
+}
+.box{border-top:2px solid #242424;padding-top:16px}
+.box h2{margin:0 0 12px;font-size:22px}
+.box ol{list-style:none;margin:0;padding:0}
+.box li{padding:6px 0}
+.box li a{color:#242424;font-weight:600}
+.raw{overflow-wrap:break-word}
+.post-body{font-size:18px;overflow-wrap:break-word}
+.post-body::after{content:"";display:block;clear:both}
+.post-body p,.post-body div,.post-body span,.post-body li,.post-body td,.post-body th,.post-body font,.post-body b,.post-body a,.post-body h1,.post-body h2,.post-body h3,.post-body h4{font-family:inherit!important}
+.post-body h1,.post-body h2{margin:44px 0 12px;font-size:30px}
+.post-body h3{margin:32px 0 10px;font-size:24px}
+.post-body h4{margin:28px 0 8px;font-size:20px}
+.post-body img,.post-body video{max-width:100%;height:auto}
+.post-body iframe{max-width:100%}
+.post-body pre{background:#f5f5f5;border-left:4px solid #0078D4;padding:18px 20px;overflow-x:auto;font:15px/1.6 Consolas,Menlo,monospace}
+.post-body code{font-family:Consolas,Menlo,monospace}
+.post-body blockquote{margin:24px 0;padding-left:20px;border-left:4px solid #0078D4}
+.post-body table:not(.tr-caption-container){display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid #cfd3e2;padding-top:24px;margin-top:40px;font-size:16px}
+.share b{margin-right:8px}
+.share a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #242424;color:#242424;text-decoration:none}
+/* Blogger comments */
+.talk{margin-top:48px}
+.comments h3,.comments h4{font-size:24px;margin:0 0 16px}
+.comments ol,.comments ul{list-style:none;margin:0;padding:0}
+.comments li{margin:0 0 20px}
+.comments .comment-replies li{margin:16px 0 0 24px}
+.comments .avatar-image-container{float:left;margin-right:12px}
+.comments .avatar-image-container img{width:36px;height:36px;border-radius:50%}
+.comments .comment-block{overflow:hidden}
+.comments cite{font-style:normal;font-weight:600}
+.comments .datetime{margin-left:8px;font-size:14px}
+.comments .comment-content{margin:6px 0}
+.comments .comment-actions a{margin-right:14px}
+.comments iframe{width:100%;max-width:100%}
+.comments .hidden,.comments .thread-toggle{display:none}
+/* footer */
+footer{background:#004578;color:#ffffff;padding-top:6px;padding-bottom:6px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px}
+footer nav a{display:inline-flex;align-items:center;min-height:40px;color:#ffffff;text-decoration:none}
+footer a:hover{color:#ffffff}
+.legal{margin:0;padding:8px 0;font-size:14px;color:#c7e0f4}
+/* contact page: fits one screen on a laptop; details and map left, form right */
+.ct-head{padding-top:28px}
+.ct-head h1{margin:0;font-size:clamp(34px,4vw,50px);color:#242424;text-wrap:balance}
+.ct-head p{margin:6px 0 0;font-size:19px;color:#424242}
+#contactpage{max-width:calc(1200px + 2 * max(5vw,20px));margin:0 auto;padding:0 max(5vw,20px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;align-items:start}
+.ci-wrap{padding:24px 0 32px;display:flex;flex-direction:column;gap:16px}
+.ci-map{height:150px;background:#deecf9}
+.ci-map iframe{display:block;width:100%;height:100%;border:0}
+.ci-grid{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ci{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#f5f5f5;border-left:5px solid var(--c,#0078D4);transition:transform .2s,box-shadow .2s}
+.ci:hover{transform:translateX(3px);box-shadow:0 6px 16px rgba(0,40,80,.1)}
+.ci svg{flex:0 0 26px;width:26px;height:26px;fill:none;stroke:#004578;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ci a,.ci span{font-weight:600;font-size:16px;color:#242424;text-decoration:none;overflow-wrap:anywhere}
+.ci a:hover{text-decoration:underline}
+.cf{padding:24px 0 32px}
+.cf h2{margin:0 0 16px;font-size:22px;text-wrap:balance}
+.cf-cols{display:flex;flex-direction:column;gap:14px}
+.cf-left{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px 16px}
+.cf-right{display:flex;flex-direction:column}
+.contact-form-widget form{display:flex;flex-direction:column;gap:16px}
+.contact-form-widget label{display:block;margin-bottom:4px;font-size:15px;font-weight:600}
+.contact-form-widget .field{width:100%;max-width:none;height:auto;min-height:44px;margin:0;border:1px solid #8a8a8a;border-radius:0;background:#ffffff;color:#242424;padding:9px 12px;font:inherit;font-size:16px}
+.contact-form-widget .field:focus{border-color:#0078D4}
+.contact-form-widget textarea.field{min-height:112px;resize:vertical}
+.contact-form-widget .send{align-self:flex-start;min-height:48px;padding:0 32px;border:0;border-radius:0;background:#0078D4;color:#ffffff;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.contact-form-widget .send:hover{background:#005a9e}
+.contact-form-widget .note{margin:0;font-weight:600}
+.contact-form-widget .note:empty{display:none}
+.contact-form-error-message{color:#a4262c}
+.contact-form-success-message{color:#107c10}
+/* career timeline (Profile page): each job opens to show what I did there */
+.jobs .job{border-top:1px solid #cfd3e2}
+.job summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 20px;padding:12px 0}
+.job summary::-webkit-details-marker{display:none}
+.job .yr{flex:0 0 110px;color:#5c5c5c}
+.job .co{flex:1 1 230px}
+.job-more{display:inline-flex;align-items:center;gap:6px;margin-left:6px;font-size:14px;font-weight:600;color:#005a9e;white-space:nowrap}
+.job-more .s,.job-more .h{text-decoration:underline;text-underline-offset:3px}
+.job-more::after{content:"";width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.job details[open] .job-more::after{transform:translateY(1px) rotate(-135deg)}
+.job-more .h,.job details[open] .job-more .s{display:none}
+.job details[open] .job-more .h{display:inline}
+.job summary:hover .job-more{color:#004578}
+.job-body{margin:0 0 16px 130px;padding:14px 18px;background:#f5f5f5;border-left:4px solid #0078D4;font-size:15px;line-height:1.55}
+.job-body .per{margin:0 0 6px;color:#5c5c5c;font-size:14px}
+.job-body h4{margin:12px 0 4px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#004578}
+.job-body ul{margin:0;padding-left:18px}
+.job-body li{margin:2px 0}
+.job-part+.job-part{margin-top:14px;padding-top:12px;border-top:1px solid #dcdcdc}
+@media (max-width:600px){.job-body{margin-left:0}}
+@media print{.job-more{display:none}}
+/* testimonials slider (Profile page): one quote at a time across the full width; arrows and dots sit beside the heading */
+.ts-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.ts{position:relative}
+.ts-view{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .4s ease}
+.ts-view::-webkit-scrollbar{display:none}
+.ts-item{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;padding:2px 2px 2px 48px;position:relative}
+.ts-item::before{content:"\201C";position:absolute;left:0;top:-10px;font-size:72px;line-height:1;font-weight:700;color:#FFB900}
+.ts-item blockquote{margin:0;font-size:18px;line-height:1.6}
+.ts-item blockquote p{margin:0}.ts-item blockquote p+p{margin-top:8px}
+.ts-item figcaption{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-size:16px}
+.ts-item figcaption span{color:#deecf9;font-size:15px}
+.ts-item figcaption span::before{content:"\00B7";margin-right:10px}
+.ts-in{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;background:#ffffff;color:#0a66c2!important}
+.ts-in svg{width:15px;height:15px;fill:currentColor}
+.ts-in:hover{background:#FFB900;color:#004578!important}
+.ts-ctl{display:flex;align-items:center;gap:10px}
+.ts>.ts-ctl{margin:20px 0 0 48px}
+.ts-ctl button{width:40px;height:40px;padding:0;border:2px solid #ffffff;border-radius:0;background:transparent;color:#ffffff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background-color .2s,color .2s}
+.ts-ctl button:hover{background:#ffffff;color:#004578}
+.ts-ctl button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ts-dots{display:flex;gap:0}
+.ts-dots button{width:22px;height:22px;border:0;background:transparent}
+.ts-dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);transition:background-color .2s,transform .2s}
+.ts-dots button:hover{background:transparent}
+.ts-dots button[aria-current="true"]::before{background:#FFB900;transform:scale(1.3)}
+@media (max-width:600px){.ts-item{padding-left:36px}.ts-item::before{font-size:56px;top:-6px}.ts>.ts-ctl{margin-left:36px}.ts-item figcaption span{flex-basis:100%}.ts-item figcaption span::before{content:none}}
+/* loader: the system stack builds layer by layer */
+.kp-loader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#004578;color:#ffffff;transition:opacity .45s ease,visibility .45s;animation:kpGone .45s 6s forwards}
+.kp-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.kp-loader.nav{opacity:1;visibility:visible;pointer-events:auto;transition-delay:.15s;animation:none}
+.kp-loader svg{width:132px;height:auto;overflow:visible}
+.kp-loader .ly{animation:kpBuild 2.4s cubic-bezier(.2,.8,.3,1) infinite both}
+.kp-loader .ly1{animation-delay:0s}.kp-loader .ly2{animation-delay:.15s}.kp-loader .ly3{animation-delay:.3s}.kp-loader .ly4{animation-delay:.45s}
+.kp-loader .nm{font-weight:600;letter-spacing:-.015em;font-size:21px}
+.kp-loader .tg{font-size:15px;color:#c7e0f4;margin-top:-14px}
+.kp-loader .pg{width:160px;height:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.kp-loader .pg::after{content:"";display:block;width:40%;height:100%;background:#FFB900;animation:kpRun 1.2s ease-in-out infinite}
+@keyframes kpBuild{0%{transform:translateY(-46px);opacity:0}18%,72%{transform:none;opacity:1}88%,100%{transform:translateY(10px);opacity:0}}
+@keyframes kpRun{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@keyframes kpGone{to{opacity:0;visibility:hidden;pointer-events:none}}
+/* back to top: ring fills as you scroll */
+.kp-top{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:50;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#0078D4;color:#ffffff;cursor:pointer;box-shadow:0 6px 18px rgba(0,40,80,.35);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .25s,transform .25s,visibility .25s,background-color .2s}
+.kp-top.show{opacity:1;visibility:visible;transform:none}
+.kp-top:hover{background:#005a9e}
+.kp-top svg{display:block;width:100%;height:100%}
+.kp-top .trk{fill:none;stroke:rgba(255,255,255,.25);stroke-width:3}
+.kp-top .bar{fill:none;stroke:#FFB900;stroke-width:3;stroke-linecap:round;stroke-dasharray:157.08;stroke-dashoffset:157.08;transform:rotate(-90deg);transform-origin:50% 50%}
+.kp-top .arw{fill:none;stroke:#ffffff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.kp-top:hover .arw,.kp-top:focus-visible .arw{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ts-view{transition:none}.kp-loader .ly,.kp-loader .pg::after{animation:none}.kp-top,.kp-top .arw{transition:none}}
+@media print{.kp-loader,.kp-top,.bar nav,#side,footer nav,.contact-form-widget,.share,.talk{display:none!important}}
+/* illustrations: a new post uses its own first picture, or the default drawing */
+.pic{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23deecf9'/%3E%3Cpolygon points='190,225 320,290 320,320 190,255' fill='%23005a9e'/%3E%3Cpolygon points='450,225 320,290 320,320 450,255' fill='%23004578'/%3E%3Cpolygon points='320,160 450,225 320,290 190,225' fill='%234aa5e8'/%3E%3Cpolygon points='190,177 320,242 320,272 190,207' fill='%23c7e0f4'/%3E%3Cpolygon points='450,177 320,242 320,272 450,207' fill='%238cc0ec'/%3E%3Cpolygon points='320,112 450,177 320,242 190,177' fill='%23ffffff'/%3E%3Cpolygon points='190,129 320,194 320,224 190,159' fill='%236da000'/%3E%3Cpolygon points='450,129 320,194 320,224 450,159' fill='%23557d00'/%3E%3Cpolygon points='320,64 450,129 320,194 190,129' fill='%239bd61f'/%3E%3C/svg%3E")}
+[data-u*="/domain-driven-design"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23deecf9'/%3E%3Cpath d='M320 205L165 265M320 205L475 265M165 300h310' stroke='%23242424' stroke-width='4' stroke-dasharray='10 8'/%3E%3Cpolygon points='190,129 320,194 320,208 190,143' fill='%23005a9e'/%3E%3Cpolygon points='450,129 320,194 320,208 450,143' fill='%23004578'/%3E%3Cpolygon points='320,64 450,129 320,194 190,129' fill='%234aa5e8'/%3E%3Cpolygon points='282,51 320,70 320,116 282,97' fill='%23c7e0f4'/%3E%3Cpolygon points='358,51 320,70 320,116 358,97' fill='%238cc0ec'/%3E%3Cpolygon points='320,32 358,51 320,70 282,51' fill='%23ffffff'/%3E%3Cpolygon points='344,102 382,121 382,147 344,128' fill='%23c7e0f4'/%3E%3Cpolygon points='420,102 382,121 382,147 420,128' fill='%238cc0ec'/%3E%3Cpolygon points='382,83 420,102 382,121 344,102' fill='%23ffffff'/%3E%3Cpolygon points='220,102 258,121 258,147 220,128' fill='%23c7e0f4'/%3E%3Cpolygon points='296,102 258,121 258,147 296,128' fill='%238cc0ec'/%3E%3Cpolygon points='258,83 296,102 258,121 220,102' fill='%23ffffff'/%3E%3Cpolygon points='282,143 320,162 320,178 282,159' fill='%23c7e0f4'/%3E%3Cpolygon points='358,143 320,162 320,178 358,159' fill='%238cc0ec'/%3E%3Cpolygon points='320,124 358,143 320,162 282,143' fill='%23ffffff'/%3E%3Cpolygon points='35,245 165,310 165,324 35,259' fill='%23d23f14'/%3E%3Cpolygon points='295,245 165,310 165,324 295,259' fill='%23a83210'/%3E%3Cpolygon points='165,180 295,245 165,310 35,245' fill='%23ff7d57'/%3E%3Cpolygon points='127,167 165,186 165,232 127,213' fill='%23c7e0f4'/%3E%3Cpolygon points='203,167 165,186 165,232 203,213' fill='%238cc0ec'/%3E%3Cpolygon points='165,148 203,167 165,186 127,167' fill='%23ffffff'/%3E%3Cpolygon points='189,218 227,237 227,263 189,244' fill='%23c7e0f4'/%3E%3Cpolygon points='265,218 227,237 227,263 265,244' fill='%238cc0ec'/%3E%3Cpolygon points='227,199 265,218 227,237 189,218' fill='%23ffffff'/%3E%3Cpolygon points='65,218 103,237 103,263 65,244' fill='%23c7e0f4'/%3E%3Cpolygon points='141,218 103,237 103,263 141,244' fill='%238cc0ec'/%3E%3Cpolygon points='103,199 141,218 103,237 65,218' fill='%23ffffff'/%3E%3Cpolygon points='127,259 165,278 165,294 127,275' fill='%23c7e0f4'/%3E%3Cpolygon points='203,259 165,278 165,294 203,275' fill='%238cc0ec'/%3E%3Cpolygon points='165,240 203,259 165,278 127,259' fill='%23ffffff'/%3E%3Cpolygon points='345,245 475,310 475,324 345,259' fill='%23c7e0f4'/%3E%3Cpolygon points='605,245 475,310 475,324 605,259' fill='%238cc0ec'/%3E%3Cpolygon points='475,180 605,245 475,310 345,245' fill='%23ffffff'/%3E%3Cpolygon points='437,167 475,186 475,232 437,213' fill='%23005a9e'/%3E%3Cpolygon points='513,167 475,186 475,232 513,213' fill='%23004578'/%3E%3Cpolygon points='475,148 513,167 475,186 437,167' fill='%234aa5e8'/%3E%3Cpolygon points='499,218 537,237 537,263 499,244' fill='%23005a9e'/%3E%3Cpolygon points='575,218 537,237 537,263 575,244' fill='%23004578'/%3E%3Cpolygon points='537,199 575,218 537,237 499,218' fill='%234aa5e8'/%3E%3Cpolygon points='375,218 413,237 413,263 375,244' fill='%23005a9e'/%3E%3Cpolygon points='451,218 413,237 413,263 451,244' fill='%23004578'/%3E%3Cpolygon points='413,199 451,218 413,237 375,218' fill='%234aa5e8'/%3E%3Cpolygon points='437,259 475,278 475,294 437,275' fill='%23005a9e'/%3E%3Cpolygon points='513,259 475,278 475,294 513,275' fill='%23004578'/%3E%3Cpolygon points='475,240 513,259 475,278 437,259' fill='%234aa5e8'/%3E%3C/svg%3E")}
+[data-u*="/typescript"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%230078D4'/%3E%3Cpolygon points='150,151 320,236 320,270 150,185' fill='%23c7e0f4'/%3E%3Cpolygon points='490,151 320,236 320,270 490,185' fill='%238cc0ec'/%3E%3Cpolygon points='320,66 490,151 320,236 150,151' fill='%23ffffff'/%3E%3Cpolygon points='210,117 320,172 320,206 210,151' fill='%23d23f14'/%3E%3Cpolygon points='430,117 320,172 320,206 430,151' fill='%23a83210'/%3E%3Cpolygon points='320,62 430,117 320,172 210,117' fill='%23ff7d57'/%3E%3C/svg%3E")}
+[data-u*="/agile-software-development"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23F25022'/%3E%3Ccircle cx='320' cy='180' r='92' fill='none' stroke='%23ffffff' stroke-width='34' stroke-dasharray='460 118' transform='rotate(-60 320 180)'/%3E%3Cpath d='M262 62l84 28-66 58z' fill='%23004578'/%3E%3C/svg%3E")}
+[data-u*="/html-dom-and-node-terminology"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23deecf9'/%3E%3Cpath d='M320 80v80M160 280V180h320v100M320 180v100' stroke='%23242424' stroke-width='7' fill='none'/%3E%3Crect x='265' y='40' width='110' height='70' fill='%230078D4'/%3E%3Crect x='105' y='240' width='110' height='70' fill='%23F25022'/%3E%3Crect x='265' y='240' width='110' height='70' fill='%234aa5e8'/%3E%3Crect x='425' y='240' width='110' height='70' fill='%23ffffff'/%3E%3C/svg%3E")}
+[data-u*="/html-content-display"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23004578'/%3E%3Crect x='130' y='60' width='380' height='240' fill='%23ffffff'/%3E%3Crect x='130' y='60' width='380' height='36' fill='%234aa5e8'/%3E%3Crect x='156' y='122' width='150' height='150' fill='%23F25022'/%3E%3Cpath d='M332 134h150M332 172h150M332 210h100' stroke='%23a6d1f2' stroke-width='16'/%3E%3C/svg%3E")}
+[data-u*="/javascript-basics"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23c7e0f4'/%3E%3Cpath d='M250 80c-60 0-20 90-70 100 50 10 10 100 70 100M390 80c60 0 20 90 70 100-50 10-10 100-70 100' stroke='%230078D4' stroke-width='28' fill='none'/%3E%3Ccircle cx='320' cy='180' r='24' fill='%23F25022'/%3E%3C/svg%3E")}
+[data-u*="/html5-elements"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23F25022'/%3E%3Cpath d='M230 90L120 180l110 90M410 90l110 90-110 90' stroke='%23ffffff' stroke-width='34' fill='none'/%3E%3Cpath d='M352 80L288 280' stroke='%23004578' stroke-width='30'/%3E%3C/svg%3E")}
+[data-u*="/sgml-html-html5-xml-xsd-xhtml"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'%3E%3Crect width='640' height='360' fill='%23deecf9'/%3E%3Crect x='110' y='46' width='420' height='268' fill='%23004578'/%3E%3Crect x='160' y='92' width='320' height='190' fill='%230078D4'/%3E%3Crect x='210' y='138' width='220' height='112' fill='%238cc0ec'/%3E%3Crect x='260' y='174' width='120' height='50' fill='%23ffffff'/%3E%3C/svg%3E")}
+.pic[data-u*="/domain-driven-design"] img,.pic[data-u*="/typescript"] img,.pic[data-u*="/agile-software-development"] img,.pic[data-u*="/html-dom-and-node-terminology"] img,.pic[data-u*="/html-content-display"] img,.pic[data-u*="/javascript-basics"] img,.pic[data-u*="/html5-elements"] img,.pic[data-u*="/sgml-html-html5-xml-xsd-xhtml"] img{display:none}
+.hero[data-u*="/domain-driven-design"],.hero[data-u*="/typescript"],.hero[data-u*="/agile-software-development"],.hero[data-u*="/html-dom-and-node-terminology"],.hero[data-u*="/html-content-display"],.hero[data-u*="/javascript-basics"],.hero[data-u*="/html5-elements"],.hero[data-u*="/sgml-html-html5-xml-xsd-xhtml"]{display:block}
+
+]]></b:skin>
+</head>
+<body>
+  <b:class cond='data:view.isPost' name='v-post'/>
+  <b:class cond='data:view.isMultipleItems and !data:view.isHomepage and !data:blog.searchLabel and !data:blog.searchQuery' name='v-land'/>
+  <b:class cond='data:blog.searchLabel == &quot;News&quot;' name='v-news'/>
+  <div class='kp-loader' id='kp-loader'>
+    <svg aria-hidden='true' viewBox='0 0 120 126'><g transform='translate(0 56)'><g class='ly ly1'><polygon fill='#0091d4' points='0,30 60,60 60,70 0,40'/><polygon fill='#0074aa' points='120,30 60,60 60,70 120,40'/><polygon fill='#4cc4fa' points='60,0 120,30 60,60 0,30'/></g></g><g transform='translate(0 38)'><g class='ly ly2'><polygon fill='#e0a300' points='0,30 60,60 60,70 0,40'/><polygon fill='#b88500' points='120,30 60,60 60,70 120,40'/><polygon fill='#ffcd45' points='60,0 120,30 60,60 0,30'/></g></g><g transform='translate(0 20)'><g class='ly ly3'><polygon fill='#6da000' points='0,30 60,60 60,70 0,40'/><polygon fill='#557d00' points='120,30 60,60 60,70 120,40'/><polygon fill='#9bd61f' points='60,0 120,30 60,60 0,30'/></g></g><g transform='translate(0 2)'><g class='ly ly4'><polygon fill='#c7e0f4' points='0,30 60,60 60,70 0,40'/><polygon fill='#8cc0ec' points='120,30 60,60 60,70 120,40'/><polygon fill='#ffffff' points='60,0 120,30 60,60 0,30'/></g></g></svg>
+    <div class='nm'>Krushnakant Pandya</div>
+    <div class='tg'>Building the whole system&#8230;</div>
+    <div aria-hidden='true' class='pg'/>
+    <span class='vh' role='status'>Loading</span>
+  </div>
+  <a class='skip' href='#content'>Skip to content</a>
+  <header class='gut' id='top'>
+    <div class='in bar'>
+      <a class='name' href='/'>Krushnakant Pandya</a>
+      <!-- Phones and small screens: this button opens the menu as a panel from the right -->
+      <button aria-controls='site-nav' aria-expanded='false' aria-label='Open menu' class='nav-btn' type='button'><span/><span/><span/></button>
+      <nav aria-label='Main' id='site-nav'>
+          <a href='/'><b:class cond='data:view.isHomepage' name='on'/>Home</a>
+          <a href='/p/profile.html'><b:class cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/profile.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Profile&quot; or data:blog.pageName == &quot;profile&quot;))' name='on'/>Profile</a>
+          <a href='/p/architecture.html'><b:class cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/architecture.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Architecture&quot; or data:blog.pageName == &quot;architecture&quot;))' name='on'/>Architecture</a>
+          <!-- Knowledge Base mega menu, 3 columns. Column 1: main topics (data-label = a blog label, data-q = a search word). Column 2: the sub-menu of the topic under the pointer, taken from its <ul class='kb-sub'>. Column 3: the latest posts of the topic or sub-topic under the pointer, loaded from the blog's feed. To add a topic copy one <li>; to add a sub-topic copy one line inside a kb-sub list. -->
+          <div class='kb'>
+            <a aria-expanded='false' aria-haspopup='true' class='kb-top' href='/search?max-results=7'>Knowledge Base</a>
+            <div class='kb-panel'>
+              <div class='kb-in'>
+                <ul class='kb-links'>
+                  <li><a data-all='1' href='/search?max-results=7'>Latest posts</a></li>
+                  <li><a data-label='Architecture' href='/search/label/Architecture'>Architecture</a></li>
+                  <li><a data-label='.NET' href='/search/label/.NET'>.NET and web</a>
+                    <ul class='kb-sub'>
+                      <li><a data-q='TypeScript' href='/search?q=TypeScript'>TypeScript</a></li>
+                      <li><a data-q='JavaScript' href='/search?q=JavaScript'>JavaScript</a></li>
+                      <li><a data-q='HTML' href='/search?q=HTML'>HTML</a></li>
+                    </ul>
+                  </li>
+                  <li><a data-label='Cloud' href='/search/label/Cloud'>Cloud</a></li>
+                  <li><a data-label='AI' href='/search/label/AI'>AI</a></li>
+                  <li><a data-label='Delivery' href='/search/label/Delivery'>Delivery</a></li>
+                  <li><a data-label='News' href='/search/label/News'>News</a></li>
+                </ul>
+                <div class='kb-subcol'/>
+                <div class='kb-right'>
+                  <div aria-live='polite' class='kb-posts'/>
+                  <a class='kb-all' href='/search?max-results=7'>See all posts</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href='/search?max-results=7'><b:class cond='data:view.isPost or (data:view.isMultipleItems and !data:view.isHomepage and data:blog.searchLabel != &quot;News&quot;)' name='on'/>Blog</a>
+          <a href='/search/label/News'><b:class cond='data:blog.searchLabel == &quot;News&quot;' name='on'/>News</a>
+          <a href='/p/contact.html'><b:class cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;))' name='on'/>Contact</a>
+      </nav>
+      <div aria-hidden='true' class='nav-dim'/>
+    </div>
+  </header>
+
+  <main id='content'>
+    <b:section class='pages' id='pages' name='Page sections' showaddelement='false'>
+      <b:widget id='HTML80' locked='false' title='My photo (used on every page)' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<!-- Your photo, shown on Home, Profile and every blog post. To change it, put the new picture address in place of the one below. -->
+<style>.photo{--photo:url("https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjPo0NDP60PdxcH0KpbM5Usvvk5lB4kWqvrrMvDsh_B3hQAfndI_WfA9oRzXvpZJe2-Iw3TZ20uRSIhJbOdc3orZqvO3b8YIfkR7dgwJ6IXXZuyIB-CwTfifsVJJ0z7MCPxCxSW4euvsGGKfASHfnC8VMFzbenWsLfP0RHQ6WA4XORYFkGLR3DFx4kIEZZP/s1600/IMG_600_630.png")}</style>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='true'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML81' locked='false' title='Home: banner' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div style="background: #0078D4; color: #ffffff; padding: 48px max(5vw, 20px) 56px"><div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 48px; align-items: center"><div style="min-width: 0; display: flex; flex-direction: column; gap: 24px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px"><div class="photo" role="img" aria-label="Krushnakant Pandya" style="flex: 0 0 auto; width: clamp(150px, 15vw, 204px); height: clamp(150px, 15vw, 204px); border-radius: 50%; background: #ffffff; color: #242424; display: flex; align-items: center; justify-content: center;  text-align: center; ">KP</div><div style="flex: 1 1 200px; min-width: 0; font-size: 22px; line-height: 1.4"><b style="font-size: 27px">Krushnakant Pandya</b><br>Solution Architect | .NET and AI</div></div>
+<h1 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: clamp(36px, 4.4vw, 56px); text-wrap: balance">I turn ideas into complete, working systems</h1>
+<p style="margin: 0; font-size: 20px; max-width: 44ch">Not just the application. I design the whole ecosystem around it: services, data, AI, cloud, security and delivery, backed by 19+ years in software and Microsoft .NET.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/p/architecture.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; font-weight: 600; text-decoration: none; box-sizing: border-box; background: #ffffff; color: #004578">View my work</a><a href="/p/contact.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; font-weight: 600; text-decoration: none; box-sizing: border-box; border: 2px solid #ffffff; color: #ffffff">Contact me</a></div>
+<p style="margin: 0; font-size: 17px; font-weight: 600; border-top: 1px solid #ffffff; padding-top: 16px">Certified: <a href="#certifications" style="color: #ffffff">Azure Fundamentals (AZ-900), PMP, Certified Scrum Master</a></p></div><div style="min-width: 0; position: relative; width: 100%; max-width: 600px; margin: 0 auto"><svg viewBox="0 0 560 604" aria-hidden="true" style="display: block; width: 100%; height: auto"><polygon points="10,486 210,586 210,602 10,502" fill="#0091d4"></polygon><polygon points="410,486 210,586 210,602 410,502" fill="#0074aa"></polygon><polygon points="210,386 410,486 210,586 10,486" fill="#4cc4fa"></polygon><polygon points="96,443 160,475 160,493 96,461" fill="#c7e0f4"></polygon><polygon points="184,463 160,475 160,493 184,481" fill="#8cc0ec"></polygon><polygon points="120,431 184,463 160,475 96,443" fill="#ffffff"></polygon><polygon points="58,462 122,494 122,512 58,480" fill="#c7e0f4"></polygon><polygon points="146,482 122,494 122,512 146,500" fill="#8cc0ec"></polygon><polygon points="82,450 146,482 122,494 58,462" fill="#ffffff"></polygon><polygon points="134,514 158,526 158,544 134,532" fill="#c7e0f4"></polygon><polygon points="192,509 158,526 158,544 192,527" fill="#8cc0ec"></polygon><polygon points="168,497 192,509 158,526 134,514" fill="#ffffff"></polygon><polygon points="172,533 196,545 196,563 172,551" fill="#c7e0f4"></polygon><polygon points="230,528 196,545 196,563 230,546" fill="#8cc0ec"></polygon><polygon points="206,516 230,528 196,545 172,533" fill="#ffffff"></polygon><polygon points="10,392 210,492 210,508 10,408" fill="#c7e0f4"></polygon><polygon points="410,392 210,492 210,508 410,408" fill="#8cc0ec"></polygon><polygon points="210,292 410,392 210,492 10,392" fill="#ffffff"></polygon><path d="M88 384.5v20a17 8.5 0 0 0 34 0v-20z" fill="#005a9e"></path><ellipse cx="105" cy="384.5" rx="17" ry="8.5" fill="#deecf9"></ellipse><path d="M133 407.0v20a17 8.5 0 0 0 34 0v-20z" fill="#005a9e"></path><ellipse cx="150" cy="407.0" rx="17" ry="8.5" fill="#deecf9"></ellipse><path d="M178 429.5v20a17 8.5 0 0 0 34 0v-20z" fill="#005a9e"></path><ellipse cx="195" cy="429.5" rx="17" ry="8.5" fill="#deecf9"></ellipse><path d="M238 414.5v20a17 8.5 0 0 0 34 0v-20z" fill="#005a9e"></path><ellipse cx="255" cy="414.5" rx="17" ry="8.5" fill="#deecf9"></ellipse><path d="M283 392.0v20a17 8.5 0 0 0 34 0v-20z" fill="#005a9e"></path><ellipse cx="300" cy="392.0" rx="17" ry="8.5" fill="#deecf9"></ellipse><polygon points="10,298 210,398 210,414 10,314" fill="#e0a300"></polygon><polygon points="410,298 210,398 210,414 410,314" fill="#b88500"></polygon><polygon points="210,198 410,298 210,398 10,298" fill="#ffcd45"></polygon><polyline points="75,283.5 150,321.0 210,351.0 270,321.0 345,283.5" fill="none" stroke="#242424" stroke-width="3"></polyline><circle cx="75" cy="283.5" r="11" fill="#ffffff" stroke="#242424" stroke-width="3"></circle><circle cx="150" cy="321.0" r="11" fill="#ffffff" stroke="#242424" stroke-width="3"></circle><circle cx="210" cy="351.0" r="16" fill="#004578" stroke="#242424" stroke-width="3"></circle><circle cx="270" cy="321.0" r="11" fill="#ffffff" stroke="#242424" stroke-width="3"></circle><circle cx="345" cy="283.5" r="11" fill="#ffffff" stroke="#242424" stroke-width="3"></circle><polygon points="10,204 210,304 210,320 10,220" fill="#6da000"></polygon><polygon points="410,204 210,304 210,320 410,220" fill="#557d00"></polygon><polygon points="210,104 410,204 210,304 10,204" fill="#9bd61f"></polygon><polygon points="45,181.5 75,196.5 75,216.5 45,201.5" fill="#c7e0f4"></polygon><polygon points="105,181.5 75,196.5 75,216.5 105,201.5" fill="#8cc0ec"></polygon><polygon points="75,166.5 105,181.5 75,196.5 45,181.5" fill="#ffffff"></polygon><polygon points="90,204 120,219 120,239 90,224" fill="#c7e0f4"></polygon><polygon points="150,204 120,219 120,239 150,224" fill="#8cc0ec"></polygon><polygon points="120,189 150,204 120,219 90,204" fill="#ffffff"></polygon><polygon points="135,226.5 165,241.5 165,261.5 135,246.5" fill="#c7e0f4"></polygon><polygon points="195,226.5 165,241.5 165,261.5 195,246.5" fill="#8cc0ec"></polygon><polygon points="165,211.5 195,226.5 165,241.5 135,226.5" fill="#ffffff"></polygon><polygon points="180,249 210,264 210,284 180,269" fill="#c7e0f4"></polygon><polygon points="240,249 210,264 210,284 240,269" fill="#8cc0ec"></polygon><polygon points="210,234 240,249 210,264 180,249" fill="#ffffff"></polygon><polygon points="225,226.5 255,241.5 255,261.5 225,246.5" fill="#c7e0f4"></polygon><polygon points="285,226.5 255,241.5 255,261.5 285,246.5" fill="#8cc0ec"></polygon><polygon points="255,211.5 285,226.5 255,241.5 225,226.5" fill="#ffffff"></polygon><polygon points="270,204 300,219 300,239 270,224" fill="#c7e0f4"></polygon><polygon points="330,204 300,219 300,239 330,224" fill="#8cc0ec"></polygon><polygon points="300,189 330,204 300,219 270,204" fill="#ffffff"></polygon><polygon points="315,181.5 345,196.5 345,216.5 315,201.5" fill="#c7e0f4"></polygon><polygon points="375,181.5 345,196.5 345,216.5 375,201.5" fill="#8cc0ec"></polygon><polygon points="345,166.5 375,181.5 345,196.5 315,181.5" fill="#ffffff"></polygon><polygon points="10,110 210,210 210,226 10,126" fill="#c7e0f4"></polygon><polygon points="410,110 210,210 210,226 410,126" fill="#8cc0ec"></polygon><polygon points="210,10 410,110 210,210 10,110" fill="#ffffff"></polygon><polygon points="136,57 244,111 244,117 136,63" fill="#005a9e"></polygon><polygon points="318,74 244,111 244,117 318,80" fill="#004578"></polygon><polygon points="210,20 318,74 244,111 136,57" fill="#4aa5e8"></polygon><polygon points="210,28 302,74 290,80 198,34" fill="#ffffff"></polygon><polygon points="190,38 230,58 192,77 152,57" fill="#FFB900"></polygon><polygon points="238,62 282,84 244,103 200,81" fill="#deecf9"></polygon><polygon points="264,121 302,140 302,146 264,127" fill="#d23f14"></polygon><polygon points="366,108 302,140 302,146 366,114" fill="#a83210"></polygon><polygon points="328,89 366,108 302,140 264,121" fill="#ff7d57"></polygon><polygon points="56,105 128,141 128,147 56,111" fill="#005a9e"></polygon><polygon points="194,108 128,141 128,147 194,114" fill="#004578"></polygon><polygon points="122,72 194,108 128,141 56,105" fill="#4aa5e8"></polygon><polygon points="152,129 210,158 210,188 152,159" fill="#005a9e"></polygon><polygon points="268,129 210,158 210,188 268,159" fill="#004578"></polygon><polygon points="210,100 268,129 210,158 152,129" fill="#4aa5e8"></polygon><polygon points="92,95 104,101 84,111 72,105" fill="#ffffff"></polygon><polygon points="126,98 138,104 104,121 92,115" fill="#ffffff"></polygon><polygon points="160,101 172,107 124,131 112,125" fill="#ffffff"></polygon><path d="M412 110h24" stroke="#ffffff" stroke-width="2"></path><circle cx="412" cy="110" r="4" fill="#ffffff"></circle><path d="M412 204h24" stroke="#ffffff" stroke-width="2"></path><circle cx="412" cy="204" r="4" fill="#ffffff"></circle><path d="M412 298h24" stroke="#ffffff" stroke-width="2"></path><circle cx="412" cy="298" r="4" fill="#ffffff"></circle><path d="M412 392h24" stroke="#ffffff" stroke-width="2"></path><circle cx="412" cy="392" r="4" fill="#ffffff"></circle><path d="M412 486h24" stroke="#ffffff" stroke-width="2"></path><circle cx="412" cy="486" r="4" fill="#ffffff"></circle></svg><div style="position: absolute; left: 79.5%; top: 18.2%; transform: translateY(-50%); font-size: 15px; line-height: 1.2; font-weight: 600">Apps</div><div style="position: absolute; left: 79.5%; top: 33.8%; transform: translateY(-50%); font-size: 15px; line-height: 1.2; font-weight: 600">.NET services</div><div style="position: absolute; left: 79.5%; top: 49.3%; transform: translateY(-50%); font-size: 15px; line-height: 1.2; font-weight: 600">AI and agents</div><div style="position: absolute; left: 79.5%; top: 64.9%; transform: translateY(-50%); font-size: 15px; line-height: 1.2; font-weight: 600">Data</div><div style="position: absolute; left: 79.5%; top: 80.5%; transform: translateY(-50%); font-size: 15px; line-height: 1.2; font-weight: 600">Azure cloud</div></div></div></div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isHomepage'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML83' locked='false' title='Home: certifications' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<section id="certifications" style="background: #deecf9; padding: 64px max(5vw, 20px)"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: clamp(30px, 3.6vw, 44px); color: #242424; text-wrap: balance">Certifications</h2><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px">
+<article style="background: #ffffff; display: flex; flex-direction: column"><svg viewBox="0 0 320 200" role="img" aria-label="AZ-900 certificate illustration" style="display: block; width: 100%; height: auto"><rect width="320" height="200" fill="#0078D4"></rect><path d="M58 34h220v140H58z" fill="#000000" fill-opacity=".18"></path><rect x="50" y="26" width="220" height="140" fill="#ffffff"></rect><rect x="58" y="34" width="204" height="124" fill="none" stroke="#0078D4" stroke-width="2"></rect><text x="76" y="82" font-family="Open Sans, sans-serif" font-size="34" font-weight="700" fill="#242424">AZ-900</text><path d="M76 100h108M76 114h84M76 140h60" stroke="#c7e0f4" stroke-width="6"></path><path d="M212 122l-10 46 20-12 20 12-10-46z" fill="#005a9e"></path><circle cx="222" cy="112" r="25" fill="#00A4EF"></circle><path d="M211 112l8 8 14-16" stroke="#ffffff" stroke-width="5" fill="none"></path></svg><div style="padding: 20px 24px 14px; display: flex; flex-direction: column; flex: 1">
+<h3 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 21px">Microsoft Certified: Azure Fundamentals</h3>
+<p style="margin: 6px 0 4px; color: #424242">AZ-900, 2023</p><div style="margin-top: auto"><a href="https://learn.microsoft.com/api/credentials/share/en-us/KrushnakantPandya/C8A8193C8093219E?sharingId=6E7DF99228F1FE33" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Verify</a></div></div></article>
+<article style="background: #ffffff; display: flex; flex-direction: column"><svg viewBox="0 0 320 200" role="img" aria-label="PMP certificate illustration" style="display: block; width: 100%; height: auto"><rect width="320" height="200" fill="#004578"></rect><path d="M58 34h220v140H58z" fill="#000000" fill-opacity=".18"></path><rect x="50" y="26" width="220" height="140" fill="#ffffff"></rect><rect x="58" y="34" width="204" height="124" fill="none" stroke="#004578" stroke-width="2"></rect><text x="76" y="82" font-family="Open Sans, sans-serif" font-size="34" font-weight="700" fill="#242424">PMP</text><path d="M76 100h108M76 114h84M76 140h60" stroke="#c7e0f4" stroke-width="6"></path><path d="M212 122l-10 46 20-12 20 12-10-46z" fill="#a83210"></path><circle cx="222" cy="112" r="25" fill="#F25022"></circle><path d="M211 112l8 8 14-16" stroke="#ffffff" stroke-width="5" fill="none"></path></svg><div style="padding: 20px 24px 14px; display: flex; flex-direction: column; flex: 1">
+<h3 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 21px">Project Management Professional (PMP)</h3>
+<p style="margin: 6px 0 4px; color: #424242">Project Management Institute, 2026</p><div style="margin-top: auto"><a href="https://www.credly.com/badges/e14cd387-f382-439f-ac21-3c7fd3ee6f23/public_url" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Verify</a></div></div></article>
+<article style="background: #ffffff; display: flex; flex-direction: column"><svg viewBox="0 0 320 200" role="img" aria-label="CSM certificate illustration" style="display: block; width: 100%; height: auto"><rect width="320" height="200" fill="#6da000"></rect><path d="M58 34h220v140H58z" fill="#000000" fill-opacity=".18"></path><rect x="50" y="26" width="220" height="140" fill="#ffffff"></rect><rect x="58" y="34" width="204" height="124" fill="none" stroke="#6da000" stroke-width="2"></rect><text x="76" y="82" font-family="Open Sans, sans-serif" font-size="34" font-weight="700" fill="#242424">CSM</text><path d="M76 100h108M76 114h84M76 140h60" stroke="#c7e0f4" stroke-width="6"></path><path d="M212 122l-10 46 20-12 20 12-10-46z" fill="#b88500"></path><circle cx="222" cy="112" r="25" fill="#FFB900"></circle><path d="M211 112l8 8 14-16" stroke="#ffffff" stroke-width="5" fill="none"></path></svg><div style="padding: 20px 24px 14px; display: flex; flex-direction: column; flex: 1">
+<h3 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 21px">Certified Scrum Master</h3>
+<p style="margin: 6px 0 4px; color: #424242">Scrum Alliance, 2017</p><div style="margin-top: auto"><!-- Add your Scrum Alliance link: put it in place of LINK and remove the comment marks around this line. <a href="LINK" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600">Verify</a> --></div></div></article></div></div></section>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isHomepage'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML90' locked='false' title='News: notes at the top of the News page' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<section id="news" style="padding: 56px max(5vw, 20px) 80px"><div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px"><div>
+<h1 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: clamp(34px, 4vw, 50px); color: #242424; text-wrap: balance">News for .NET and AI architecture</h1>
+<p style="margin: 14px 0 0; font-size: 19px; max-width: 60ch">Short notes on what changed, and what it means for the systems you are designing.</p></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 44px">
+<article style="min-width: 0; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect width="640" height="360" fill="#FFB900"></rect><path d="M150 100L320 180 490 100M150 270L320 180 490 270" fill="none" stroke="#242424" stroke-width="8"></path><circle cx="150" cy="100" r="40" fill="#ffffff" stroke="#242424" stroke-width="8"></circle><circle cx="490" cy="100" r="40" fill="#ffffff" stroke="#242424" stroke-width="8"></circle><circle cx="150" cy="270" r="40" fill="#ffffff" stroke="#242424" stroke-width="8"></circle><circle cx="490" cy="270" r="40" fill="#ffffff" stroke="#242424" stroke-width="8"></circle><circle cx="320" cy="180" r="62" fill="#004578" stroke="#242424" stroke-width="8"></circle></svg><div style="font-size: 15px; color: #5c5c5c; margin-top: 4px">AI · 8 December 2026</div>
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px"><a href="https://devblogs.microsoft.com/agent-framework/" style="color: #242424; text-decoration: none">A2A Agent for .NET reaches release candidate</a></h2>
+<p style="margin: 0; color: #424242"><b style="color: #242424">What this means for architects:</b> agents built by different teams can talk over a shared protocol, so plan agent boundaries as you would service boundaries.</p></article>
+<article style="min-width: 0; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect width="640" height="360" fill="#004578"></rect><path d="M320 50l120 42v90c0 66-48 108-120 134-72-26-120-68-120-134V92z" fill="#8cc0ec"></path><path d="M320 50l120 42v90c0 66-48 108-120 134z" fill="#4aa5e8"></path><path d="M268 182l38 40 70-82" stroke="#ffffff" stroke-width="22" fill="none"></path></svg><div style="font-size: 15px; color: #5c5c5c; margin-top: 4px">Security · 8 December 2026</div>
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px"><a href="https://devblogs.microsoft.com/agent-framework/" style="color: #242424; text-decoration: none">Agent Framework tightens outbound requests in declarative workflows</a></h2>
+<p style="margin: 0; color: #424242"><b style="color: #242424">What this means for architects:</b> .NET 1.29.0 requires a list of allowed hosts. Agree which systems each workflow may call before you upgrade.</p></article>
+<article style="min-width: 0; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect width="640" height="360" fill="#0078D4"></rect><path d="M90 180h460" stroke="#ffffff" stroke-width="12"></path><circle cx="120" cy="180" r="42" fill="#ffffff"></circle><circle cx="253" cy="180" r="42" fill="#ffffff"></circle><circle cx="387" cy="180" r="42" fill="#FFB900"></circle><circle cx="520" cy="180" r="42" fill="#8cc0ec"></circle><path d="M103 180l12 13 24-28M236 180l12 13 24-28" stroke="#0078D4" stroke-width="9" fill="none"></path><path d="M375 160v40M399 160v40" stroke="#242424" stroke-width="10"></path></svg><div style="font-size: 15px; color: #5c5c5c; margin-top: 4px">AI · 1 December 2026</div>
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px"><a href="https://devblogs.microsoft.com/agent-framework/" style="color: #242424; text-decoration: none">Durable Extension for Microsoft Agent Framework is generally available</a></h2>
+<p style="margin: 0; color: #424242"><b style="color: #242424">What this means for architects:</b> long-running agent work can survive restarts, which makes approval steps and multi-day processes practical.</p></article>
+<article style="min-width: 0; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect width="640" height="360" fill="#deecf9"></rect><polygon points="190,225 320,290 320,320 190,255" fill="#005a9e"></polygon><polygon points="450,225 320,290 320,320 450,255" fill="#004578"></polygon><polygon points="320,160 450,225 320,290 190,225" fill="#4aa5e8"></polygon><polygon points="190,177 320,242 320,272 190,207" fill="#c7e0f4"></polygon><polygon points="450,177 320,242 320,272 450,207" fill="#8cc0ec"></polygon><polygon points="320,112 450,177 320,242 190,177" fill="#ffffff"></polygon><polygon points="190,129 320,194 320,224 190,159" fill="#6da000"></polygon><polygon points="450,129 320,194 320,224 450,159" fill="#557d00"></polygon><polygon points="320,64 450,129 320,194 190,129" fill="#9bd61f"></polygon></svg><div style="font-size: 15px; color: #5c5c5c; margin-top: 4px">.NET · 10 November 2026</div>
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px"><a href="https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core" style="color: #242424; text-decoration: none">.NET 11 is out, and support for .NET 8 and 9 has ended</a></h2>
+<p style="margin: 0; color: #424242"><b style="color: #242424">What this means for architects:</b> move .NET 8 and 9 systems now. .NET 10 is the long-term release, and both 10 and 11 are supported until November 2028.</p></article>
+<article style="min-width: 0; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect width="640" height="360" fill="#F25022"></rect><rect x="150" y="70" width="280" height="180" fill="#ffffff"></rect><rect x="150" y="70" width="280" height="30" fill="#004578"></rect><path d="M178 134h150M178 164h200M178 194h110" stroke="#8cc0ec" stroke-width="14"></path><path d="M370 200h150v84H440l-34 32v-32h-36z" fill="#FFB900"></path></svg><div style="font-size: 15px; color: #5c5c5c; margin-top: 4px">AI · 24 September 2026</div>
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px"><a href="https://devblogs.microsoft.com/agent-framework/" style="color: #242424; text-decoration: none">Agent Framework adds interactive experiences, memory and resilient execution</a></h2>
+<p style="margin: 0; color: #424242"><b style="color: #242424">What this means for architects:</b> memory and recovery are moving into the framework, so check it before you build your own.</p></article>
+<article style="min-width: 0; display: flex; flex-direction: column; gap: 10px"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="display: block; width: 100%; height: auto"><rect width="640" height="360" fill="#00A4EF"></rect><polygon points="80,180 320,300 320,314 80,194" fill="#c7e0f4"></polygon><polygon points="560,180 320,300 320,314 560,194" fill="#8cc0ec"></polygon><polygon points="320,60 560,180 320,300 80,180" fill="#ffffff"></polygon><polygon points="240,58 320,98 320,158 240,118" fill="#d23f14"></polygon><polygon points="400,58 320,98 320,158 400,118" fill="#a83210"></polygon><polygon points="320,18 400,58 320,98 240,58" fill="#ff7d57"></polygon><polygon points="364,140 444,180 444,220 364,180" fill="#005a9e"></polygon><polygon points="524,140 444,180 444,220 524,180" fill="#004578"></polygon><polygon points="444,100 524,140 444,180 364,140" fill="#4aa5e8"></polygon><polygon points="116,140 196,180 196,220 116,180" fill="#005a9e"></polygon><polygon points="276,140 196,180 196,220 276,180" fill="#004578"></polygon><polygon points="196,100 276,140 196,180 116,140" fill="#4aa5e8"></polygon><polygon points="240,218 320,258 320,282 240,242" fill="#e0a300"></polygon><polygon points="400,218 320,258 320,282 400,242" fill="#b88500"></polygon><polygon points="320,178 400,218 320,258 240,218" fill="#ffcd45"></polygon></svg><div style="font-size: 15px; color: #5c5c5c; margin-top: 4px">Cloud · 22 September 2026</div>
+<h2 style="margin: 0; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px"><a href="https://devblogs.microsoft.com/agent-framework/" style="color: #242424; text-decoration: none">Foundry hosted agents get user and session isolation controls</a></h2>
+<p style="margin: 0; color: #424242"><b style="color: #242424">What this means for architects:</b> decide early whether agents share state across users, because it affects security and cost.</p></article></div></div></section>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:blog.searchLabel == &quot;News&quot;'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:if cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;))'>
+      <div class='gut'><div class='in ct-head'><h1>Contact</h1><p>Get in Touch</p></div></div>
+    </b:if>
+    <b:section class='contactpage' id='contactpage' name='Contact page' showaddelement='false'>
+      <b:widget id='HTML96' locked='false' title='Contact: title, map and details' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<!-- Contact page (the heading comes from the theme). Map: change the place after q= in the map address (or delete the map block to hide it). -->
+<div class="ci-wrap">
+<ul class="ci-grid">
+<li class="ci" style="--c: #F25022"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg><a href="tel:+918469590201">+91 84 69 59 02 01</a></li>
+<li class="ci" style="--c: #7FBA00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span>Ahmedabad, Gujarat, India</span></li>
+<li class="ci" style="--c: #00A4EF"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="M3 7l9 6 9-6"></path></svg><a href="mailto:krushnakant.pandya@gmail.com">krushnakant.pandya@gmail.com</a></li>
+<li class="ci" style="--c: #FFB900"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.7 2.7L16 10"></path></svg><span>Love to brainstorming architecture: from system design to AI solution.</span></li>
+</ul>
+<div class="ci-map"><iframe title="Map: Ahmedabad, Gujarat, India" src="https://maps.google.com/maps?q=Ahmedabad%2C%20Gujarat%2C%20India&amp;z=11&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;))'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='ContactForm1' locked='false' title='Let&apos;s talk architecture: from systems design to AI solutions.' type='ContactForm' version='2' visible='true'>
+        <b:includable id='main'>
+          <b:if cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;))'>
+          <div class='cf'>
+            <b:if cond='data:title != &quot;&quot;'><h2><data:title/></h2></b:if>
+            <div class='contact-form-widget'>
+              <div class='form'>
+                <!-- Field ids and classes are required by Blogger's contact form script -->
+                <form name='contact-form'>
+                  <div class='cf-cols'>
+                    <div class='cf-left'>
+                      <div><label expr:for='data:widget.instanceId + &quot;_contact-form-name&quot;'>Full name</label>
+                      <input autocomplete='name' class='contact-form-name field' expr:id='data:widget.instanceId + &quot;_contact-form-name&quot;' name='name' type='text' value=''/></div>
+                      <div><label expr:for='data:widget.instanceId + &quot;_contact-form-email&quot;'>Email address *</label>
+                      <input autocomplete='email' class='contact-form-email field' expr:id='data:widget.instanceId + &quot;_contact-form-email&quot;' name='email' type='email' value=''/></div>
+                    </div>
+                    <div class='cf-right'><label expr:for='data:widget.instanceId + &quot;_contact-form-email-message&quot;'>Message *</label>
+                    <textarea class='contact-form-email-message field' expr:id='data:widget.instanceId + &quot;_contact-form-email-message&quot;' name='email-message' rows='4'></textarea></div>
+                  </div>
+                  <input class='contact-form-button contact-form-button-submit send' expr:id='data:widget.instanceId + &quot;_contact-form-submit&quot;' type='button' value='Send message'/>
+                  <p class='contact-form-error-message note' expr:id='data:widget.instanceId + &quot;_contact-form-error-message&quot;' role='alert'></p>
+                  <p class='contact-form-success-message note' expr:id='data:widget.instanceId + &quot;_contact-form-success-message&quot;' role='status'></p>
+                </form>
+              </div>
+            </div>
+          </div>
+          </b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:if cond='data:view.isError and !(data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/profile.html&quot;) and !(data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/architecture.html&quot;) and !(data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot;)'>
+      <div class='gut'><div class='in listhead'><h1>This page was not found</h1></div>
+      <div class='in cards'><p class='empty'>The address may have changed. Try the menu above, or go to the blog.</p><p><a class='btn' href='/search?max-results=7'>Go to the blog</a></p></div></div>
+    </b:if>
+
+    <b:if cond='data:view.isMultipleItems and !data:view.isHomepage and data:blog.searchLabel != &quot;News&quot;'>
+      <div class='gut'><div class='in listhead'>
+        <h1><b:if cond='data:blog.searchLabel'><data:blog.searchLabel.escaped/><b:elseif cond='data:blog.searchQuery'/>Results for &#8220;<data:blog.searchQuery.escaped/>&#8221;<b:else/>From the blog</b:if></h1>
+        <form action='/search' class='find' method='get' role='search'>
+          <label class='vh' for='q'>Search this blog</label>
+          <input id='q' name='q' placeholder='Search this blog' type='search'/>
+          <button type='submit'>Search</button>
+        </form>
+      </div></div>
+    </b:if>
+    <div class='gut'><div class='in'>
+    <b:section class='topics' id='topics' name='Blog topics' showaddelement='false'>
+      <b:widget id='HTML91' locked='false' title='Blog: topic links' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<!-- Blog topics, shown under "From the blog". Each link opens a label: the word after /label/ must match the label on your posts exactly (Architecture, Cloud, AI, Integration, BI, DevOps, Security, Management). To add a topic, copy one line. -->
+<nav class="tp" aria-label="Blog topics">
+<a class="tp-i" href="/search?max-results=7" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>All</a>
+<a class="tp-i" href="/search/label/Architecture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"></path></svg>Architecture</a>
+<a class="tp-i" href="/search/label/Cloud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>Cloud</a>
+<a class="tp-i" href="/search/label/AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a3 3 0 1 0-6 .13 4 4 0 0 0-2.53 5.77 4 4 0 0 0 .56 6.59A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 6 .13 4 4 0 0 1 2.53 5.77 4 4 0 0 1-.56 6.59A4 4 0 1 1 12 18Z"></path><path d="M12 5v13"></path></svg>AI &amp; Machine learning</a>
+<a class="tp-i" href="/search/label/Integration"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect x="13" y="13" width="8" height="8" rx="2"></rect></svg>Enterprise Integration</a>
+<a class="tp-i" href="/search/label/BI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M18 17V9M13 17V5M8 17v-3"></path></svg>Business Intelligence</a>
+<a class="tp-i" href="/search/label/DevOps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v12"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>DevOps</a>
+<a class="tp-i" href="/search/label/Security"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>Security</a>
+<a class="tp-i" href="/search/label/Management"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"></path></svg>Management</a>
+</nav>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isMultipleItems and !data:view.isHomepage and !data:blog.searchLabel and !data:blog.searchQuery'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    </div></div>
+
+    <div class='cols'>
+    <b:section class='main' id='main' maxwidgets='1' name='Posts' showaddelement='false'>
+      <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+          <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+          <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+          <b:widget-setting name='showAuthor'>true</b:widget-setting>
+          <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+          <b:widget-setting name='showLabels'>true</b:widget-setting>
+          <b:widget-setting name='showLocation'>false</b:widget-setting>
+          <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+          <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+          <b:widget-setting name='showReactions'>false</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isMultipleItems and !data:view.isHomepage'>
+            <b:include name='kpList'/>
+          <b:elseif cond='data:view.isPost'/>
+            <b:loop values='data:posts' var='post'><b:include data='post' name='kpPost'/></b:loop>
+          <b:elseif cond='data:view.isPage and (data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/profile.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Profile&quot; or data:blog.pageName == &quot;profile&quot;)) or data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/architecture.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Architecture&quot; or data:blog.pageName == &quot;architecture&quot;)))'/>
+            <b:loop values='data:posts' var='post'><div class='raw'><data:post.body/></div></b:loop>
+          <b:elseif cond='data:view.isPage and (data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;)))'/>
+          <b:elseif cond='data:view.isPage'/>
+            <b:loop values='data:posts' var='post'><b:include data='post' name='kpPage'/></b:loop>
+          </b:if>
+        </b:includable>
+        <b:includable id='kpList'>
+          <div class='gut'><div class='in cards'>
+            <b:if cond='data:posts.length &gt; 0'>
+              <b:if cond='data:blog.searchLabel == &quot;News&quot;'><h2 class='more'>More news</h2></b:if>
+              <div class='grid'>
+                <b:loop values='data:posts' var='post'><b:include data='post' name='kpCard'/></b:loop>
+              </div>
+              <b:include name='kpPager'/>
+            <b:elseif cond='data:blog.searchLabel != &quot;News&quot;'/>
+              <p class='empty'>No posts here yet. Try another topic, or search the blog.</p>
+              <p><a class='btn' href='/search?max-results=7'>See all posts</a></p>
+            </b:if>
+          </div></div>
+        </b:includable>
+        <b:includable id='kpCard' var='post'>
+          <article class='card'>
+            <a aria-hidden='true' class='pic' expr:data-u='data:post.url' expr:href='data:post.url' tabindex='-1'><b:if cond='data:post.featuredImage'><img alt='' expr:src='data:post.featuredImage' loading='lazy'/></b:if></a>
+            <div>
+              <div class='meta'><b:loop index='i' values='data:post.labels' var='label'><b:if cond='data:i == 0'><data:label.name/> &#183; </b:if></b:loop><data:post.date/></div>
+              <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+              <p><data:post.snippets.short/></p>
+              <a class='read' expr:href='data:post.url'>Read the post</a>
+            </div>
+          </article>
+        </b:includable>
+        <b:includable id='kpPager'>
+          <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+            <nav aria-label='More posts' class='pager'>
+              <b:if cond='data:olderPageUrl'><a class='btn' expr:href='data:olderPageUrl'>Older posts</a></b:if>
+              <b:if cond='data:newerPageUrl'><a class='btn' expr:href='data:newerPageUrl'>Newer posts</a></b:if>
+            </nav>
+          </b:if>
+        </b:includable>
+        <b:includable id='kpPost' var='post'>
+          <header class='band gut'><div class='in'>
+            <b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop>
+            <h1><data:post.title/></h1>
+            <div><data:post.author.name/> &#183; <time expr:datetime='data:post.date.iso8601'><data:post.date/></time></div>
+          </div></header>
+          <article class='body gut'>
+            <div class='hero' expr:data-u='data:post.url'/>
+            <div class='post-body' expr:id='&quot;post-body-&quot; + data:post.id'><data:post.body/></div>
+            <div class='share'><b>Share</b>
+              <a expr:href='&quot;https://www.linkedin.com/sharing/share-offsite/?url=&quot; + data:post.url' rel='noopener' target='_blank'>LinkedIn</a>
+              <a expr:href='&quot;https://wa.me/?text=&quot; + data:post.url' rel='noopener' target='_blank'>WhatsApp</a>
+              <a expr:href='&quot;mailto:?body=&quot; + data:post.url'>Email</a>
+            </div>
+            <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+              <nav aria-label='More posts' class='pager'>
+                <b:if cond='data:olderPageUrl'><a class='btn' expr:href='data:olderPageUrl'>Older post</a></b:if>
+                <b:if cond='data:newerPageUrl'><a class='btn' expr:href='data:newerPageUrl'>Newer post</a></b:if>
+              </nav>
+            </b:if>
+            <div class='talk'><b:include data='post' name='commentPicker'/></div>
+          </article>
+        </b:includable>
+        <b:includable id='kpPage' var='post'>
+          <header class='band gut'><div class='in'><h1><data:post.title/></h1></div></header>
+          <div class='gut'><article class='in body'><div class='post-body'><data:post.body/></div></article></div>
+        </b:includable>
+      </b:widget>
+    </b:section>
+
+    <b:section class='gut' id='side' name='Post sidebar' showaddelement='true'>
+      <!-- Latest / Trending tabs, right column of the blog landing page and the News page.
+           Latest: newest 5 posts from the blog feed (on News: newest posts labelled News).
+           Trending: Blogger's most viewed posts of the last 30 days (change in Layout: Trending, edit). -->
+      <b:widget id='PopularPosts2' locked='false' title='Trending' type='PopularPosts' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+          <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+          <b:widget-setting name='showSnippets'>false</b:widget-setting>
+          <b:widget-setting name='timeRange'>LAST_MONTH</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='(data:view.isMultipleItems and !data:view.isHomepage and !data:blog.searchLabel and !data:blog.searchQuery) or data:blog.searchLabel == &quot;News&quot;'>
+          <section aria-label='Latest and trending posts' class='tw'>
+            <div aria-label='Posts' class='tw-tabs' role='tablist'>
+              <button aria-controls='tw-latest' aria-selected='true' id='tw-tab-latest' role='tab' type='button'><svg aria-hidden='true' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>Latest</button>
+              <button aria-controls='tw-trend' aria-selected='false' id='tw-tab-trend' role='tab' tabindex='-1' type='button'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M22 7l-8.5 8.5-5-5L2 17'/><path d='M16 7h6v6'/></svg>Trending</button>
+            </div>
+            <div aria-labelledby='tw-tab-latest' class='tw-panel' data-latest='1' id='tw-latest' role='tabpanel' tabindex='0'>
+              <ol class='tw-list'>
+                <li class='tw-sk'><span class='tw-i'><span class='pic'/><span class='tw-x'><span class='tw-t'/></span></span></li>
+                <li class='tw-sk'><span class='tw-i'><span class='pic'/><span class='tw-x'><span class='tw-t'/></span></span></li>
+                <li class='tw-sk'><span class='tw-i'><span class='pic'/><span class='tw-x'><span class='tw-t'/></span></span></li>
+              </ol>
+            </div>
+            <div aria-labelledby='tw-tab-trend' class='tw-panel' hidden='hidden' id='tw-trend' role='tabpanel' tabindex='0'>
+              <b:if cond='data:posts.length &gt; 0'>
+                <ol class='tw-list tw-rank'><b:loop values='data:posts' var='post'><li><a class='tw-i' expr:href='data:post.url'><span class='pic' expr:data-u='data:post.url'><b:if cond='data:post.featuredImage'><img alt='' expr:src='resizeImage(data:post.featuredImage, 192, &quot;16:9&quot;)' loading='lazy'/></b:if></span><span class='tw-x'><span class='tw-t'><data:post.title/></span></span></a></li></b:loop></ol>
+              <b:else/>
+                <p class='tw-msg'>No trending posts yet.</p>
+              </b:if>
+            </div>
+          </section>
+          </b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML93' locked='false' title='Post sidebar: about me' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<section id="about" style="border-top: 2px solid #242424; padding-top: 16px">
+<h2 style="margin: 0 0 12px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px">About me</h2><div class="photo" role="img" aria-label="Krushnakant Pandya" style="width: 120px; height: 120px; background: #deecf9; color: #424242; display: flex; align-items: center; justify-content: center; ">KP</div>
+<p style="margin: 16px 0 8px">Solution Architect with 19+ years in software. I design complete systems with .NET, AI and Azure.</p>
+<p style="margin: 0; color: #5c5c5c">Azure Fundamentals, PMP, Certified Scrum Master</p></section>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isPost'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='BlogSearch1' locked='false' title='Search' type='BlogSearch' version='2' visible='true'>
+        <b:includable id='main'>
+          <b:if cond='data:view.isPost'>
+            <section class='box'><h2><data:title/></h2>
+              <form action='/search' class='find' method='get' role='search'>
+                <label class='vh' for='q'>Search this blog</label>
+                <input id='q' name='q' placeholder='Search this blog' type='search'/>
+                <button type='submit'>Search</button>
+              </form>
+            </section>
+          </b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='PopularPosts1' locked='false' title='Popular posts' type='PopularPosts' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='numItemsToShow'>4</b:widget-setting>
+          <b:widget-setting name='showThumbnails'>false</b:widget-setting>
+          <b:widget-setting name='showSnippets'>false</b:widget-setting>
+          <b:widget-setting name='timeRange'>ALL_TIME</b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isPost and data:posts.length &gt; 0'>
+            <section class='box'><h2><data:title/></h2>
+              <ol><b:loop values='data:posts' var='post'><li><a expr:href='data:post.url'><data:post.title/></a></li></b:loop></ol>
+            </section>
+          </b:if>
+        </b:includable>
+      </b:widget>
+      <b:widget id='HTML94' locked='false' title='Post sidebar: topics' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<section  style="border-top: 2px solid #242424; padding-top: 16px">
+<h2 style="margin: 0 0 12px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 22px">Topics</h2><div style="display: flex; flex-wrap: wrap; gap: 8px"><a href="/search/label/Architecture" style="display: inline-flex; align-items: center; min-height: 44px; gap: 10px; padding: 0 14px; background: #f5f5f5; color: #242424; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; background: #F25022"></span>Architecture</a><a href="/search/label/.NET" style="display: inline-flex; align-items: center; min-height: 44px; gap: 10px; padding: 0 14px; background: #f5f5f5; color: #242424; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; background: #7FBA00"></span>.NET and web</a><a href="/search/label/Cloud" style="display: inline-flex; align-items: center; min-height: 44px; gap: 10px; padding: 0 14px; background: #f5f5f5; color: #242424; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; background: #00A4EF"></span>Cloud</a><a href="/search/label/AI" style="display: inline-flex; align-items: center; min-height: 44px; gap: 10px; padding: 0 14px; background: #f5f5f5; color: #242424; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; background: #FFB900"></span>AI</a><a href="/search/label/Delivery" style="display: inline-flex; align-items: center; min-height: 44px; gap: 10px; padding: 0 14px; background: #f5f5f5; color: #242424; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; background: #0078D4"></span>Delivery</a><a href="/search/label/News" style="display: inline-flex; align-items: center; min-height: 44px; gap: 10px; padding: 0 14px; background: #f5f5f5; color: #242424; text-decoration: none"><span aria-hidden="true" style="width: 12px; height: 12px; background: #242424"></span>News</a></div></section>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isPost'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    </div>
+
+    <div class='gut'><div class='in'>
+    <b:section class='next' id='next' name='Below the blog list' showaddelement='false'>
+      <b:widget id='HTML92' locked='false' title='Blog: coming next' type='HTML' version='2' visible='true'>
+        <b:widget-settings>
+          <b:widget-setting name='content'><![CDATA[<div style="background: #deecf9; padding: clamp(20px, 3vw, 36px)">
+<h2 style="margin: 0 0 20px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; font-size: 26px">Coming next on the blog</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px">
+<li style="background: #ffffff; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 12px; height: 12px; background: #FFB900"></span><span style="font-weight: 600">Grounding answers: RAG with PostgreSQL and vector search</span></li>
+<li style="background: #ffffff; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 12px; height: 12px; background: #FFB900"></span><span style="font-weight: 600">Designing, securing and monitoring AI agents in Microsoft Foundry</span></li>
+<li style="background: #ffffff; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 12px; height: 12px; background: #7FBA00"></span><span style="font-weight: 600">Event-driven .NET with Service Bus, Event Grid and Functions</span></li>
+<li style="background: #ffffff; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 12px; height: 12px; background: #00A4EF"></span><span style="font-weight: 600">Container Apps or AKS: choosing where .NET services run</span></li>
+<li style="background: #ffffff; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 12px; height: 12px; background: #F25022"></span><span style="font-weight: 600">Choosing Cosmos DB, PostgreSQL or Redis for AI workloads</span></li>
+<li style="background: #ffffff; padding: 18px 20px; display: flex; gap: 14px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 12px; height: 12px; background: #00A4EF"></span><span style="font-weight: 600">Tracing an AI request end to end with OpenTelemetry</span></li></ul></div>]]></b:widget-setting>
+        </b:widget-settings>
+        <b:includable id='main'>
+          <b:if cond='data:view.isMultipleItems and !data:view.isHomepage and !data:blog.searchLabel and !data:blog.searchQuery'><data:content/></b:if>
+        </b:includable>
+      </b:widget>
+    </b:section>
+    </div></div>
+  </main>
+
+  <footer class='gut'>
+    <div class='in'>
+      <div class='foot-bar'>
+        <nav aria-label='Footer'>
+            <a href='/'><b:class cond='data:view.isHomepage' name='on'/>Home</a>
+            <a href='/p/profile.html'><b:class cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/profile.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Profile&quot; or data:blog.pageName == &quot;profile&quot;))' name='on'/>Profile</a>
+            <a href='/p/architecture.html'><b:class cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/architecture.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Architecture&quot; or data:blog.pageName == &quot;architecture&quot;))' name='on'/>Architecture</a>
+            <a href='/search?max-results=7'><b:class cond='data:view.isPost or (data:view.isMultipleItems and !data:view.isHomepage and data:blog.searchLabel != &quot;News&quot;)' name='on'/>Blog</a>
+            <a href='/search/label/News'><b:class cond='data:blog.searchLabel == &quot;News&quot;' name='on'/>News</a>
+            <a href='/p/contact.html'><b:class cond='data:blog.canonicalUrl == data:blog.canonicalHomepageUrl + &quot;p/contact.html&quot; or (data:view.isPage and (data:blog.pageName == &quot;Contact&quot; or data:blog.pageName == &quot;contact&quot;))' name='on'/>Contact</a>
+            <a href='https://www.linkedin.com/in/krushnakant-pandya' rel='noopener'>LinkedIn</a>
+        </nav>
+        <p class='legal'>&#169; 2026 Krushnakant Pandya. Microsoft, Azure and .NET are trademarks of Microsoft. This is a personal site, not affiliated with Microsoft.</p>
+      </div>
+    </div>
+  </footer>
+  <button aria-label='Back to top' class='kp-top' id='kp-top' title='Back to top' type='button'>
+    <svg aria-hidden='true' viewBox='0 0 56 56'><circle class='trk' cx='28' cy='28' r='25'/><circle class='bar' cx='28' cy='28' r='25'/><path class='arw' d='M28 37V19M20 27l8-8 8 8'/></svg>
+  </button>
+  <script>//<![CDATA[
+(function () {
+  var d = document, ld = d.getElementById('kp-loader'), top = d.getElementById('kp-top');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Loader: hide once the page has loaded (at most 4 seconds), show again when leaving for another page of the blog.
+  function hide() { ld.classList.remove('nav'); ld.classList.add('done'); }
+  if (d.readyState === 'complete') hide(); else addEventListener('load', hide);
+  setTimeout(hide, 4000);
+  addEventListener('pageshow', function (e) { if (e.persisted) hide(); });
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+    ld.classList.remove('done'); ld.classList.add('nav');
+    setTimeout(hide, 8000);
+  });
+
+  // Back to top: appears after scrolling, ring shows how far down the page you are.
+  var bar = top.querySelector('.bar'), busy = false, L = 157.08;
+  function paint() {
+    busy = false;
+    var h = d.documentElement, max = h.scrollHeight - h.clientHeight, y = scrollY || h.scrollTop;
+    top.classList.toggle('show', y > 400);
+    var hd = d.getElementById('top'); if (hd) hd.classList.toggle('scrolled', y > 4);
+    bar.style.strokeDashoffset = L - L * (max > 0 ? Math.min(y / max, 1) : 0);
+  }
+  addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+  top.addEventListener('click', function () {
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    var s = d.getElementById('top'); if (s) { s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: true }); }
+  });
+  // Testimonials slider: one quote at a time, slides on its own every 8 seconds,
+  // pauses while hovered or focused; arrows, dots and swipe for manual control.
+  [].forEach.call(d.querySelectorAll('.ts'), function (ts) {
+    var view = ts.querySelector('.ts-view'), items = view.querySelectorAll('.ts-item'), n = items.length, i = 0, hold = false, t;
+    if (n < 2) return;
+    var arrow = function (p) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + p + '"/></svg>'; };
+    var ctl = d.createElement('div'); ctl.className = 'ts-ctl';
+    ctl.innerHTML = '<button type="button" class="ts-prev" aria-label="Previous quote">' + arrow('M15 5l-7 7 7 7') + '</button><div class="ts-dots"></div><button type="button" class="ts-next" aria-label="Next quote">' + arrow('M9 5l7 7-7 7') + '</button>';
+    // Controls go beside the heading (div.ts-head) when the page has one, otherwise under the quotes.
+    var head = ts.parentNode.querySelector('.ts-head');
+    (head || ts).appendChild(ctl);
+    var dots = ctl.querySelector('.ts-dots');
+    for (var k = 0; k < n; k++) {
+      var b = d.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Quote ' + (k + 1) + ' of ' + n);
+      b.onclick = (function (k) { return function () { go(k); }; })(k);
+      dots.appendChild(b);
+    }
+    function mark() {
+      [].forEach.call(dots.children, function (b, k) { b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      [].forEach.call(items, function (it, k) { it.setAttribute('aria-hidden', k === i ? 'false' : 'true'); it.inert = k !== i; });
+      view.style.height = items[i].offsetHeight + 'px';
+    }
+    function go(k) {
+      i = (k + n) % n;
+      view.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+      mark();
+    }
+    ctl.querySelector('.ts-prev').onclick = function () { go(i - 1); };
+    ctl.querySelector('.ts-next').onclick = function () { go(i + 1); };
+    var st; view.addEventListener('scroll', function () {
+      clearTimeout(st); st = setTimeout(function () {
+        var k = Math.round(view.scrollLeft / view.clientWidth);
+        if (k !== i && k >= 0 && k < n) { i = k; mark(); }
+      }, 120);
+    }, { passive: true });
+    addEventListener('resize', function () { view.scrollLeft = items[i].offsetLeft - items[0].offsetLeft; mark(); });
+    ts.addEventListener('mouseenter', function () { hold = true; });
+    ts.addEventListener('mouseleave', function () { hold = false; });
+    ts.addEventListener('focusin', function () { hold = true; });
+    ts.addEventListener('focusout', function () { hold = false; });
+    if (!calm) t = setInterval(function () { if (!hold && !d.hidden) go(i + 1); }, 8000);
+    mark();
+  });
+  // Latest / Trending tabs (blog landing and News pages): arrow keys move between tabs;
+  // Latest is read from the blog feed (on News, only posts labelled News).
+  [].forEach.call(d.querySelectorAll('.tw'), function (w) {
+    var tabs = [].slice.call(w.querySelectorAll('[role="tab"]'));
+    var pick = function (t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1;
+        d.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { pick(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: k + 1, ArrowLeft: k - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); pick(tabs[(n + tabs.length) % tabs.length], true);
+      });
+    });
+    var lp = w.querySelector('[data-latest]');
+    if (!lp) return;
+    var news = d.body.classList.contains('v-news');
+    var list = lp.querySelector('.tw-list');
+    var say = function (msg) { var p = d.createElement('p'); p.className = 'tw-msg'; p.textContent = msg; lp.replaceChildren(p); };
+    fetch('/feeds/posts/summary' + (news ? '/-/News' : '') + '?alt=json&max-results=5').then(function (r) { return r.json(); }).then(function (j) {
+      var es = j.feed.entry || [];
+      if (!es.length) { say('No posts yet.'); return; }
+      list.innerHTML = '';
+      es.forEach(function (e) {
+        var link = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0], url = link ? link.href : '/';
+        var m = e.media$thumbnail && e.media$thumbnail.url;
+        var li = d.createElement('li'), a = d.createElement('a'); a.className = 'tw-i'; a.href = url;
+        var pic = d.createElement('span'); pic.className = 'pic'; pic.setAttribute('data-u', url);
+        if (m) { var im = d.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.src = m.replace(/\/s\d+(-c)?\//, '/w192-h108-c/').replace(/=s\d+(-c)?$/, '=w192-h108-c'); pic.appendChild(im); }
+        var x = d.createElement('span'); x.className = 'tw-x';
+        var t = d.createElement('span'); t.className = 'tw-t'; t.textContent = e.title.$t;
+        var dt = d.createElement('span'); dt.className = 'tw-m';
+        var when = new Date(e.published.$t); dt.textContent = isNaN(when) ? '' : when.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        x.appendChild(t); x.appendChild(dt); a.appendChild(pic); a.appendChild(x); li.appendChild(a); list.appendChild(li);
+      });
+    }).catch(function () { say('Posts could not be loaded.'); });
+  });
+  // Knowledge Base mega menu: opens on hover or keyboard focus (first tap on touch screens),
+  // and shows the latest 4 posts of the topic under the pointer, read from the blog's own feed.
+  var kb = d.querySelector('.kb');
+  if (kb) {
+    var kbTop = kb.querySelector('.kb-top'), kbPosts = kb.querySelector('.kb-posts'), kbCache = {}, kbShut, kbFirst = true;
+    var kbOpen = function (on) {
+      kb.classList.toggle('open', on); kbTop.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on && kbFirst) { kbFirst = false; kbMain(kb.querySelector('.kb-links > li > a')); }
+    };
+    var kbUrl = function (a) {
+      var l = a.getAttribute('data-label'), q = a.getAttribute('data-q');
+      return '/feeds/posts/summary' + (l ? '/-/' + encodeURIComponent(l) : '') + '?alt=json&max-results=4' + (q ? '&q=' + encodeURIComponent(q) : '');
+    };
+    var kbThumb = function (e) {
+      var m = e.media$thumbnail && e.media$thumbnail.url;
+      return m ? m.replace(/\/s\d+(-c)?\//, '/w480-h270-c/').replace(/=s\d+(-c)?$/, '=w480-h270-c') : '';
+    };
+    var kbRender = function (list, a) {
+      kbPosts.innerHTML = '';
+      if (!list.length) { kbPosts.innerHTML = '<p class="kb-msg">No posts here yet. <a href="' + a.href + '">Open this topic</a></p>'; return; }
+      list.forEach(function (p) {
+        var el = d.createElement('a'); el.className = 'kb-post'; el.href = p.url;
+        var pic = d.createElement('span'); pic.className = 'pic'; pic.setAttribute('data-u', p.url);
+        if (p.img) { var im = d.createElement('img'); im.src = p.img; im.alt = ''; im.loading = 'lazy'; pic.appendChild(im); }
+        var t = d.createElement('span'); t.className = 't'; t.textContent = p.title;
+        el.appendChild(pic); el.appendChild(t); kbPosts.appendChild(el);
+      });
+    };
+    var kbPick = function () { return kb.querySelectorAll('.kb-links > li > a, .kb-subcol a'); };
+    var kbShow = function (a) {
+      if (!a) return;
+      [].forEach.call(kbPick(), function (x) { x.classList.toggle('cur', x === a); });
+      var u = kbUrl(a);
+      if (kbCache[u]) { kbRender(kbCache[u], a); return; }
+      kbPosts.innerHTML = new Array(5).join('<span class="kb-post kb-sk"><span class="pic"></span><span class="t"></span></span>');
+      fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+        kbCache[u] = (j.feed.entry || []).map(function (e) {
+          var link = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+          return { title: e.title.$t, url: link ? link.href : '/', img: kbThumb(e) };
+        });
+        if (a.classList.contains('cur')) kbRender(kbCache[u], a);
+      }).catch(function () {
+        kbPosts.innerHTML = '<p class="kb-msg">Posts could not be loaded. <a href="' + a.href + '">Open this topic</a></p>';
+      });
+    };
+    // Column 2: heading, an "All posts" link for the topic, then its sub-topics.
+    var kbSub = kb.querySelector('.kb-subcol');
+    var kbMain = function (a) {
+      [].forEach.call(kb.querySelectorAll('.kb-links > li > a'), function (x) { x.classList.toggle('on-main', x === a); });
+      kbSub.innerHTML = '';
+      var h = d.createElement('h3'); h.textContent = a.textContent; kbSub.appendChild(h);
+      var ul = d.createElement('ul'), all = a.cloneNode(true);
+      all.classList.remove('has-sub', 'on-main', 'cur');
+      all.textContent = a.hasAttribute('data-all') ? 'All posts' : 'All in ' + a.textContent;
+      var li = d.createElement('li'); li.appendChild(all); ul.appendChild(li);
+      var src = a.parentNode.querySelector('.kb-sub');
+      if (src) [].forEach.call(src.children, function (c) { ul.appendChild(c.cloneNode(true)); });
+      kbSub.appendChild(ul);
+      [].forEach.call(ul.querySelectorAll('a'), function (x) {
+        x.addEventListener('mouseenter', function () { kbShow(x); });
+        x.addEventListener('focus', function () { kbShow(x); });
+      });
+      kbShow(all);
+    };
+    var kbWide = function () { return !matchMedia('(max-width: 960px)').matches; };
+    kb.addEventListener('mouseenter', function () { if (kbWide()) { clearTimeout(kbShut); kbOpen(true); } });
+    kb.addEventListener('mouseleave', function () { if (kbWide()) kbShut = setTimeout(function () { kbOpen(false); }, 150); });
+    kb.addEventListener('focusin', function () { if (kbWide()) kbOpen(true); });
+    kb.addEventListener('focusout', function (e) { if (kbWide() && !kb.contains(e.relatedTarget)) kbOpen(false); });
+    kbTop.addEventListener('click', function (e) {
+      if (matchMedia('(max-width: 960px)').matches) { e.preventDefault(); kbOpen(!kb.classList.contains('open')); return; }
+      if (!kb.classList.contains('open') || matchMedia('(hover: none)').matches && kbTop.getAttribute('data-tapped') !== '1') {
+        e.preventDefault(); kbTop.setAttribute('data-tapped', '1'); kbOpen(true);
+      }
+    });
+    [].forEach.call(kb.querySelectorAll('.kb-links > li > a'), function (a) {
+      if (a.parentNode.querySelector('.kb-sub')) a.classList.add('has-sub');
+      a.addEventListener('mouseenter', function () { kbMain(a); });
+      a.addEventListener('focus', function () { kbMain(a); });
+    });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && kb.classList.contains('open')) { kbOpen(false); kbTop.focus(); } });
+    d.addEventListener('click', function (e) { if (!kb.contains(e.target)) { kbOpen(false); kbTop.removeAttribute('data-tapped'); } });
+  }
+  // Phones and small screens: menu button opens the menu as a panel from the right.
+  var nb = d.querySelector('.nav-btn'), nv = d.getElementById('site-nav'), dim = d.querySelector('.nav-dim');
+  if (nb && nv) {
+    var root = d.documentElement, narrow = matchMedia('(max-width: 960px)');
+    var navSet = function (on) {
+      root.classList.toggle('nav-open', on);
+      nb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      nb.setAttribute('aria-label', on ? 'Close menu' : 'Open menu');
+      if (on) { var f = nv.querySelector('a'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 50); }
+    };
+    nb.addEventListener('click', function () { navSet(!root.classList.contains('nav-open')); });
+    if (dim) dim.addEventListener('click', function () { navSet(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('nav-open')) { navSet(false); nb.focus(); } });
+    var onWide = function () { if (!narrow.matches) navSet(false); };
+    if (narrow.addEventListener) narrow.addEventListener('change', onWide); else narrow.addListener(onWide);
+    addEventListener('pageshow', function () { navSet(false); });
+  }
+})();
+//]]></script>
+</body>
+</html>
